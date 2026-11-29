@@ -1748,3 +1748,5 @@ Continuing from before. Read the 2026-11-23 sections at the end of `F:\runo\PORT
 ## 2026-11-29 12:50 VPS不通の状況 / VPS outage status
 **日本語**: VPS(160.251.237.162)は SSH が banner exchange でタイムアウトし、公開サイトも応答しません。ConoHa のコンソールでの確認(再起動)待ちです。1分ごとのジョブがつながり次第、停止中サービスを再開して応答を実測します。pl2pl は 677bb3f(cargo test 72件成功)です。
 **English**: The VPS (160.251.237.162) times out at SSH banner exchange and the public sites do not respond. Waiting for a check (reboot) on the ConoHa console. A per-minute job will restart stopped services and measure responses as soon as it connects. pl2pl is at 677bb3f (72 cargo tests pass).
+
+- **2026-11-29 13:01 追記 / Update**: 所有者の再起動後、12:55 に一度SSH接続(起動0分)できたが約1分後に再び無応答。起動直後に何か(aruaru-llmのモデル読み込み等によるメモリ枯渇の疑い、未確認)でOSごと固まる。次の再起動直後に `free -m`・RSS上位・前回起動のOOMを記録し、原因サービスを止めてから他を再開する。*After the owner's reboot SSH worked once at 12:55 (uptime 0 min) and hung again about a minute later; something at boot (suspected memory exhaustion, e.g. aruaru-llm model load; unconfirmed) freezes the OS. On the next reboot, capture `free -m`, top RSS and last boot's OOM, stop the culprit, then restart the rest.*
