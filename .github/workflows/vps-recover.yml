@@ -1,0 +1,26 @@
+name: vps-recover
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17,47 * * * *"
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Health check
+        id: hc
+        run: |
+          code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' https://easy-web.tokyo/ || true)
+          echo "code=$code" >> "$GITHUB_OUTPUT"; echo "easy-web.tokyo: $code"
+      - name: Recover (only when the site is down or run manually)
+        if: steps.hc.outputs.code != '200' || github.event_name == 'workflow_dispatch'
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          if [ -z "$VPS_SSH_KEY" ] || [ -z "$VPS_HOST" ]; then echo "::error::secrets VPS_SSH_KEY / VPS_HOST are not set"; exit 1; fi
+          mkdir -p ~/.ssh && printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
+          printf 'Host vps\n  HostName %s\n  User root\n  IdentityFile ~/.ssh/id\n  StrictHostKeyChecking accept-new\n' "$VPS_HOST" > ~/.ssh/config
+          TRIES=40 bash tools/vps-recover.sh vps
