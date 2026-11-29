@@ -5,7 +5,22 @@
 MIN_AVAIL_MB="${MIN_AVAIL_MB:-80}"
 MAX_LOAD="${MAX_LOAD:-6}"
 SITES="${SITES:-https://easy-web.tokyo/ https://aruaru.tokyo/ https://maid-cafe.tokyo/ https://audiocafe.tokyo/}"
-log(){ logger -t ai-watchdog "$*"; echo "$*"; }
+# Mail settings (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM, NOTIFY_TO) come from
+# /etc/ai-watchdog.env (mode 600, never committed). Without it, only the journal is used.
+[ -r /etc/ai-watchdog.env ] && . /etc/ai-watchdog.env
+notify(){
+  [ -n "${NOTIFY_TO:-}" ] && [ -n "${SMTP_HOST:-}" ] || return 0
+  printf 'From: %s
+To: %s
+Subject: =?UTF-8?B?%s?=
+Content-Type: text/plain; charset=UTF-8
+
+%s
+host: %s
+time: %s
+'     "$SMTP_FROM" "$NOTIFY_TO" "$(printf '[VPS] AIサービスを停止しました' | base64 -w0)" "$1" "$(hostname)" "$(date '+%F %T %Z')"   | curl -s -m 30 --ssl-reqd --url "smtp://${SMTP_HOST}:${SMTP_PORT:-587}" --user "${SMTP_USER}:${SMTP_PASS}"       --mail-from "$SMTP_FROM" --mail-rcpt "$NOTIFY_TO" -T -     && logger -t ai-watchdog "mail sent" || logger -t ai-watchdog "mail failed"
+}
+log(){ logger -t ai-watchdog "$*"; echo "$*"; notify "$*"; }
 avail=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
 load=$(awk '{print $1}' /proc/loadavg)
 bad=""
