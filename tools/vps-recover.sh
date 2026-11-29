@@ -14,7 +14,7 @@ systemctl restart "open-easy-web*" 2>/dev/null; sleep 2
 echo "open-easy-web: $(systemctl is-active open-easy-web 2>&1)"
 systemctl restart open-web-server; sleep 2
 echo "open-web-server: $(systemctl is-active open-web-server)"
-for u in $(systemctl list-unit-files --type=service --state=enabled --no-legend | awk "{print \$1}" | grep -vE "^(aruaru-llm|translate-worker)"); do
+for u in $(systemctl list-unit-files --type=service --state=enabled --no-legend | awk "{print \$1}" | grep -vE "^(aruaru-llm|translate-worker|nginx|kdump|getty@|.*@\.service)"); do
   [ "$(systemctl is-active "$u")" = active ] || { systemctl start "$u"; echo "started $u: $(systemctl is-active "$u")"; }
 done
 systemctl --failed --no-legend
