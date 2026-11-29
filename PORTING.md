@@ -6495,3 +6495,51 @@ Continuing from before. Read the 2026-11-25 and 2026-11-26 sections at the end o
 
 Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.4 s; the service uses about 770 MB and about 530 MB stays free. **Open**: the translation worker (M2M100 418M, about 0.5 GB) stays stopped for lack of memory. It needs more RAM, or it must run at different times from aruaru-llm.
 - **2026-11-29 13:33 翻訳ワーカーの試運転 / Translation worker trial**: `aruaru-translate` を `MemoryMax=600M`(一時設定、再起動で消える)で起動し、`Llm/Translate` の実測は ja→en「It is very good weather today.」(初回8.8秒)、en→ja「メイドカフェへようこそ。」(2.2秒)。WEBサイトは4つとも200(0.19〜0.27秒)。ただし空きメモリ約170MB・スワップ1.5GB使用と余裕がなく、長時間の安定性は未確認。*Started `aruaru-translate` with `MemoryMax=600M` (runtime only, lost on reboot). `Llm/Translate` measured ja-to-en "It is very good weather today." (8.8 s first call) and en-to-ja (2.2 s). All four web sites return 200 (0.19 to 0.27 s). Free memory is only about 170 MB with 1.5 GB swap in use, so long-run stability is unverified.*
+
+## 2026-11-29 13:40 現状のまとめ / Current status
+**日本語**
+- VPS(メモリ1.7GB・3コア)は 13:27 の再起動のあと、`tools/vps-recover.sh` で自動復帰した(open-easy-web → open-web-server → 各サイト)。easy-web.tokyo・aruaru.tokyo・audiocafe.tokyo・maid-cafe.tokyo は 200。
+- aruaru-llm は導入済みの GPT-2 で再開した。設定は `50-lowmem.conf`(`MemoryMax=1000M`、自動導入オフ、whisper は base)。`Generate` は 200・3.4秒。
+- 翻訳ワーカーは試運転中。上限 600M は一時設定で、再起動すると消える。ja↔en の翻訳は成功した。空きメモリは約170MB、スワップは1.5GB使用。15:30 まで10分ごとに監視し、危なければ止める。
+- 復旧スクリプトと GitHub Actions `vps-recover` を用意した。Actions を使うには、シークレット `VPS_SSH_KEY`・`VPS_HOST` を所有者が設定する必要がある。
+- 未了: 翻訳ワーカーの長時間の安定性、上限の恒久化(drop-in)。pl2pl は別セッションが担当(最新は 677bb3f)。
+
+**English**
+- The VPS (1.7 GB RAM, 3 cores) came back automatically after the 13:27 reboot via `tools/vps-recover.sh` (open-easy-web, then open-web-server, then the sites). easy-web.tokyo, aruaru.tokyo, audiocafe.tokyo and maid-cafe.tokyo return 200.
+- aruaru-llm runs again on the installed GPT-2, configured by `50-lowmem.conf` (`MemoryMax=1000M`, auto-install off, whisper base). `Generate` returns 200 in 3.4 s.
+- The translation worker is on trial. Its 600M cap is runtime only and is lost on reboot. ja<->en translation works. About 170 MB is free, with 1.5 GB of swap in use. It is monitored every 10 minutes until 15:30 and stopped if it gets risky.
+- A recovery script and the GitHub Actions workflow `vps-recover` are in place. The workflow needs the owner to set the secrets `VPS_SSH_KEY` and `VPS_HOST`.
+- Open: long-run stability of the translation worker, making its cap permanent (drop-in). pl2pl is handled by another session (latest 677bb3f).
+
+### 再開用メッセージ(2026-11-29 13:40) / Resume message
+**日本語(そのまま貼り付け)**: 前の続きです。最初に `F:\runo\PORTING.md` の末尾を読んでください。
+
+VPS は 1.7GB・3コアで、WEB サイトはすべて 200 を返しています。aruaru-llm は GPT-2 で稼働中です(`/etc/systemd/system/aruaru-llm.service.d/50-lowmem.conf`)。
+
+翻訳ワーカー `aruaru-translate` は試運転中です。
+
+- 状態は、`free -m`・スワップ・`NRestarts`・各サイトの応答で確認する。
+- 安定していれば、`MemoryMax=600M` を drop-in にして恒久化する。
+- 不安定なら止める。
+
+VPS が固まったら、ConoHa から再起動したあと `bash tools/vps-recover.sh conoha` を実行します。このスクリプトは AI サービスを止めるので、AI サービスは後から `systemctl start aruaru-llm` で戻します。
+
+その後は、pl2pl c2rust の残り、2MFastAPI、RMojo CALL、RPoRea WebSocket の順に進めます。
+
+決まり: 実測してから完了と書く、秘密は書かない、新しい REST は作らない、返答は日本語のみ。
+
+**English (paste as is)**: Continuing from before. First read the end of `F:\runo\PORTING.md`.
+
+The VPS has 1.7 GB RAM and 3 cores, and every web site returns 200. aruaru-llm runs on GPT-2 (`/etc/systemd/system/aruaru-llm.service.d/50-lowmem.conf`).
+
+The translation worker `aruaru-translate` is on trial.
+
+- Check `free -m`, swap, `NRestarts` and the site responses.
+- If it is stable, make `MemoryMax=600M` permanent with a drop-in.
+- If it is not stable, stop it.
+
+If the VPS hangs, reboot it from ConoHa, then run `bash tools/vps-recover.sh conoha`. The script stops the AI services, so bring them back afterwards with `systemctl start aruaru-llm`.
+
+After that, continue with the remaining pl2pl c2rust items, then 2MFastAPI, RMojo CALL, and RPoRea WebSocket.
+
+Rules: measure before saying done, never write secrets, add no new REST, reply in Japanese only.
