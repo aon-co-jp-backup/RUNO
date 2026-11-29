@@ -354,3 +354,7 @@ elease`(v0.2.14)がHKCU Runで先に立ち上がっていた(インストール�
 ## 2026-11-29 追記: open-kagaku を Connect 化 / open-kagaku moved to Connect
 **日本語**: open-kagaku の7経路(`/v1/*`)を `POST /open_kagaku.Kagaku/*` へ移行し、画面も追従。WSLのビルド後に実サーバーで 新200・旧404(POST/GET)・healthz 200 を実測、push済み。VPSでは動いていないため本番反映なし。残り(自前REST): open-aruaru `open-web-server2`(2)・RS-Red(16)・open-redmine/open-gitea-rest(要確認)・version-control(4)。
 **English**: open-kagaku's 7 `/v1/*` routes moved to `POST /open_kagaku.Kagaku/*` and the page followed; on a live WSL build, new 200, old 404 (POST and GET), healthz 200; pushed. Not on the VPS. Remaining own REST: open-aruaru `open-web-server2` (2), RS-Red (16), open-redmine / open-gitea-rest (to confirm), version-control (4).
+
+## 2026-11-29 追記: open-aruaru `open-web-server2` を Connect 化(コンパイル未確認) / moved to Connect (not compile-checked)
+**日本語**: `/v1/kv`(POST)・`/v1/kv/:key`(GET)を `POST /open_aruaru.Kv/Write`・`Read` へ移し、旧経路は削除。ただしこのディレクトリはワークスペース外の古い試作でビルドできず、**コンパイルも実行も未確認**。README の curl 例は旧記述が残っている可能性あり。残り(自前REST): RS-Red(16)・open-redmine/open-gitea-rest(要確認)・version-control(4)。
+**English**: `/v1/kv` (POST) and `/v1/kv/:key` (GET) moved to `POST /open_aruaru.Kv/Write` and `Read`; old routes removed. This directory is an old prototype outside the workspace and does not build, so it is **neither compile-checked nor run**; README curl examples may still show the old form. Remaining own REST: RS-Red (16), open-redmine / open-gitea-rest (to confirm), version-control (4).
