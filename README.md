@@ -1742,3 +1742,7 @@ Continuing from before. Read the 2026-11-23 sections at the end of `F:\runo\PORT
 ## 2026-11-28 x-tenant の実トラフィック観測 / x-tenant observed in real traffic
 **日本語**: 本番 aruaru-llm(127.0.0.1:4600)の版なし `AdmissionStats` を1回だけ読み取りました(負荷なし)。テナントは `maid-cafe-vsc`(受付4・拒否0・タイムアウト0)だけで、`anonymous` は0件でした。**実際の呼び出し側が `x-tenant` を付けていることを初めて観測**しました。旧 `aruaru_llm.v1.Llm/AdmissionStats` は404で、`.v1` は削除済みです。再起動後の件数なので、ほかの呼び出し側(open-cg-cad・open-koumuten・sftp-git)はまだ観測していません。
 **English**: One read-only call to the versionless `AdmissionStats` on production aruaru-llm (127.0.0.1:4600) shows only the tenant `maid-cafe-vsc` (4 admitted, 0 rejected, 0 timeouts) and no `anonymous`. **This is the first observation of a real caller sending `x-tenant`.** The old `aruaru_llm.v1.Llm/AdmissionStats` returns 404, so `.v1` is gone. Counts reset at restart, so the other callers (open-cg-cad, open-koumuten, sftp-git) are not yet observed.
+
+## 2026-11-29 12:50 VPS不通の状況 / VPS outage status
+**日本語**: VPS(160.251.237.162)は SSH が banner exchange でタイムアウトし、公開サイトも応答しません。ConoHa のコンソールでの確認(再起動)待ちです。1分ごとのジョブがつながり次第、停止中サービスを再開して応答を実測します。pl2pl は 677bb3f(cargo test 72件成功)です。
+**English**: The VPS (160.251.237.162) times out at SSH banner exchange and the public sites do not respond. Waiting for a check (reboot) on the ConoHa console. A per-minute job will restart stopped services and measure responses as soon as it connects. pl2pl is at 677bb3f (72 cargo tests pass).
