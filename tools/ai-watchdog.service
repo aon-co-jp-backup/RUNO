@@ -1,0 +1,5 @@
+[Unit]
+Description=Stop AI services when the VPS runs short of memory or sites fail
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/vps-ai-watchdog.sh
