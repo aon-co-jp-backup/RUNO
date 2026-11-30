@@ -6550,3 +6550,23 @@ Rules: measure before saying done, never write secrets, add no new REST, reply i
 - **2026-11-29 13:45 メール通知 / Mail notice**: ai-watchdog がAIサービスを止めたとき、所有者のアドレスへメールで知らせるようにした(SMTPは既存のLolipop、設定は VPS の `/etc/ai-watchdog.env`、権限600、宛先と秘密はリポジトリに入れない)。わざと条件を満たした試験で「mail sent」を記録(受信は所有者が確認)。*When ai-watchdog stops an AI service it now e-mails the owner (existing Lolipop SMTP; settings in `/etc/ai-watchdog.env` on the VPS, mode 600; the address and secret are not in the repo). A forced trigger logged "mail sent" (the owner confirms receipt).*
 - **2026-11-29 未了: SMTPの切り替え / Open: SMTP switch**: 所有者がLolipopをやめて別の会社へ移るため、Lolipop SMTP(差出人 info@aon.co.jp)を使う設定は後日まとめて切り替える。対象: VPS の `/etc/ai-watchdog.env`、`rs-blog`・`rs-ec` の `20-smtp.conf`、open-easy-web など同じSMTPを使うもの。新しい会社の設定が決まるまで変更しない。*The owner is leaving Lolipop for another provider, so everything using the Lolipop SMTP (sender info@aon.co.jp) will be switched later: `/etc/ai-watchdog.env` on the VPS, the `20-smtp.conf` of `rs-blog` and `rs-ec`, open-easy-web and anything else on the same SMTP. No change until the new provider's settings are decided.*
 - **2026-11-29 15:33 翻訳ワーカー試運転の結果 / Translation worker trial result**: 13:43〜15:23 の10分ごとの監視(11回)で異常0。aruaru-llm・aruaru-translate・open-web-server・open-easy-web は常に稼働、再起動0回、4サイトは常に200、使えるメモリは373〜493MB、負荷は0付近。ai-watchdog の停止記録は通知試験の1回だけ。翻訳ワーカーは稼働を続ける。*Ten-minute monitoring from 13:43 to 15:23 (11 checks) found no problem: the four services stayed active with 0 restarts, all four sites returned 200, available memory was 373 to 493 MB and load near 0. The only ai-watchdog stop was the mail test. The translation worker stays on.*
+
+## 2026-11-30 引っ越し用の再開メッセージ(親セッション+子セッション全部) / Resume message incl. all child sessions
+
+### 日本語(そのまま貼り付け)
+前の続きです。`F:\runo\PORTING.md` 末尾の 2026-11-29 と 2026-11-30 の節を読んでから再開してください。
+**VPS(親セッションの担当)**: 1.7GB・3コア。復旧は `tools/vps-recover.sh`(open-easy-web → open-web-server → 各サイト)。AIは aruaru-llm=GPT-2(`50-lowmem.conf`、MemoryMax=1000M)、翻訳ワーカー=M2M100(MemoryMax=600M)、見張り `ai-watchdog.timer` が1分ごと(停止時メール、設定は `/etc/ai-watchdog.env`)。未了: SMTP を Lolipop から新会社へ切替(所有者の設定待ち)、Actions `vps-recover` のシークレット `VPS_SSH_KEY`・`VPS_HOST` 設定(所有者)、試験メールの受信確認(所有者)。
+**子セッション(すべて停止中、再開は各リポジトリの PORTING.md 末尾から)**
+- pl2pl(`677bb3f`、cargo test 72件): c2rust の残り=構造体/char の `**`、構造体配列の qsort、関数ポインター、未対応の標準関数。c2f・C↔C++・Rust→C/Fortran は別セッションで実装済み。次に 2MFastAPI(sync・wherePivot・back()->withInput())、RMojo の CALL 純Mojo化。
+- RPoRea(`1b85cc8`): behind_proxy・Apache TLS終端・h2c 試験済み。残り=WebSocket(Reaxt の route API が先)。
+- `.v1` 即削除: aruaru-search は本番反映済み。bdg・open-cg-cad・aruaru-tokyo は push済み・本番未反映。open-raid-z・open-web-server は未コミット(テスト未確認)。aruaru-llm・RPoem系・aruaru-IME・open-english が未了。
+- audiocafe-tokyo-rust(`feefd10`): `--cron-tech` の PHP/Rust 突き合わせ、検索窓と動画配置。Rust化(`RUSTIFY-INVENTORY.md`)は残りの PHP(トップ・4401経路・cron.php 2本)。
+- maid-cafe-vsc(`22aa477`、npm test 21件): GitHub Release は所有者の確認待ち、本番の翻訳ワーカー接続は未確認。
+- x-tenant 記録・version-control 通知: 完了(実トラフィックでの x-tenant 観測のみ未了)。
+**決まり**: 確認せず自動で進める(元に戻せない削除・秘密・所有者の認証や実機・システム設定だけ確認)、実測してから完了、秘密は書かない、新しいRESTなし、rm -rf 禁止、`.tmp-*` はコミットしない、音の試験はしない、VPS用ビルドは Ubuntu-24.04+check-glibc.sh、開発・試験は手元PC、返答は日本語のみ。
+
+### English
+Continuing from before. Read the 2026-11-29 and 2026-11-30 sections at the end of `F:\runo\PORTING.md` first.
+**VPS (parent session)**: 1.7 GB / 3 cores. Recovery via `tools/vps-recover.sh` (open-easy-web, then open-web-server, then sites). aruaru-llm runs GPT-2 (MemoryMax=1000M), translation worker M2M100 (MemoryMax=600M), `ai-watchdog.timer` every minute with mail on stop. Open: switch SMTP away from Lolipop (owner), set Actions secrets `VPS_SSH_KEY`/`VPS_HOST` (owner), confirm the test mail arrived (owner).
+**Child sessions (all stopped; resume from each repo's PORTING.md)**: pl2pl `677bb3f` (72 tests; c2rust leftovers: `**`, struct qsort, function pointers, std functions; then 2MFastAPI and RMojo CALL); RPoRea `1b85cc8` (WebSocket left, needs Reaxt route API); `.v1` removal (aruaru-search deployed; bdg/open-cg-cad/aruaru-tokyo pushed not deployed; open-raid-z/open-web-server uncommitted; aruaru-llm, RPoem family, aruaru-IME, open-english open); audiocafe-tokyo-rust `feefd10` (remaining PHP to Rust); maid-cafe-vsc `22aa477` (Release awaits owner); x-tenant and version-control notices done.
+**Rules**: proceed without asking except irreversible deletes, secrets, owner auth/devices, system settings; measure before "done"; no new REST; no rm -rf; never commit `.tmp-*`; no audio tests; VPS builds in Ubuntu-24.04 + check-glibc.sh; reply in Japanese only.
