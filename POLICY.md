@@ -194,7 +194,7 @@
 ## 最優先機能 / Top-priority feature: 組み合わせを選べる変換 (`pl2pl web --backend ...`) (2026-11-19, 10 languages)
 
 ```
-pl2pl web <dir> --backend <rust-axum|rust-poem|fastapi|mfastapi|rpoem|rporea>
+pl2pl web <dir> --backend <rust-axum|rust-poem|fastapi|rfastapi|rpoem|rporea>
                 [--frontend bootstrap-ts|rust-wasm|none] [--db none|mysql|mariadb|postgres|sqlite] --out <dir>
 ```
 COBOL は変換器で、C / C++ / Fortran は「そのままビルドして呼ぶ橋渡し」(`legacy/build.sh`)で、選んだ組み合わせのアプリの骨組みになります。Axum 版は実際に起動して呼び出しの成功を確認済みです(COBOL と C/C++)。RPoem / RPoRea は Bootstrap・TypeScript なし(Rust→WASM)。
@@ -283,7 +283,7 @@ We always build the four **together**. Done: a Reaxt server can join the front d
 - **Правило работы**: незавершённое мы продолжаем **автоматически, не спрашивая подтверждения**. Сначала проверяем на настоящих серверах и только потом пишем «готово». Секреты (пароли) в файлы не пишем, новых REST-API не создаём.
 
 ## 2026-11-19 到達点と再開用メモ(日本語・リミット前)
-**できたこと(pl2pl)**: ①`pl2pl web --backend <rust-axum|rust-poem|fastapi|mfastapi|rpoem|rporea> [--frontend] [--db]` で、サーバー・画面・データベースの組み合わせを選んで変換(COBOL は変換、C・C++・Fortran は元のままビルドして呼ぶ橋渡し)。Axum・Poem・FastAPI は実際に起動して確認済み。②`pl2pl c2rust`(単純な C → Rust、fib で gcc と同じ出力)。③`pl2pl watch` は新版を「まっさらな venv」で試験(WSL)、毎晩 03:00・毎朝 07:00 の自動実行を登録済み。④テストは単体 46 件すべて成功。
+**できたこと(pl2pl)**: ①`pl2pl web --backend <rust-axum|rust-poem|fastapi|rfastapi|rpoem|rporea> [--frontend] [--db]` で、サーバー・画面・データベースの組み合わせを選んで変換(COBOL は変換、C・C++・Fortran は元のままビルドして呼ぶ橋渡し)。Axum・Poem・FastAPI は実際に起動して確認済み。②`pl2pl c2rust`(単純な C → Rust、fib で gcc と同じ出力)。③`pl2pl watch` は新版を「まっさらな venv」で試験(WSL)、毎晩 03:00・毎朝 07:00 の自動実行を登録済み。④テストは単体 46 件すべて成功。
 **未了(確認せず自動で進める)**: C++・Fortran の Rust 化と C の対応範囲の拡大(ポインタ・構造体・配列)、gfortran での橋渡しの実機確認、RPoem/RPoRea の起動確認、COBOL を別 OS の COBOL へ直す機能の拡張、メール到達の確認、Kokkos の GPU 実行(新しい GPU の機械が必要)、8 か国語文書の更新。クラウド定期実行は GitHub 接続待ち(https://claude.ai/connect-github)。
 **人に確認すること**: 元の COBOL_to / Java_to の削除だけ(元に戻せないので最後に確認)。
 **再開の手順**: `F:\pl2pl` の `PORTING.md` 末尾を読む。開発・試験はこの PC(WSL)、VPS は配備と確認だけ。`git pull` は VPS の `/root/easy-web.tokyo/pl2pl` で `--ff-only`。
@@ -1026,7 +1026,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 - 4姉妹: `RPoem`、`open-cosmo`、`Reaxt`、`RPoRea`。姉妹: `RMojo`、`RS-TypeScript`、`RS-JavaScript`、`RS-Node.js`
 - AI・計算: `aruaru-llm`、`open-cuda`、`open-cpu`、`open-directx`、`rs-whisper`
 - 会話・入力: `open-tv-chat`、`open-LiveKit`、`aruaru-IME`
-- 基盤・運用: `open-web-server`、`open-easy-web`、`RS-JSON`、`version-control`、`runo`(この索引)、`2FastAPI`、`MFastAPI`
+- 基盤・運用: `open-web-server`、`open-easy-web`、`RS-JSON`、`version-control`、`runo`(この索引)、`2FastAPI`、`RFastAPI`
 
 **この日の到達点**: 4姉妹のCIは成功。`open-tv-chat` の翻訳モデルMADLAD-400 3B(q4k、1.65GB、`F:\_work\models\madlad400-3b-mt-q4k`)をダウンロードし、WSL(`~/mt/candle`のquantized-t5例を改造、環境変数`MT_TOKENIZER`)でCPU実行に成功。ja→enは自然(「It's a very nice day today. Can we go for a walk together?」)、en→jaは前半を落とした。速度は約1.4語/秒、1回約37秒(読み込み込み、メモリ約4.8GB)で、**リアルタイムには遅い**。
 **未了(この順)**: (1)`rs-whisper-transcribe`(引数にモデルと音声を渡す。例は `F:\_work\whisper.cpp\samples\jfk.wav`、`ggml-tiny.bin`)で文字起こし→MADLADで翻訳する通し計測、(2)結果を `open-tv-chat` の文書(日本語)へ記録し、古い「ダウンロード許可待ち」の行を直す、(3)Mac・iPhone実機確認(実機なし)、(4)aruaru-IME v0.2.30のexeインストール試験。
@@ -1038,7 +1038,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 - Four sisters: `RPoem`, `open-cosmo`, `Reaxt`, `RPoRea`; related: `RMojo`, `RS-TypeScript`, `RS-JavaScript`, `RS-Node.js`
 - AI/compute: `aruaru-llm`, `open-cuda`, `open-cpu`, `open-directx`, `rs-whisper`
 - Chat/input: `open-tv-chat`, `open-LiveKit`, `aruaru-IME`
-- Infrastructure: `open-web-server`, `open-easy-web`, `RS-JSON`, `version-control`, `runo` (this index), `2FastAPI`, `MFastAPI`
+- Infrastructure: `open-web-server`, `open-easy-web`, `RS-JSON`, `version-control`, `runo` (this index), `2FastAPI`, `RFastAPI`
 
 **Reached today**: CI of the four sisters is green. For `open-tv-chat`, MADLAD-400 3B (q4k, 1.65 GB, `F:\_work\models\madlad400-3b-mt-q4k`) was downloaded and runs on CPU in WSL (candle's quantized-t5 example, patched with env `MT_TOKENIZER`, in `~/mt/candle`). ja-to-en reads naturally; en-to-ja dropped the first sentence. Speed is about 1.4 tokens/s and about 37 s per call including loading (about 4.8 GB RAM): **too slow for real time**.
 **Open (in order)**: (1) an end-to-end measurement: `rs-whisper-transcribe` (pass model and audio; sample `F:\_work\whisper.cpp\samples\jfk.wav`, `ggml-tiny.bin`) then MADLAD; (2) record the result in `open-tv-chat` docs (Japanese) and fix the stale "waiting for download permission" line; (3) real Mac/iPhone checks (no devices); (4) install test of the aruaru-IME v0.2.30 exe.
@@ -1180,19 +1180,19 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 
 ## 2026-11-25 同時開発の方針 / Policy: develop together
 
-**日本語**: 方針(2026-11-25、ユーザー指示): 未了は確認なしで完成まで自動で進める。需要が少ない・1からの大規模な開発が必要でも、別の方式で済ませず真摯に作り直す。特に COBOL_to・Java_to・MFastAPI・2MFastAPI(他の言語・フレームワークから MFastAPI 互換へ変換。Node.js・TypeScript は例外的に選択可で、選ばない選択も可)・RMojo・RPoRea・2RPoRea(他の言語から RPoRea=RPoem+Reaxt へ変換。Reaxt は React・Next.js・Nuxt.js・Nest.js 相当)・Reaxt を同時に開発する。2RPoRea は 2026-11-25 に新設(検出 scan のみ、変換は未着手)。
+**日本語**: 方針(2026-11-25、ユーザー指示): 未了は確認なしで完成まで自動で進める。需要が少ない・1からの大規模な開発が必要でも、別の方式で済ませず真摯に作り直す。特に COBOL_to・Java_to・RFastAPI・2RFastAPI(他の言語・フレームワークから RFastAPI 互換へ変換。Node.js・TypeScript は例外的に選択可で、選ばない選択も可)・RMojo・RPoRea・2RPoRea(他の言語から RPoRea=RPoem+Reaxt へ変換。Reaxt は React・Next.js・Nuxt.js・Nest.js 相当)・Reaxt を同時に開発する。2RPoRea は 2026-11-25 に新設(検出 scan のみ、変換は未着手)。
 
-**English**: Policy (2026-11-25, user instruction): carry unfinished work through to completion without asking. Even when demand is low or a large from-scratch rewrite is needed, do the real work instead of substituting another approach. Developed together: COBOL_to, Java_to, MFastAPI, 2MFastAPI (converts other languages and frameworks to MFastAPI-compatible code; Node.js and TypeScript are an optional exception and choosing neither is allowed), RMojo, RPoRea, 2RPoRea (converts other languages to RPoRea = RPoem + Reaxt; Reaxt is the Rust equivalent of React, Next.js, Nuxt.js and Nest.js) and Reaxt. 2RPoRea was created on 2026-11-25 (detection `scan` only; conversion not started).
+**English**: Policy (2026-11-25, user instruction): carry unfinished work through to completion without asking. Even when demand is low or a large from-scratch rewrite is needed, do the real work instead of substituting another approach. Developed together: COBOL_to, Java_to, RFastAPI, 2RFastAPI (converts other languages and frameworks to RFastAPI-compatible code; Node.js and TypeScript are an optional exception and choosing neither is allowed), RMojo, RPoRea, 2RPoRea (converts other languages to RPoRea = RPoem + Reaxt; Reaxt is the Rust equivalent of React, Next.js, Nuxt.js and Nest.js) and Reaxt. 2RPoRea was created on 2026-11-25 (detection `scan` only; conversion not started).
 
 <!-- directive-20261125-1130 -->
 ## 2026-11-25 指示(11:30 まで確認不要) / Directive (no confirmation until 11:30)
-**日本語**: 2026-11-25 11:30 まで、未了は確認なしで完成まで自動で進める。需要が少ない・必要性が低いと判断される、あるいは1から大規模に作り直す必要があっても、別の方式で済ませず、正面から作り直す。同時に開発する対象: COBOL_to・Java_to・MFastAPI・2MFastAPI(他の言語・フレームワークから MFastAPI 互換へ。Node.js・TypeScript は例外的に選べ、選ばない選択も可能)・RMojo・RPoRea(RPoem と Reaxt の統合)・2RPoRea(他の言語・フレームワークから RPoRea へ)・Reaxt(React+Next.js+Nuxt.js+Nest.js の統合)。1つ変えたら他を確認し、README・CLAUDE・PORTING・POLICY を日英で同じ日に更新する。
-**English**: Until 2026-11-25 11:30, carry unfinished work through to completion automatically without asking. Even if demand looks low or a large from-scratch rewrite is needed, do not substitute another approach; do the real work. Developed together: COBOL_to, Java_to, MFastAPI, 2MFastAPI (converts other languages and frameworks to MFastAPI-compatible code; Node.js and TypeScript are an optional exception and choosing neither is allowed), RMojo, RPoRea (RPoem and Reaxt integrated), 2RPoRea (converts other languages and frameworks to RPoRea) and Reaxt (React + Next.js + Nuxt.js + Nest.js integrated). When one changes, check the others and update README, CLAUDE, PORTING and POLICY in Japanese and English the same day.
+**日本語**: 2026-11-25 11:30 まで、未了は確認なしで完成まで自動で進める。需要が少ない・必要性が低いと判断される、あるいは1から大規模に作り直す必要があっても、別の方式で済ませず、正面から作り直す。同時に開発する対象: COBOL_to・Java_to・RFastAPI・2RFastAPI(他の言語・フレームワークから RFastAPI 互換へ。Node.js・TypeScript は例外的に選べ、選ばない選択も可能)・RMojo・RPoRea(RPoem と Reaxt の統合)・2RPoRea(他の言語・フレームワークから RPoRea へ)・Reaxt(React+Next.js+Nuxt.js+Nest.js の統合)。1つ変えたら他を確認し、README・CLAUDE・PORTING・POLICY を日英で同じ日に更新する。
+**English**: Until 2026-11-25 11:30, carry unfinished work through to completion automatically without asking. Even if demand looks low or a large from-scratch rewrite is needed, do not substitute another approach; do the real work. Developed together: COBOL_to, Java_to, RFastAPI, 2RFastAPI (converts other languages and frameworks to RFastAPI-compatible code; Node.js and TypeScript are an optional exception and choosing neither is allowed), RMojo, RPoRea (RPoem and Reaxt integrated), 2RPoRea (converts other languages and frameworks to RPoRea) and Reaxt (React + Next.js + Nuxt.js + Nest.js integrated). When one changes, check the others and update README, CLAUDE, PORTING and POLICY in Japanese and English the same day.
 
 <!-- directive-20261125-mojo -->
-## 2026-11-25 追記: MFastAPI は Mojo から使えること / Addendum: MFastAPI must be usable from Mojo
-**日本語**: MFastAPI は **Mojo から使用できる仕様**を保つ(Python 構文・Rust 実装・Mojo 対応、Windows では RMojo の `compat/wsl-bridge` 経由で WSL 上の Mojo を使う)。2MFastAPI の変換結果も Mojo から使えること。現状: `mojo/` は参照実装で、段階B・Cのサーバーは実験的。Mojo からの呼び出しの実機確認は、確認済みの範囲だけを「確認済み」と書く。11:30 まで確認なしで自動で進める。
-**English**: MFastAPI keeps the **specification of being usable from Mojo** (Python syntax, Rust core, Mojo support; on Windows the real Mojo in WSL is driven through RMojo's `compat/wsl-bridge`). Output of 2MFastAPI must be usable from Mojo too. Current state: `mojo/` is a reference implementation and its stage B/C servers are experimental. Only what was actually run is called "verified". Continue automatically without asking until 11:30.
+## 2026-11-25 追記: RFastAPI は Mojo から使えること / Addendum: RFastAPI must be usable from Mojo
+**日本語**: RFastAPI は **Mojo から使用できる仕様**を保つ(Python 構文・Rust 実装・Mojo 対応、Windows では RMojo の `compat/wsl-bridge` 経由で WSL 上の Mojo を使う)。2RFastAPI の変換結果も Mojo から使えること。現状: `mojo/` は参照実装で、段階B・Cのサーバーは実験的。Mojo からの呼び出しの実機確認は、確認済みの範囲だけを「確認済み」と書く。11:30 まで確認なしで自動で進める。
+**English**: RFastAPI keeps the **specification of being usable from Mojo** (Python syntax, Rust core, Mojo support; on Windows the real Mojo in WSL is driven through RMojo's `compat/wsl-bridge`). Output of 2RFastAPI must be usable from Mojo too. Current state: `mojo/` is a reference implementation and its stage B/C servers are experimental. Only what was actually run is called "verified". Continue automatically without asking until 11:30.
 
 - **2026-11-25 REST風ルートの再集計(簡易)**: 0本=aruaru-search・e-gov・aon.tokyo・aruaru-IME・aruaru-db・open-cosmo。残り=RS-Ops 22本(全面REST、Connect化未了)、open-gitea-rest 27本(`/api/accounts*`、本体open-giteaとの関係を要確認)。数字は検索ベースの目安で、本番確認はしていない。詳細は `API-REST-REMAINING-20261106.md` 末尾。*Rough re-count on origin/main: 0 in aruaru-search, e-gov, aon.tokyo, aruaru-IME, aruaru-db, open-cosmo; RS-Ops 22 (fully REST) and open-gitea-rest 27 (`/api/accounts*`, relation to the main open-gitea unconfirmed) remain; search-based guide, no production check. Details at the end of `API-REST-REMAINING-20261106.md`.*
 
@@ -1233,14 +1233,14 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 ## 2026-11-26 引っ越し用の再開メッセージ(RPoRea の nginx/Apache 試験を含む) / Resume message for moving accounts
 
 ### 日本語
-**到達点**: (1) RPoRea は本物の nginx と Apache(mod_proxy)の後ろで動作確認済み(127.0.0.1のみ、`/app/` 200、パス切り取り、`X-Forwarded-For` 追記、`X-Forwarded-Prefix`、Host保持。`RPoRea/scripts-proxy-test.sh`、push済み)。(2) RMojo の公開API(`compile_source`/`call`/`call_limited`)と MFastAPI の RMojo 橋渡し(`rmojobridge.rs`)は push 済み。(3) Versionless 統合(`.v1` 即削除)の状況は直前の節「2026-11-26 Versionless統合」のとおり。
-**未了**: RPoRea の `behind_proxy` を `serve` へ組み込む、WebSocket・h2c の転送試験、TLS 終端の `X-Forwarded-Proto` 実確認、RPoRea と RPoem `open-runo-appserver` の連携、MFastAPI の複数ワーカー・`runtime:"rmojo"`、2RPoRea の Node系/画面側の Reaxt 変換、`.v1` 即削除の残り(RS-EC/Blog/Sync・open-gitea・open-redmine・aruaru-llm・RPoem系・aruaru-IME・open-english・小規模API)、Mac・iPhone実機、x-tenant の実トラフィック観測。
-**再開用メッセージ(そのまま貼り付け)**: 前の続きです。`F:\runo\PORTING.md` 末尾の「2026-11-26」の各節を読んでから、COBOL_to・Java_to・MFastAPI・2MFastAPI・RMojo・RPoRea・2RPoRea・Reaxt・pl2pl の未了を確認なしで自動で進めてください。まず RPoRea の `behind_proxy` を `serve` に組み込み、nginx/Apache 試験(`scripts-proxy-test.sh`、WSL Ubuntu-24.04)を再実行。決まり: 本物で確認してから完了、秘密は書かない、新しいRESTは作らない(Versionless・Connectのみ)、音を鳴らす/録る試験はしない、VPS用ビルドは `Ubuntu-24.04`+`check-glibc.sh`、開発・試験は手元PC、元のCOBOL_to/Java_toの削除だけ確認、返答は日本語のみ。
+**到達点**: (1) RPoRea は本物の nginx と Apache(mod_proxy)の後ろで動作確認済み(127.0.0.1のみ、`/app/` 200、パス切り取り、`X-Forwarded-For` 追記、`X-Forwarded-Prefix`、Host保持。`RPoRea/scripts-proxy-test.sh`、push済み)。(2) RMojo の公開API(`compile_source`/`call`/`call_limited`)と RFastAPI の RMojo 橋渡し(`rmojobridge.rs`)は push 済み。(3) Versionless 統合(`.v1` 即削除)の状況は直前の節「2026-11-26 Versionless統合」のとおり。
+**未了**: RPoRea の `behind_proxy` を `serve` へ組み込む、WebSocket・h2c の転送試験、TLS 終端の `X-Forwarded-Proto` 実確認、RPoRea と RPoem `open-runo-appserver` の連携、RFastAPI の複数ワーカー・`runtime:"rmojo"`、2RPoRea の Node系/画面側の Reaxt 変換、`.v1` 即削除の残り(RS-EC/Blog/Sync・open-gitea・open-redmine・aruaru-llm・RPoem系・aruaru-IME・open-english・小規模API)、Mac・iPhone実機、x-tenant の実トラフィック観測。
+**再開用メッセージ(そのまま貼り付け)**: 前の続きです。`F:\runo\PORTING.md` 末尾の「2026-11-26」の各節を読んでから、COBOL_to・Java_to・RFastAPI・2RFastAPI・RMojo・RPoRea・2RPoRea・Reaxt・pl2pl の未了を確認なしで自動で進めてください。まず RPoRea の `behind_proxy` を `serve` に組み込み、nginx/Apache 試験(`scripts-proxy-test.sh`、WSL Ubuntu-24.04)を再実行。決まり: 本物で確認してから完了、秘密は書かない、新しいRESTは作らない(Versionless・Connectのみ)、音を鳴らす/録る試験はしない、VPS用ビルドは `Ubuntu-24.04`+`check-glibc.sh`、開発・試験は手元PC、元のCOBOL_to/Java_toの削除だけ確認、返答は日本語のみ。
 
 ### English
-**Reached**: (1) RPoRea is verified behind real nginx and Apache (mod_proxy), bound to 127.0.0.1: `/app/` 200, path stripping, `X-Forwarded-For` appended, `X-Forwarded-Prefix` set, Host preserved (`RPoRea/scripts-proxy-test.sh`, pushed). (2) RMojo's public API (`compile_source`/`call`/`call_limited`) and MFastAPI's RMojo bridge (`rmojobridge.rs`) are pushed. (3) The Versionless merge (`.v1` removed at once) stands as in the previous section "2026-11-26 Versionless統合".
-**Open**: wire RPoRea's `behind_proxy` into `serve`, WebSocket/h2c forwarding tests, a real `X-Forwarded-Proto` check behind TLS termination, linking RPoRea with RPoem's `open-runo-appserver`, MFastAPI multiple workers and `runtime:"rmojo"`, 2RPoRea Node-style and frontend conversion to Reaxt, the remaining `.v1` removals (RS-EC/Blog/Sync, open-gitea, open-redmine, aruaru-llm, RPoem family, aruaru-IME, open-english, small APIs), real Mac/iPhone devices, observing x-tenant with real traffic.
-**Resume message (paste as is)**: Continuing from before. Read the "2026-11-26" sections at the end of `F:\runo\PORTING.md`, then keep working through the open items of COBOL_to, Java_to, MFastAPI, 2MFastAPI, RMojo, RPoRea, 2RPoRea, Reaxt and pl2pl without asking. Start by wiring RPoRea's `behind_proxy` into `serve` and re-running the nginx/Apache test (`scripts-proxy-test.sh`, WSL Ubuntu-24.04). Rules: verify on real systems before "done", never write secrets, no new REST (Versionless Connect only), no sound-playing/recording tests, VPS builds in `Ubuntu-24.04` plus `check-glibc.sh`, develop and test on the local PC, only deleting the original COBOL_to/Java_to needs confirmation, reply in Japanese only.
+**Reached**: (1) RPoRea is verified behind real nginx and Apache (mod_proxy), bound to 127.0.0.1: `/app/` 200, path stripping, `X-Forwarded-For` appended, `X-Forwarded-Prefix` set, Host preserved (`RPoRea/scripts-proxy-test.sh`, pushed). (2) RMojo's public API (`compile_source`/`call`/`call_limited`) and RFastAPI's RMojo bridge (`rmojobridge.rs`) are pushed. (3) The Versionless merge (`.v1` removed at once) stands as in the previous section "2026-11-26 Versionless統合".
+**Open**: wire RPoRea's `behind_proxy` into `serve`, WebSocket/h2c forwarding tests, a real `X-Forwarded-Proto` check behind TLS termination, linking RPoRea with RPoem's `open-runo-appserver`, RFastAPI multiple workers and `runtime:"rmojo"`, 2RPoRea Node-style and frontend conversion to Reaxt, the remaining `.v1` removals (RS-EC/Blog/Sync, open-gitea, open-redmine, aruaru-llm, RPoem family, aruaru-IME, open-english, small APIs), real Mac/iPhone devices, observing x-tenant with real traffic.
+**Resume message (paste as is)**: Continuing from before. Read the "2026-11-26" sections at the end of `F:\runo\PORTING.md`, then keep working through the open items of COBOL_to, Java_to, RFastAPI, 2RFastAPI, RMojo, RPoRea, 2RPoRea, Reaxt and pl2pl without asking. Start by wiring RPoRea's `behind_proxy` into `serve` and re-running the nginx/Apache test (`scripts-proxy-test.sh`, WSL Ubuntu-24.04). Rules: verify on real systems before "done", never write secrets, no new REST (Versionless Connect only), no sound-playing/recording tests, VPS builds in `Ubuntu-24.04` plus `check-glibc.sh`, develop and test on the local PC, only deleting the original COBOL_to/Java_to needs confirmation, reply in Japanese only.
 
 ## 2026-11-26 運用の決まり(追記) / Operating rules (addendum)
 **日本語**: (1) 変更を元に戻す(`git checkout`・`reset`)前に必ず `git diff` で中身を確認する(他セッションの未コミット編集を消さないため)。(2) 本番ログインの確認は管理者メールOTPで、1サービスずつ、確認用データは削除しログアウトする。`otp_qr` 等へ変えたら必ず `otp` へ戻す。(3) APIは版なし(Versionless)・Connectのみ、新しいRESTは作らない。
@@ -1262,7 +1262,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 **完了(push済み・実測済み)**
 - COBOL_to `c8f2587`: Java出力がファイル入出力・SORT/MERGE・SQL(`setSqlHandler`)・範囲つきINSPECTに対応。対象19本がPython出力と一致(miscはPython側が例外で比較不可)。生成サーバーはcurlで200/404/400/405。cargo test 26件。
 - RMojo `63d4e4b`: COBOL→Mojoで20本中12本が実Mojo 1.2でPythonと一致。sql1〜7とmiscは作業中。
-- 2MFastAPI `f2336a1`・`beea23a`: Laravel→MFastAPI。コントローラー・prefix/name/middleware/controllerグループ・resource・Request・Eloquent(SQLAlchemy Core)・Blade(Jinja2)。middlewareは実装を入れるまで既定で501。テスト17件、uvicorn+curlで実測。未対応=validate()・リレーション/更新/削除・DB::・Bladeコンポーネント。
+- 2RFastAPI `f2336a1`・`beea23a`: Laravel→RFastAPI。コントローラー・prefix/name/middleware/controllerグループ・resource・Request・Eloquent(SQLAlchemy Core)・Blade(Jinja2)。middlewareは実装を入れるまで既定で501。テスト17件、uvicorn+curlで実測。未対応=validate()・リレーション/更新/削除・DB::・Bladeコンポーネント。
 - pl2pl c2rust `157ae23`: int/double昇格・配列引数・2次元配列・構造体・ポインター出力引数。gcc/rustcで出力一致、テスト60件。ポインター変数・malloc・文字列・マクロ・ファイル・標準関数は作業中。
 - pl2pl c2f・C↔C++・Rust→C/Fortran: `93d1467`(別セッション)。
 - x-tenant記録: runo `68d962f` ほか各リポジトリ。open-giteaの認証なし`ListRepos`は仕様と判断。
@@ -1272,13 +1272,13 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 **進行中のセッション**: `.v1`即削除の残り、RPoRea(behind_proxyのserve組み込み・WebSocket/h2c・X-Forwarded-Proto)、Rust化。
 **所有者の操作が要る**: RS-BlogのQRログイン・open-giteaの管理操作(メールOTP)、RS-Syncの実同期(トークン)、`F:\_wt-*`・`F:\_work_*`・`F:\_restdeploy`の削除。
 
-**再開用メッセージ**: 前の続きです。`F:\runo\PORTING.md`末尾「2026-11-26 リミット前のチェックポイント」を読み、未了(RMojoのsql1〜7・misc、pl2pl c2rustのポインター/文字列等、2MFastAPIのvalidate/リレーション、`.v1`即削除、RPoRea、Rust化)を確認なしで進めてください。区切りごとにREADME/CLAUDE/PORTING/POLICYを日英で更新してpush。決まり: 実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
+**再開用メッセージ**: 前の続きです。`F:\runo\PORTING.md`末尾「2026-11-26 リミット前のチェックポイント」を読み、未了(RMojoのsql1〜7・misc、pl2pl c2rustのポインター/文字列等、2RFastAPIのvalidate/リレーション、`.v1`即削除、RPoRea、Rust化)を確認なしで進めてください。区切りごとにREADME/CLAUDE/PORTING/POLICYを日英で更新してpush。決まり: 実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
 
 ### English
 **Done (pushed and measured)**
 - COBOL_to `c8f2587`: Java output supports file I/O, SORT/MERGE, SQL (`setSqlHandler`) and INSPECT with AFTER/BEFORE; 19 samples match Python (misc cannot be compared, Python itself throws). The generated server answers 200/404/400/405 via curl; 26 tests pass.
 - RMojo `63d4e4b`: COBOL to Mojo, 12 of 20 samples match Python on real Mojo 1.2; sql1-7 and misc in progress.
-- 2MFastAPI `f2336a1`, `beea23a`: Laravel to MFastAPI with controllers, prefix/name/middleware/controller groups, resource, Request, Eloquent (SQLAlchemy Core) and Blade (Jinja2). Middleware routes return 501 until implemented. 17 tests, measured with uvicorn and curl. Not yet: validate(), relations/update/delete, DB::, Blade components.
+- 2RFastAPI `f2336a1`, `beea23a`: Laravel to RFastAPI with controllers, prefix/name/middleware/controller groups, resource, Request, Eloquent (SQLAlchemy Core) and Blade (Jinja2). Middleware routes return 501 until implemented. 17 tests, measured with uvicorn and curl. Not yet: validate(), relations/update/delete, DB::, Blade components.
 - pl2pl c2rust `157ae23`: int/double promotion, array params, 2D arrays, structs, pointer out-params; output matches gcc vs rustc; 60 tests. Pointer variables, malloc, strings, macros, files and std functions in progress.
 - pl2pl c2f, C<->C++, Rust->C/Fortran: `93d1467` (separate session).
 - x-tenant records: runo `68d962f` and each repo; open-gitea's unauthenticated `ListRepos` judged as by design.
@@ -1288,7 +1288,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 **Sessions in progress**: remaining `.v1` removal, RPoRea (behind_proxy in serve, WebSocket/h2c, X-Forwarded-Proto), Rustify.
 **Needs the owner**: RS-Blog QR login and open-gitea admin flow (e-mail OTP), RS-Sync real sync (token), deleting `F:\_wt-*`, `F:\_work_*`, `F:\_restdeploy`.
 
-**Resume message**: Continuing from before. Read "2026-11-26 リミット前のチェックポイント" at the end of `F:\runo\PORTING.md`, then keep working through the open items (RMojo sql1-7 and misc, pl2pl c2rust pointers/strings, 2MFastAPI validate/relations, `.v1` removal, RPoRea, Rustify) without asking. Update README/CLAUDE/PORTING/POLICY in Japanese and English at each milestone and push. Rules: measure before saying done, never write secrets, no new REST, reply in Japanese only.
+**Resume message**: Continuing from before. Read "2026-11-26 リミット前のチェックポイント" at the end of `F:\runo\PORTING.md`, then keep working through the open items (RMojo sql1-7 and misc, pl2pl c2rust pointers/strings, 2RFastAPI validate/relations, `.v1` removal, RPoRea, Rustify) without asking. Update README/CLAUDE/PORTING/POLICY in Japanese and English at each milestone and push. Rules: measure before saying done, never write secrets, no new REST, reply in Japanese only.
 
 ## 2026-11-26 Rust化の再開用メモ / Rustify resume memo
 **日本語**: 到達点=一覧 `runo/RUSTIFY-INVENTORY.md`(102リポジトリ)作成、audiocafe.tokyo の多言語ページ51本を Rust へ移植し本番切替(audiocafe-tokyo-rust `be24174`、PHP版とバイト一致、PHPへのアクセス0)。未了=audiocafe.tokyo のトップ `/index.php`(8,382行)・残り全部を受ける経路(4401)・`aruaru/cron.php`・`aruaru-lady/cron.php`、その後は一覧の優先2以降(old.aon.tokyo・aruaru-db-archive の稼働確認、ネットワークに出る Python)。PHPサービスは移植が済むまで止めない。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""easy-web.tokyo の紹介ページ(MFastAPI / RMojo / 2FastAPI / 2FastAPI-VSC と各 /demo)を、新版に自動追従させる。
+"""easy-web.tokyo の紹介ページ(RFastAPI / RMojo / 2FastAPI / 2FastAPI-VSC と各 /demo)を、新版に自動追従させる。
 
 VPS のタイマー(1時間ごと)から実行する。標準ライブラリのみ。やること:
 1. 4製品の最新リリース(GitHub)と、上流(Python / Flask / Django / FastAPI / Starlette / Rust / Mojo)の最新版を取得する。
@@ -17,7 +17,7 @@ import re
 import sys
 import urllib.request
 
-PRODUCTS = ["MFastAPI", "RMojo", "2FastAPI", "2FastAPI-VSC", "2Poem", "2MFastAPI"]
+PRODUCTS = ["RFastAPI", "RMojo", "2FastAPI", "2FastAPI-VSC", "2Poem", "2RFastAPI"]
 ORG = "aon-co-jp"
 MARK_BEGIN = "<!-- latest-versions:begin -->"
 MARK_END = "<!-- latest-versions:end -->"
@@ -144,7 +144,7 @@ def inject(path):
 def main(argv):
     root = next((a for a in argv if not a.startswith("--")), "/root/easy-web-intros")
     dry = "--dry-run" in argv
-    prev_path = os.path.join(root, "MFastAPI", "versions.json")
+    prev_path = os.path.join(root, "RFastAPI", "versions.json")
     try:
         with open(prev_path, encoding="utf-8") as f:
             prev = json.load(f)
