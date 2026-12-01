@@ -6689,3 +6689,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-01 RPoem の `.v1` 確認
 **日本語**: RPoem のコードに `open_runo.admin.v1` が残るのは「旧名が404になる」ことを確かめる試験1か所のみ(demo.v1 とgrpc標準は対象外)。実装は版なし。
 **English**: In RPoem the only remaining `open_runo.admin.v1` is a test asserting the old name returns 404 (demo.v1 and gRPC standard names excluded). The implementation is versionless.
+
+## 2026-12-01 aruaru-llm の本番確認
+**日本語**: VPS上で `aruaru_llm.Llm/Runtime` が200、旧 `aruaru_llm.v1.Llm/Runtime` が404(読み取りのみ)。aruaru-llm の `.v1` 即削除は本番で確認済み。
+**English**: On the VPS `aruaru_llm.Llm/Runtime` returns 200 and the old `aruaru_llm.v1.Llm/Runtime` returns 404 (read-only). The `.v1` removal in aruaru-llm is confirmed in production.
