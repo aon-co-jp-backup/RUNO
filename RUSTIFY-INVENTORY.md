@@ -9,7 +9,7 @@
 | 1 | audiocafe-tokyo-php | PHP 1.7MB | VPS(audiocafe.tokyo の一部ページ・cron の `--cron-tech`) | 受ける | **対象**。Rust 版 `audiocafe-tokyo-rust` が既にありトップは Rust。残る PHP の経路を洗い出して Rust 版へ移す |
 | 2 | old.aon.tokyo | PHP・Python | 要確認(aon.tokyo は Rust で TOP 404) | 要確認 | 本番で動いていなければ対象外(凍結)、動いていれば移植 |
 | 3 | aruaru-db-archive | PHP 439KB | 非公開・保管用 | 受けない見込み | 要確認(保管データなら対象外) |
-| 4 | 2FastAPI・MFastAPI・2MFastAPI・2Poem・2RPoRea・RMojo・Java_to・pl2pl | Python | 配布物(CLI) | ローカル | **並行担当あり**。重ならないよう各担当へ委ねる。MFastAPI は Python 構文互換が仕様なので Python 部分は残す |
+| 4 | 2FastAPI・RFastAPI・2RFastAPI・2Poem・2RPoRea・RMojo・Java_to・pl2pl | Python | 配布物(CLI) | ローカル | **並行担当あり**。重ならないよう各担当へ委ねる。RFastAPI は Python 構文互換が仕様なので Python 部分は残す |
 | 5 | open-network-amp・open-av-amp・ftp-auto-sync・OnlineTimeRecorder | Python | 手元/配布 | 一部(ネットワーク) | 対象(ネットワークに出るものから) |
 | 6 | open-vsc-claude・2FastAPI-VSC | TS/JS | VS Code 拡張 | — | **不可**(VS Code 拡張は JS 必須) |
 | — | 各 Kotlin/Java/Swift(Android/iOS) | Kotlin 等 | 端末アプリ | — | **不可**(UI 層。中身は既に Rust の .so) |
@@ -44,7 +44,7 @@ Inventory of 102 repositories with non-Rust code (GitHub language bytes, not lin
 | open-aruaru |  public | 979KB | TypeScript 125KB, PowerShell 85KB, HTML 68KB, Shell 44KB, JavaScript 23KB |
 | aruaru-db |  public | 1225KB | TypeScript 205KB, Python 22KB, Java 16KB, Kotlin 16KB, Mojo 14KB |
 | 2FastAPI |  public | 0KB | Python 257KB, HTML 25KB, Shell 7KB, PowerShell 5KB, Inno Setup 1KB |
-| MFastAPI |  public | 72KB | Python 99KB, Mojo 50KB, Shell 30KB, HTML 30KB, C 15KB |
+| RFastAPI |  public | 72KB | Python 99KB, Mojo 50KB, Shell 30KB, HTML 30KB, C 15KB |
 | open-vsc-claude |  public | 0KB | JavaScript 116KB, TypeScript 106KB, HTML 0KB |
 | ftp-auto-sync |  public | 0KB | Python 213KB, PowerShell 2KB, Inno Setup 1KB, Batchfile 0KB |
 | RS-Sync |  public | 397KB | HTML 137KB, Kotlin 29KB, Inno Setup 5KB, Shell 3KB, PowerShell 3KB |
@@ -70,7 +70,7 @@ Inventory of 102 repositories with non-Rust code (GitHub language bytes, not lin
 | RS-Ops |  public | 111KB | HTML 52KB, Inno Setup 3KB, PowerShell 2KB, Shell 1KB |
 | open-directx |  public | 831KB | HLSL 43KB, PowerShell 15KB |
 | open-gitea |  public | 212KB | JavaScript 25KB, HTML 17KB, PowerShell 7KB, Shell 5KB, Inno Setup 2KB |
-| 2MFastAPI |  public | 0KB | HTML 30KB, Python 28KB, Shell 0KB |
+| 2RFastAPI |  public | 0KB | HTML 30KB, Python 28KB, Shell 0KB |
 | RPoem |  public | 1994KB | HTML 19KB, Kotlin 16KB, Shell 7KB, Inno Setup 4KB, Makefile 3KB |
 | OnlineTimeRecorder |  public | 0KB | Python 26KB, HTML 22KB, CSS 5KB |
 | pdf-r2l-rs |  public | 74KB | Kotlin 34KB, PowerShell 5KB, HTML 4KB, Shell 4KB, Inno Setup 2KB |
