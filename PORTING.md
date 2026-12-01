@@ -6685,3 +6685,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-01 open-english の `.v1` 確認
 **日本語**: origin の open-english を新規cloneして確認。コード内の `openenglish.v1` は0件(文書のみ)。手元の `F:\open-english` は ahead 3 / behind 162 の分岐なので触らない。残り=aruaru-llm の実メソッドでの本番確認、RPoem系。
 **English**: A fresh clone of origin open-english has 0 `openenglish.v1` in code (docs only). The local `F:\open-english` has diverged (ahead 3, behind 162) and is left alone. Open: confirming aruaru-llm in production with a real method; the RPoem family.
+
+## 2026-12-01 RPoem の `.v1` 確認
+**日本語**: RPoem のコードに `open_runo.admin.v1` が残るのは「旧名が404になる」ことを確かめる試験1か所のみ(demo.v1 とgrpc標準は対象外)。実装は版なし。
+**English**: In RPoem the only remaining `open_runo.admin.v1` is a test asserting the old name returns 404 (demo.v1 and gRPC standard names excluded). The implementation is versionless.
