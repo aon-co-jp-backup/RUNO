@@ -6681,3 +6681,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-01 version-control通知6件の対応(18:27受信)
 **日本語**: 済み=open-cosmo url 2.5.9(RUSTSEC-2026-0592、`5838bcc`)、jsonschema 0.64(RPoem `42da32d`・open-cosmo `0efc45e`)、open-cuda windows 0.101(`d060566`、Windows で check/test 成功)。見送り=aruaru-IME windows 0.101(Send+Sync 要求で TSF の再設計が必要、`0f46fba`)、open-raid-z の bincode 3(空の版)・fuser 0.19(fuser-android と同時)・windows、open-cosmo の tao 0.38・tray-icon 0.27。VPS のクローン遅れ(RPoem・RUNO・open-cosmo・open-cuda・open-raid-z)は git pull せず fetch 確認が先(未実施)。aruaru-IME は `openenglish.v1.*` が本番で404だったため版なしへ修正(`38918cb`)。
 **English**: Done: open-cosmo url 2.5.9 (RUSTSEC-2026-0592), jsonschema 0.64 (RPoem, open-cosmo), open-cuda windows 0.101 (passes on Windows). Deferred: aruaru-IME windows 0.101 (needs Send+Sync redesign of TSF), open-raid-z bincode 3 / fuser 0.19 / windows, open-cosmo tao 0.38 and tray-icon 0.27. VPS clone lag is not handled yet (fetch and inspect first, no pull). aruaru-IME was calling `openenglish.v1.*`, which was 404 in production; fixed to versionless.
+
+## 2026-12-01 open-english の `.v1` 確認
+**日本語**: origin の open-english を新規cloneして確認。コード内の `openenglish.v1` は0件(文書のみ)。手元の `F:\open-english` は ahead 3 / behind 162 の分岐なので触らない。残り=aruaru-llm の実メソッドでの本番確認、RPoem系。
+**English**: A fresh clone of origin open-english has 0 `openenglish.v1` in code (docs only). The local `F:\open-english` has diverged (ahead 3, behind 162) and is left alone. Open: confirming aruaru-llm in production with a real method; the RPoem family.
