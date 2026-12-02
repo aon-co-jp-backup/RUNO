@@ -7007,3 +7007,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: max/min/int/float / builtins
 **日本語**: `max(a,b)`・`min(a,b)`(2引数)・`int(x)`・`float(x)` に対応(p13 が python3 と一致)。文字列の連結・`str()` は未対応(文字列は &str のみ)。
 **English**: `max(a,b)`, `min(a,b)` (two arguments), `int(x)` and `float(x)` supported (p13 matches python3). String concatenation and `str()` are not supported yet (strings are `&str` only).
+
+## 2026-12-02 py2rust: 文字列変数 / String variables
+**日本語**: 文字列を `String` で扱い、連結(`+`)・`str(n)`・`+=` に対応(p14 が python3 と一致)。`len` は ASCII のみ一致(バイト長)。未対応: 文字列メソッド・スライス・文字列リスト。
+**English**: Strings are now `String`; concatenation (`+`), `str(n)` and `+=` supported (p14 matches python3). `len` matches only for ASCII (byte length). Unsupported: string methods, slicing, string lists.
