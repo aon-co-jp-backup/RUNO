@@ -7003,3 +7003,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: print の sep/end と条件式 / print sep/end and conditional expressions
 **日本語**: `print(..., sep=, end=)` と `A if C else B` に対応(p12 が python3 と一致)。
 **English**: `print(..., sep=, end=)` and `A if C else B` supported (p12 matches python3).
+
+## 2026-12-02 py2rust: max/min/int/float / builtins
+**日本語**: `max(a,b)`・`min(a,b)`(2引数)・`int(x)`・`float(x)` に対応(p13 が python3 と一致)。文字列の連結・`str()` は未対応(文字列は &str のみ)。
+**English**: `max(a,b)`, `min(a,b)` (two arguments), `int(x)` and `float(x)` supported (p13 matches python3). String concatenation and `str()` are not supported yet (strings are `&str` only).
