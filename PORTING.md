@@ -6899,3 +6899,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 追記: 2RPoRea Nest `@Body()` dto / Nest `@Body()` dto
 **日本語**: 2RPoRea が `@Body() dto: T` の `dto.field` 参照(`{ sum: dto.a }` など)を Reaxt の入力欄へ変換(pytest 126件成功)。dto そのもの(`return dto`・展開)は型が決まらないため従来どおり 501 の TODO。
 **English**: 2RPoRea now converts `dto.field` reads from `@Body() dto: T` (e.g. `{ sum: dto.a }`) into Reaxt input fields (126 pytest pass). Using the dto itself (`return dto`, spread) has no fixed type and stays a 501 TODO.
+
+## 2026-12-02 夕 再開メッセージ / Evening resume message
+**日本語(貼り付け用)**: 前の続きです。`F:\runo\PORTING.md` 末尾を読み、未了を確認なしで進めてください。完了済み: f2rust 3次元 reshape(f1〜f55一致)、c2rust 可変長引数、2RPoRea Nest `@Body() dto.field`。未了: c2rust の `vprintf`・`va_copy`・`else if` 内の可変長呼び出し、2RPoRea の dto 全体利用・署名付き cookie の拡張、RFastAPI のメモリ先回り停止、14件の MANUAL クローン、Mac・iPhone 実機。決まり: 実測してから完了、秘密は書かない、新RESTなし、`.tmp-*`・`*.mod` は add しない、日英で4文書更新、VPS は ff のみ、返答は日本語のみ。
+**English (paste)**: Continuing from before. Read the end of `F:\runo\PORTING.md` and work through the open items without asking. Done: f2rust 3-D reshape (f1-f55 match), c2rust variadics, 2RPoRea Nest `@Body() dto.field`. Open: c2rust `vprintf`, `va_copy` and variadic calls inside `else if`; whole-dto use and more signed-cookie cases in 2RPoRea; RFastAPI pre-emptive memory stop; the 14 MANUAL clones; real Mac/iPhone devices. Rules: measure before done, no secrets, no new REST, never add `.tmp-*` or `*.mod`, update four docs in Japanese and English, VPS ff only, reply in Japanese only.
