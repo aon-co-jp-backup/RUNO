@@ -6864,3 +6864,8 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 **日本語**: 3次元配列に対する `sum`・`maxval`・`minval`、`size(a)`(全要素数)、`size(a, 3)` に対応。f53 を含む f1〜f53 の53本が gfortran と出力一致、cargo test 99件成功(実測)。未了: 3次元の初期値・`reshape`。注意: 試験補助スクリプトで rustc の出力を `head` で切ると実行ファイルができないことがある。
 **English**: `sum`, `maxval`, `minval`, `size(a)` (total count) and `size(a, 3)` now work on 3-D arrays. All 53 samples f1 to f53, including f53, match gfortran and 99 cargo tests pass (measured). Open: 3-D initializers and `reshape`. Note: piping rustc output through `head` in a test helper can leave no executable.
 **再開 / Resume**: PORTING.md 末尾を読み、3次元の初期値・reshape、c2rust、2RPoRea(Nest `@Body() dto`)を確認なしで進める。 / Continue with 3-D initializers/reshape, c2rust and 2RPoRea Nest `@Body() dto`.
+
+## 2026-12-02 16:05 2RPoRea Nest `@Body() dto` の調査 / Whole-body `@Body() dto` survey
+**日本語**: `@Body('key')`(項目単位)は対応済み。`@Body() dto` 全体は、`express_gen.py` の `_sig` が項目ごとの型(i64/f64/S/OS/配列/オブジェクト)を前提にしているため、型の決まらない JSON をそのまま通す型(Reaxt 側の任意 JSON 値)が先に要る。DTO クラス(class-validator 等)の型推定も未着手。今回はコード変更なし(未実装)。次の手: Reaxt に任意 JSON 入力型を足す → `_ref` に `body` 種別を追加 → 生成物を実ビルドして curl で確認。
+**English**: `@Body('key')` (per field) is supported. Whole-body `@Body() dto` needs an arbitrary-JSON input type in Reaxt first, because `express_gen.py`'s `_sig` assumes per-field types (i64/f64/S/OS/array/object); DTO class type inference (class-validator etc.) is also not started. No code change this round (not implemented). Next: add an arbitrary-JSON input type to Reaxt, add a `body` kind to `_ref`, then build the generated code and check with curl.
+**再開 / Resume**: PORTING.md 末尾を読み、上の手順、3次元の初期値・reshape、c2rust を確認なしで進める。 / Continue with the steps above, 3-D initializers/reshape and c2rust.
