@@ -6935,3 +6935,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 追記: f2rust where 別配列 / where on a different array
 **日本語**: `where (a op x) b = v`(別の1次元配列への代入)とブロック形 `elsewhere` に対応。f1〜f60 の60本が gfortran と一致、cargo test 99件成功。なお1行形の `where (…) b=9 elsewhere b=4` は標準 Fortran では構文エラー(gfortran も拒否)で、内部でのみブロックを畳んで使う。未了: `b = 7`(配列全体へのスカラー代入)、2次元 where、複数文の本体。
 **English**: `where (a op x) b = v` (assignment to a different 1-D array) and the block `elsewhere` form now convert. All 60 samples (f1-f60) match gfortran; 99 cargo tests pass. Note: the one-line `where (...) b=9 elsewhere b=4` is a syntax error in standard Fortran (gfortran rejects it); we only fold blocks into it internally. Open: `b = 7` (scalar to whole array), 2-D where, multi-statement bodies.
+
+## 2026-12-02 追記: f2rust 配列へのスカラー代入 / scalar fill of arrays
+**日本語**: `b = 7`(1次元配列全体へのスカラー代入)と `a = a + 1`(同じ配列だけを使う要素ごとの式)に対応。f1〜f61 の61本が gfortran と一致、cargo test 99件成功。未了: 別の配列を含む配列式(`c = a + b`)、2次元、2次元 where、複数文の where 本体。
+**English**: `b = 7` (scalar fill of a whole 1-D array) and `a = a + 1` (elementwise expression using only the same array) now convert. All 61 samples (f1-f61) match gfortran; 99 cargo tests pass. Open: array expressions mixing arrays (`c = a + b`), 2-D arrays, 2-D where, multi-statement where bodies.
