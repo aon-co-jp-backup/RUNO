@@ -6931,3 +6931,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 追記: f2rust 複数行 where / multi-line where done
 **日本語**: `where/elsewhere/end where`(同じ1次元配列への単純代入)を、要素ごとの `if … else …` ループへ変換(`expand_where_block`)。f1〜f59 の59本が gfortran と一致、cargo test 99件成功。設計メモの懸念(マスク先評価)は要素ごとの評価で満たす。未対応: 複数文の本体・2次元・別配列。
 **English**: `where/elsewhere/end where` with one simple same-array assignment per branch now converts to a per-element `if … else …` loop (`expand_where_block`). All 59 samples (f1-f59) match gfortran; 99 cargo tests pass. Mask-first semantics hold because the mask is evaluated per element. Not yet: multi-statement bodies, 2-D, other arrays.
+
+## 2026-12-02 追記: f2rust where 別配列 / where on a different array
+**日本語**: `where (a op x) b = v`(別の1次元配列への代入)とブロック形 `elsewhere` に対応。f1〜f60 の60本が gfortran と一致、cargo test 99件成功。なお1行形の `where (…) b=9 elsewhere b=4` は標準 Fortran では構文エラー(gfortran も拒否)で、内部でのみブロックを畳んで使う。未了: `b = 7`(配列全体へのスカラー代入)、2次元 where、複数文の本体。
+**English**: `where (a op x) b = v` (assignment to a different 1-D array) and the block `elsewhere` form now convert. All 60 samples (f1-f60) match gfortran; 99 cargo tests pass. Note: the one-line `where (...) b=9 elsewhere b=4` is a syntax error in standard Fortran (gfortran rejects it); we only fold blocks into it internally. Open: `b = 7` (scalar to whole array), 2-D where, multi-statement bodies.
