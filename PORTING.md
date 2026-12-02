@@ -6995,3 +6995,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: リスト要素への代入 / list element assignment
 **日本語**: `a[i] = v`・`a[i] += v` に対応し、バブルソート(p10)が python3 と一致。
 **English**: `a[i] = v` and `a[i] += v` supported; a bubble sort (p10) matches python3.
+
+## 2026-12-02 py2rust: bool を返す関数 / bool-returning functions
+**日本語**: 最初の `return` が True/False か比較式なら戻り値を `bool` にする(素数判定 p11 が python3 と一致)。最初の return だけで判定する制限あり。
+**English**: A function whose first `return` is True/False or a comparison now returns `bool` (prime test p11 matches python3). Limit: only the first `return` decides the type.
