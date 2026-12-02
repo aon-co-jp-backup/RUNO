@@ -7011,3 +7011,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: 文字列変数 / String variables
 **日本語**: 文字列を `String` で扱い、連結(`+`)・`str(n)`・`+=` に対応(p14 が python3 と一致)。`len` は ASCII のみ一致(バイト長)。未対応: 文字列メソッド・スライス・文字列リスト。
 **English**: Strings are now `String`; concatenation (`+`), `str(n)` and `+=` supported (p14 matches python3). `len` matches only for ASCII (byte length). Unsupported: string methods, slicing, string lists.
+
+## 2026-12-02 py2rust: 小数のべき乗 / float powers
+**日本語**: `2.0 ** 0.5` のような小数リテラルのべき乗を修正。コラッツ数列・小数の表示(0.1+0.2 など)の p15 が python3 と一致。
+**English**: Fixed powers with float literals such as `2.0 ** 0.5`. p15 (Collatz and float printing like 0.1+0.2) matches python3.
