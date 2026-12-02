@@ -6943,3 +6943,15 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 追記: f2rust 配列どうしの要素ごとの式 / elementwise array expressions
 **日本語**: `c = a + b`、`c = a * b - 1` のように、同じ大きさの1次元配列どうしの式を要素ごとのループへ変換。f1〜f62 の62本が gfortran と一致、cargo test 99件成功。未了: 配列を引数に取る組み込み関数(`sqrt(a)` など)、大きさが違う配列、2次元、2次元 where、複数文の where 本体。
 **English**: Expressions over same-size 1-D arrays such as `c = a + b` and `c = a * b - 1` now convert to elementwise loops. All 62 samples (f1-f62) match gfortran; 99 cargo tests pass. Open: intrinsics taking arrays (`sqrt(a)` etc.), arrays of different sizes, 2-D arrays, 2-D where, multi-statement where bodies.
+
+## 2026-12-02 方針追加: 相互変換(OS×言語×フレームワーク)を優先 / Priority: mutual conversion across OSes, languages and frameworks
+**日本語(ユーザー指示 18:10)**: pl2pl と姉妹リポジトリを優先し、様々な OS 同士、様々なプログラム言語・フレームワーク同士の**相互変換**に対応する。現状の対応表(実測済みのものだけ。出典は各リポジトリの tests と PORTING.md):
+- **pl2pl のサブコマンド**: cobol(IBM→GnuCOBOL 等、別OS向けビルド)、c2rust・f2rust(gfortran と出力一致 f1〜f62)・basic2rust、f2c・c2f・c2cpp・cpp2c・rust2c・rust2f、web(COBOL/C/C++/Fortran→Axum・Poem・FastAPI・RPoem・RPoRea)、kokkos・omp・gpu・pyai・pyhpc。
+- **姉妹**: COBOL_to(COBOL→Java/Python/Mojo/Rust)、Java_to、2Poem(Python→RPoem)、2RFastAPI(Laravel 等→RFastAPI)、2RPoRea(Express/Nest/Python/Java/COBOL→RPoem/Reaxt)、RMojo。
+- **穴(未対応の組)**: Rust→C++、C++→Rust の本格対応(c2rust は簡単な cout 止まり)、Python→Rust/C、Java→Rust、Go/Kotlin/Swift/C# 系、PHP→Rust(php.rs は検出中心)、逆向き(Rust→COBOL・Rust→Python)、Windows⇄Linux⇄macOS⇄Android⇄iOS の API 差の吸収(OS 同士の変換は cobol の --os のみ)。
+- 進め方: 穴を一覧化→需要の高い組から、gfortran/gcc/実行系との出力一致で実測しながら作る。完成まで確認せず自動で進める。
+**English (user instruction 18:10)**: Prioritise pl2pl and the sister repositories and support **mutual conversion** between many OSes and between many programming languages and frameworks. Current coverage (measured items only; sources are each repo's tests and PORTING.md):
+- **pl2pl subcommands**: cobol (IBM to GnuCOBOL etc., builds for other OSes), c2rust, f2rust (matches gfortran, f1-f62), basic2rust, f2c, c2f, c2cpp, cpp2c, rust2c, rust2f, web (COBOL/C/C++/Fortran to Axum, Poem, FastAPI, RPoem, RPoRea), kokkos, omp, gpu, pyai, pyhpc.
+- **Sisters**: COBOL_to (COBOL to Java/Python/Mojo/Rust), Java_to, 2Poem (Python to RPoem), 2RFastAPI (Laravel etc. to RFastAPI), 2RPoRea (Express/Nest/Python/Java/COBOL to RPoem/Reaxt), RMojo.
+- **Gaps (unsupported pairs)**: a full Rust-to-C++ and C++-to-Rust (c2rust stops at simple cout), Python to Rust/C, Java to Rust, Go/Kotlin/Swift/C# families, PHP to Rust (php.rs mostly detects), reverse directions (Rust to COBOL, Rust to Python), and absorbing API differences between Windows, Linux, macOS, Android and iOS (OS-to-OS conversion exists only as cobol's --os).
+- Method: list the gaps, then build the most demanded pairs first, measuring by matching output against gfortran/gcc/the runtime. Continue automatically until done.
