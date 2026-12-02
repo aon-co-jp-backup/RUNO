@@ -6939,3 +6939,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 追記: f2rust 配列へのスカラー代入 / scalar fill of arrays
 **日本語**: `b = 7`(1次元配列全体へのスカラー代入)と `a = a + 1`(同じ配列だけを使う要素ごとの式)に対応。f1〜f61 の61本が gfortran と一致、cargo test 99件成功。未了: 別の配列を含む配列式(`c = a + b`)、2次元、2次元 where、複数文の where 本体。
 **English**: `b = 7` (scalar fill of a whole 1-D array) and `a = a + 1` (elementwise expression using only the same array) now convert. All 61 samples (f1-f61) match gfortran; 99 cargo tests pass. Open: array expressions mixing arrays (`c = a + b`), 2-D arrays, 2-D where, multi-statement where bodies.
+
+## 2026-12-02 追記: f2rust 配列どうしの要素ごとの式 / elementwise array expressions
+**日本語**: `c = a + b`、`c = a * b - 1` のように、同じ大きさの1次元配列どうしの式を要素ごとのループへ変換。f1〜f62 の62本が gfortran と一致、cargo test 99件成功。未了: 配列を引数に取る組み込み関数(`sqrt(a)` など)、大きさが違う配列、2次元、2次元 where、複数文の where 本体。
+**English**: Expressions over same-size 1-D arrays such as `c = a + b` and `c = a * b - 1` now convert to elementwise loops. All 62 samples (f1-f62) match gfortran; 99 cargo tests pass. Open: intrinsics taking arrays (`sqrt(a)` etc.), arrays of different sizes, 2-D arrays, 2-D where, multi-statement where bodies.
