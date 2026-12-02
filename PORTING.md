@@ -6831,3 +6831,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 - **Automatic sync**: no copy is stored; content is fetched from the origin each time (top page cached 5 minutes), so changes to either site reach nevico.jp within 5 minutes.
 - Measured on production data: all 182 unique videos of both sites remain with zero duplicates; only titles of already-shown videos were dropped; fusion takes about 0.3 s. In production nevico.jp/www.nevico.jp, `/aruaru`, `/index.php`, aruaru-only paths and assets return 200; other sites 200, no errors; browser check: no white screen, logo nevico.jp. Rollback: `audiocafe-tokyo-server.before-nevico-20261202`, `domains.toml.before-nevico-20261202`.
 - **Open**: nevico.jp has no DNS yet. Once the owner adds A records `nevico.jp` and `www.nevico.jp` -> `160.251.237.162`, the VPS timer `nevico-cert-wait.timer` (every 10 minutes; source `runo/tools/nevico-cert-wait.*`) issues the certificate and HTTPS goes live.
+
+## 2026-12-02 15:50 Nest @Param/@Query / Nest @Param/@Query
+**日本語**: 2RPoRea が Nest の `@Param`/`@Query` を変換(pytest 124 件、実ビルドで値の返りを実測、途中の参照種類の誤りは実ビルドで発見・修正)。続き=`@Body`、動的 redirect、`@Query` の実測。作業用 `F:\_nt4`・`F:\_nt5` は所有者が削除可。
+**English**: 2RPoRea converts Nest `@Param`/`@Query` (124 pytest; values measured in a real build; a ref-kind bug was found and fixed through the real build). Next: `@Body`, dynamic redirects, a measured `@Query` run. Scratch folders `F:\_nt4`/`F:\_nt5` can be deleted by the owner.
