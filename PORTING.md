@@ -6927,3 +6927,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 追記: 複数行 where の設計メモ / multi-line where design note
 **日本語**: `where ... elsewhere ... end where` を一行の `where` の連続へ展開してはいけない。マスクは最初に1回だけ評価されるため、同じ配列を代入すると elsewhere のマスクが変わってしまう(例: `where (a<0) a=0 elsewhere a=1` は、展開すると 0 になった要素も 1 にされる)。実装するなら添字ごとの `for k in 1..=n { if マスク(元の値) { … } else { … } }` で、マスクを先に配列へ保存して使う。未着手。
 **English**: `where ... elsewhere ... end where` must not be expanded into consecutive single-line `where`s: the mask is evaluated once up front, so assigning the same array changes the elsewhere mask (e.g. `where (a<0) a=0 elsewhere a=1` would also set the freshly zeroed elements to 1). The right implementation saves the mask first and loops per index (`for k in 1..=n { if mask[k] { ... } else { ... } }`). Not started.
+
+## 2026-12-02 追記: f2rust 複数行 where / multi-line where done
+**日本語**: `where/elsewhere/end where`(同じ1次元配列への単純代入)を、要素ごとの `if … else …` ループへ変換(`expand_where_block`)。f1〜f59 の59本が gfortran と一致、cargo test 99件成功。設計メモの懸念(マスク先評価)は要素ごとの評価で満たす。未対応: 複数文の本体・2次元・別配列。
+**English**: `where/elsewhere/end where` with one simple same-array assignment per branch now converts to a per-element `if … else …` loop (`expand_where_block`). All 59 samples (f1-f59) match gfortran; 99 cargo tests pass. Mask-first semantics hold because the mask is evaluated per element. Not yet: multi-statement bodies, 2-D, other arrays.
