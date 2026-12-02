@@ -6796,3 +6796,8 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 15:23 RFastAPI 実サーバー確認 / RFastAPI real-server check
 **日本語**: WSL の venv に `pip install -e .`(setuptools-rust でコア構築)し、uvicorn で `examples/server_app.py` を起動。`/svc0/items`→`{"route":0}`、`/api/v1/res1/42`→`{"route":1,"rid":"42"}`、未定義→404(いずれも200/404が期待どおり)。
 **English**: Built with `pip install -e .` (setuptools-rust core) in a WSL venv and ran `examples/server_app.py` under uvicorn: `/svc0/items` gives `{"route":0}`, `/api/v1/res1/42` gives `{"route":1,"rid":"42"}`, an unknown path gives 404 (as expected).
+
+## 2026-12-02 15:30 2RPoRea の Nest 変換 第一歩 / First Nest step
+**日本語**: 2RPoRea に Nest の静的 `@Redirect` 変換(最小版)を実装、pytest 122 件成功。生成物の実ビルド・動的 redirect・`@Param` 等は未了。
+**English**: 2RPoRea now converts Nest static `@Redirect` (minimal); 122 pytest tests pass. Real build of the output, dynamic redirects and `@Param` etc. remain.
+**再開用 / Resume**: 続き=Nest の `@Param`/`@Query`/`@HttpCode`、生成物の Reaxt 実ビルド、動的 redirect。 / Next: Nest `@Param`/`@Query`/`@HttpCode`, a real Reaxt build of the output, dynamic redirects.
