@@ -7015,3 +7015,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: 小数のべき乗 / float powers
 **日本語**: `2.0 ** 0.5` のような小数リテラルのべき乗を修正。コラッツ数列・小数の表示(0.1+0.2 など)の p15 が python3 と一致。
 **English**: Fixed powers with float literals such as `2.0 ** 0.5`. p15 (Collatz and float printing like 0.1+0.2) matches python3.
+
+## 2026-12-02 py2rust: 既定引数 / default arguments
+**日本語**: `def area(w, h=2)` の既定値を、呼び出し側で補って変換(p16 が python3 と一致)。引数は整数のみ・キーワード引数での呼び出しは未対応。
+**English**: Defaults like `def area(w, h=2)` are filled in at each call site (p16 matches python3). Integer parameters only; keyword-argument calls are unsupported.
