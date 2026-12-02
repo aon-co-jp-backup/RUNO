@@ -6781,3 +6781,8 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 **日本語**: リンクリスト(`struct N *next`・`NULL`・`for (p=head; p!=NULL; p=p->next)`)と動的文字列(`malloc`+`strcpy`+`strlen`)の C(出力 `6`・`3`)が c2rust で変換でき、rustc の出力が gcc と一致(WSL 実測)。c2rust のポインター系の基本形は一通り確認済み。
 **English**: A C program with a linked list (`struct N *next`, `NULL`, `for (p=head; p!=NULL; p=p->next)`) and a dynamic string (`malloc`+`strcpy`+`strlen`) (prints 6 and 3) converts with c2rust; the rustc output matches gcc (measured in WSL). The basic pointer cases of c2rust are now all checked.
 **再開用 / Resume**: 続き=2RPoRea の式つき redirect・Nest `@Redirect`、RFastAPI の実サーバー実行。 / Next: 2RPoRea expression redirects and Nest `@Redirect`, RFastAPI real-server run.
+
+## 2026-12-02 15:17 2RPoRea の確認 / 2RPoRea check
+**日本語**: 2RPoRea は pytest 121 件成功。式つき redirect(`req.params`/`req.query`)と署名つき cookie は実装済みで、PORTING 上の「未了」は古い。実際に無いのは **Nest(`@Controller`・`@Get`・`@Redirect`)の変換そのもの**(`src/torporea` に nest 用ファイルなし)。Nest 変換は大きな新規開発なので次の課題とする。
+**English**: 2RPoRea passes 121 pytest tests. Expression redirects (`req.params`/`req.query`) and signed cookies are implemented; the "open" note in PORTING is stale. What is truly missing is **Nest conversion itself** (`@Controller`, `@Get`, `@Redirect`; no nest file in `src/torporea`). That is a sizeable new feature and becomes the next task.
+**再開用 / Resume**: 続き=2RPoRea の Nest 変換(新規)、RFastAPI の実サーバー実行。 / Next: 2RPoRea Nest conversion (new), RFastAPI real-server run.
