@@ -7063,3 +7063,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-03 c2rust: vprintf ラッパー / vprintf wrappers (JA/EN)
 **日本語**: pl2pl `64a9e03`。`void f(const char *fmt, ...)` が `vprintf(fmt, ap)` と固定の `printf` だけのラッパーなら、書式が文字列リテラルの呼び出しを `print!` へ展開する(従来は TODO)。`c_vprintf.c` は gcc と出力一致、cargo test 全成功。**対象外(従来どおり TODO)**: 書式が変数の呼び出し、`vsnprintf`/`vfprintf`、戻り値のあるラッパー、本体に他の処理があるもの。
 **English**: pl2pl `64a9e03`. A `void f(const char *fmt, ...)` wrapper containing only `vprintf(fmt, ap)` and fixed `printf` statements is now inlined at call sites with a literal format (previously TODO). `c_vprintf.c` matches gcc and every cargo test passes. **Still TODO**: non-literal formats, `vsnprintf`/`vfprintf`, wrappers with a return value or other logic.
+
+## 2026-12-03 f2rust: 複数文の where ブロック / multi-statement where blocks (JA/EN)
+**日本語**: pl2pl `1e0fc09`。`where (c) / 複数の代入 / elsewhere / 代入 / end where` を代入ごとの where に分解(条件の配列を書き換える形、elsewhere にだけある配列、代入以外の文は対象外)。あわせて 1 次元 where で別配列へ代入するとき、右辺の条件配列が添字なしのまま出力される不具合を修正。f1〜f64 の64本が gfortran と一致、cargo test 全成功。**未了**: 3 次元の where。
+**English**: pl2pl `1e0fc09`. Multi-statement `where` blocks are split into one where per assignment (not handled: blocks that assign to the condition array, arrays only in elsewhere, non-assignment statements). Also fixed a bug where a 1-D where assigning to another array left the right-hand array without an index. All 64 samples f1-f64 match gfortran and cargo test passes. **Open**: 3-D where.
