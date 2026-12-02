@@ -6806,3 +6806,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 **日本語**: Nest の `@Redirect` から生成した Reaxt サーバーを WSL でビルド・起動し、Connect 呼び出しで 301/302(`location` 付き)と、redirect の無いルートの 501 を実測。ヘッダー `x-reaxt: 1` と本文 `null` が要る(CSRF ガード)。作業用の `F:\_nt2` は不要になり次第、所有者が削除(私の削除は安全確認で止まった)。
 **English**: The Reaxt server generated from Nest `@Redirect` was built and run in WSL; Connect calls returned 301/302 with `location` and 501 for a non-redirect route. The header `x-reaxt: 1` and body `null` are required (CSRF guard). The scratch folder `F:\_nt2` can be deleted by the owner (my removal was stopped by the safety check).
 **再開用 / Resume**: 続き=Nest の `@Param`/`@Query`/`@HttpCode`・動的 redirect。 / Next: Nest `@Param`/`@Query`/`@HttpCode` and dynamic redirects.
+
+## 2026-12-02 15:40 Nest リテラル戻り値 / Nest literal return
+**日本語**: 2RPoRea が Nest のリテラル戻り値と `@HttpCode` を変換(pytest 123 件成功、実ビルドは未確認)。続き=`@Param`/`@Query`、この形の実ビルド確認。
+**English**: 2RPoRea converts Nest literal returns and `@HttpCode` (123 pytest pass; real build unverified). Next: `@Param`/`@Query` and a real build of this form.
