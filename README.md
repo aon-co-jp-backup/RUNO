@@ -75,7 +75,7 @@ CLAUDE.md・PORTING.md・役割の要約)をまとめて一覧できることだ
 | RS-Guard | — | [aon-co-jp/RS-Guard](https://github.com/aon-co-jp/RS-Guard) | [README](https://github.com/aon-co-jp/RS-Guard/blob/main/README.md) | — | [CLAUDE.md](https://github.com/aon-co-jp/RS-Guard/blob/main/CLAUDE.md) | サプライチェーン(依存・スクリプト)のマルウェアパターンを事前スキャンするツール+任意でClamAV連携(Windows/Linux)。v0.1.0。Android版は未着手。 |
 | RS-Sync | — | [aon-co-jp/RS-Sync](https://github.com/aon-co-jp/RS-Sync) | [README](https://github.com/aon-co-jp/RS-Sync/blob/main/README.md) | [PORTING](https://github.com/aon-co-jp/RS-Sync/blob/main/PORTING.md) | [CLAUDE.md](https://github.com/aon-co-jp/RS-Sync/blob/main/CLAUDE.md) | GitHub/RS-Git/Gitea/Gitbucketなどの間でGitリポジトリやフォルダを同期・バックアップするツール(MVP)。`docs/github-actions-backup/`に、GitHub Actionsだけで自動バックアップするスクリプトと日英の使い方。 |
 | runo-scanner | — | [aon-co-jp/runo-scanner](https://github.com/aon-co-jp/runo-scanner) | [README](https://github.com/aon-co-jp/runo-scanner/blob/main/README.md) | [PORTING](https://github.com/aon-co-jp/runo-scanner/blob/main/PORTING.md) | [CLAUDE.md](https://github.com/aon-co-jp/runo-scanner/blob/main/CLAUDE.md) | ディレクトリ配下のプロジェクト(リポジトリ/ドメイン名のフォルダ)を列挙するRust製CLI(更新日時の差分キャッシュ付き)。v0.1.0。 |
-| RS-BootStrap | — | [aon-co-jp/RS-BootStrap](https://github.com/aon-co-jp/RS-BootStrap) | [README](https://github.com/aon-co-jp/RS-BootStrap/blob/main/README.md) | [PORTING](https://github.com/aon-co-jp/RS-BootStrap/blob/main/PORTING.md) | [CLAUDE.md](https://github.com/aon-co-jp/RS-BootStrap/blob/main/CLAUDE.md) | Bootstrap相当のグリッド+button/card/navbarのクラス名→CSS宣言変換(RS-CSS/rcss3上、26テスト)。ライブラリ。対話コンポーネント・実flexbox計算は未着手。 |
+| RBootStrap | — | [aon-co-jp/RBootStrap](https://github.com/aon-co-jp/RBootStrap) | [README](https://github.com/aon-co-jp/RBootStrap/blob/main/README.md) | [PORTING](https://github.com/aon-co-jp/RBootStrap/blob/main/PORTING.md) | [CLAUDE.md](https://github.com/aon-co-jp/RBootStrap/blob/main/CLAUDE.md) | Bootstrap相当のグリッド+button/card/navbarのクラス名→CSS宣言変換(RS-CSS/rcss3上、26テスト)。ライブラリ。対話コンポーネント・実flexbox計算は未着手。 |
 | sample-mario | — | [aon-co-jp/sample-mario](https://github.com/aon-co-jp/sample-mario) | [README](https://github.com/aon-co-jp/sample-mario/blob/main/README.md) | — | [CLAUDE.md](https://github.com/aon-co-jp/sample-mario/blob/main/CLAUDE.md) | マリオ風2Dプラットフォーマーの試作(Phase 0)。`open-directx`のスプライト経路を再利用。既存作品とは無関係。v0.1.0。 |
 | sample-harrier | — | [aon-co-jp/sample-harrier](https://github.com/aon-co-jp/sample-harrier) | [README](https://github.com/aon-co-jp/sample-harrier/blob/main/README.md) | — | [CLAUDE.md](https://github.com/aon-co-jp/sample-harrier/blob/main/CLAUDE.md) | スペースハリアー風の擬似3Dスケーリングの試作(Phase 0)。`open-directx`を再利用。既存作品とは無関係。v0.1.0。 |
 | sample-maid | — | [aon-co-jp/sample-maid](https://github.com/aon-co-jp/sample-maid) | [README](https://github.com/aon-co-jp/sample-maid/blob/main/README.md) | — | [CLAUDE.md](https://github.com/aon-co-jp/sample-maid/blob/main/CLAUDE.md) | 魔法少女メイドカフェの3Dゲームの試作(Phase 0、2Dプレースホルダー)。`open-directx`を再利用。既存作品とは無関係。v0.1.0。 |
@@ -1320,7 +1320,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 ### 日本語
 **優先して一緒に開発しているリポジトリ(すべて `aon-co-jp` 配下、`F:\<名前>`)**
 - 変換: `pl2pl`(最優先。COBOL・C・C++・Fortran→Web)、`COBOL_to`、`Java_to`(元の2つの削除だけは最後に本人確認)
-- 4姉妹: `RPoem`、`open-cosmo`、`Reaxt`、`RPoRea`。姉妹: `RMojo`、`RS-TypeScript`、`RS-JavaScript`、`RS-Node.js`
+- 4姉妹: `RPoem`、`open-cosmo`、`Reaxt`、`RPoRea`。姉妹: `RMojo`、`RTypeScript`、`RJavaScript`、`RS-Node.js`
 - AI・計算: `aruaru-llm`、`open-cuda`、`open-cpu`、`open-directx`、`rs-whisper`
 - 会話・入力: `open-tv-chat`、`open-LiveKit`、`aruaru-IME`
 - 基盤・運用: `open-web-server`、`open-easy-web`、`RS-JSON`、`version-control`、`runo`(この索引)、`2FastAPI`、`RFastAPI`
@@ -1332,7 +1332,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 ### English
 **Priority repositories developed together (all under `aon-co-jp`, at `F:\<name>`)**
 - Conversion: `pl2pl` (top priority; COBOL/C/C++/Fortran to web), `COBOL_to`, `Java_to` (only deleting these two originals needs the owner's confirmation, last)
-- Four sisters: `RPoem`, `open-cosmo`, `Reaxt`, `RPoRea`; related: `RMojo`, `RS-TypeScript`, `RS-JavaScript`, `RS-Node.js`
+- Four sisters: `RPoem`, `open-cosmo`, `Reaxt`, `RPoRea`; related: `RMojo`, `RTypeScript`, `RJavaScript`, `RS-Node.js`
 - AI/compute: `aruaru-llm`, `open-cuda`, `open-cpu`, `open-directx`, `rs-whisper`
 - Chat/input: `open-tv-chat`, `open-LiveKit`, `aruaru-IME`
 - Infrastructure: `open-web-server`, `open-easy-web`, `RS-JSON`, `version-control`, `runo` (this index), `2FastAPI`, `RFastAPI`
