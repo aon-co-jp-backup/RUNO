@@ -6987,3 +6987,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: floatリスト / float lists
 **日本語**: float を含むリストを `Vec<f64>` として扱う(リテラル・append・for-in・sum・添字)。p8 が python3 と一致。未対応: 文字列リスト・dict・クラス・例外。
 **English**: Lists containing floats become `Vec<f64>` (literal, append, for-in, sum, index); p8 matches python3. Unsupported: string lists, dicts, classes, exceptions.
+
+## 2026-12-02 py2rust: 負数の // と % / floor division and modulo
+**日本語**: 整数の `//` を `i64::div_euclid`、`%` を `i64::rem_euclid` にして、負の被除数でも Python と一致(p9)。**制限**: 除数が正のときだけ一致(負の除数は Python と結果が違う)。
+**English**: Integer `//` now uses `i64::div_euclid` and `%` uses `i64::rem_euclid`, matching Python for negative dividends (p9). **Limit**: only for positive divisors (a negative divisor differs from Python).
