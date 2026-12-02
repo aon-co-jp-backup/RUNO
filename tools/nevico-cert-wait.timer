@@ -1,0 +1,9 @@
+[Unit]
+Description=Check nevico.jp DNS every 10 minutes and issue its certificate
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=10min
+
+[Install]
+WantedBy=timers.target

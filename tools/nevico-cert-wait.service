@@ -1,0 +1,6 @@
+[Unit]
+Description=Issue nevico.jp certificate once DNS points here
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/nevico-cert-wait.sh
