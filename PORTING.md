@@ -6959,3 +6959,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 pl2pl py2rust 初版 / py2rust first version
 **日本語**: `pl2pl py2rust <dir> --out <dir>` を追加。簡単な Python(int/float/str 変数、算術、`//`・`%`・`**`、print、if/elif/else、while、`for … in range(1〜3引数)`、`def … return`)を Rust へ変換。型は最初の代入から推定。サンプル p1 が python3 と出力一致、cargo test 全成功。**未対応**: list/dict/クラス/例外/文字列操作/import(TODO 行として残しレポートに出す)。次: list・文字列、pyai との統合、Java/PHP→Rust。
 **English**: Added `pl2pl py2rust <dir> --out <dir>`: simple Python (int/float/str variables, arithmetic incl. `//` `%` `**`, print, if/elif/else, while, `for … in range` with 1–3 args, `def … return`) to Rust; types inferred from the first assignment. Sample p1 matches python3 output; all cargo tests pass. **Unsupported**: lists, dicts, classes, exceptions, string methods, imports (left as TODO lines and reported). Next: lists and strings, integration with pyai, Java/PHP to Rust.
+
+## 2026-12-02 py2rust: 整数リスト / integer lists
+**日本語**: py2rust が整数リスト(`a=[…]`・`append`・`for x in a`・`len`・`sum`・`a[i]`)に対応。p1・p2 が python3 と出力一致、cargo test 成功。未対応: float/文字列のリスト、dict、クラス、例外、文字列メソッド、import。
+**English**: py2rust now handles integer lists (`a=[…]`, `append`, `for x in a`, `len`, `sum`, `a[i]`). p1 and p2 match python3; cargo tests pass. Unsupported: float/string lists, dicts, classes, exceptions, string methods, imports.
