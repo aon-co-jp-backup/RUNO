@@ -7047,3 +7047,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: キーワード引数 / keyword arguments (JA/EN)
 **日本語**: pl2pl `7170633`。py2rust がキーワード引数(`f(3, d=5)`・`f(h=4, w=2)`)に対応(引数名の順に並べ替え、抜けはデフォルト値で補う)。p1〜p22 が python3 と出力一致、cargo test 全成功。**制限**: 関数の呼び出しのみ(メソッド呼び出しは未対応)、Rust の予約語(`box` など)と同名の関数は未対応。**未了**: 継承、dict の値が整数以外、予約語の自動退避。
 **English**: pl2pl `7170633`. py2rust now handles keyword arguments (`f(3, d=5)`, `f(h=4, w=2)`): arguments are reordered by parameter name and gaps filled with defaults. p1-p22 match python3 and all cargo tests pass. **Limits**: plain function calls only (method calls unsupported); functions named like Rust keywords (such as `box`) are unsupported. **Open**: inheritance, non-integer dict values, automatic escaping of reserved words.
+
+## 2026-12-02 py2rust: Rust予約語の退避 / reserved-word escaping (JA/EN)
+**日本語**: pl2pl `ab387e2`。Python では普通の名前だが Rust では予約語の識別子(`box`・`match`・`loop`・`type`・`fn` など)を `名前_` に自動で変える(文字列リテラルとコメントの中は触らない)。p1〜p23 が python3 と出力一致、cargo test 全成功。**制限**: f文字列の `{}` の中の名前は退避されない。**未了**: 継承、dict の値が整数以外。
+**English**: pl2pl `ab387e2`. Identifiers that are ordinary in Python but reserved in Rust (`box`, `match`, `loop`, `type`, `fn` and so on) are renamed to `name_` automatically (string literals and comments are left alone). p1-p23 match python3 and all cargo tests pass. **Limit**: names inside f-string braces are not escaped. **Open**: inheritance, non-integer dict values.
