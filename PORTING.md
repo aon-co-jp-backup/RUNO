@@ -6907,3 +6907,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 追記: c2rust 可変長引数の `else if` 対応 / variadic call in else-if
 **日本語**: `else if (f(2, 3, 4) == 7)` のような条件内の可変長呼び出しは、配列を連鎖の先頭の `if` の前に置くよう直した(gcc と一致、cargo test 全成功、pl2pl 下記コミット)。限界: 同じ字下げの最も近い `if` を探すので、字下げが失われた入れ子では誤った位置になりうる。`vprintf`・`va_copy` は未対応。
 **English**: A variadic call inside `else if (f(2, 3, 4) == 7)` now hoists its array before the head `if` of the chain (matches gcc; all cargo tests pass). Limit: it picks the nearest `if` at the same indent, so nested code that lost its indentation may get the wrong spot. `vprintf` and `va_copy` remain unsupported.
+
+## 2026-12-02 追記: f2rust の未対応を実測で確認 / f2rust gaps measured
+**日本語**: 試験で、f2rust は `where (a < 0) a = 0`、配列全体の `print *, a`(`[i32; N]` を Display できない)、`count`/`any`/`all` が未対応と分かった(gfortran は正常)。次の候補。サンプルは未コミット(再作成して試す)。
+**English**: Probing showed f2rust does not yet support `where (a < 0) a = 0`, whole-array `print *, a` (the `[i32; N]` has no Display) or `count`/`any`/`all` (gfortran runs them fine). These are the next candidates; the probe sample was not committed (recreate it to test).
