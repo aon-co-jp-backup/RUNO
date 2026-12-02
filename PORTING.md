@@ -6835,3 +6835,8 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 15:50 Nest @Param/@Query / Nest @Param/@Query
 **日本語**: 2RPoRea が Nest の `@Param`/`@Query` を変換(pytest 124 件、実ビルドで値の返りを実測、途中の参照種類の誤りは実ビルドで発見・修正)。続き=`@Body`、動的 redirect、`@Query` の実測。作業用 `F:\_nt4`・`F:\_nt5` は所有者が削除可。
 **English**: 2RPoRea converts Nest `@Param`/`@Query` (124 pytest; values measured in a real build; a ref-kind bug was found and fixed through the real build). Next: `@Body`, dynamic redirects, a measured `@Query` run. Scratch folders `F:\_nt4`/`F:\_nt5` can be deleted by the owner.
+
+## 2026-12-02 15:33 Nest @Query の実測 / Nest @Query measured
+**日本語**: `@Get('find') find(@Query('q') q: string) { return { q }; }` を変換し、生成物を WSL でビルド・起動して実測: 本文 `{"q":"hi"}` → `{"q":"hi"}`、`{}` → `{"q":null}`(`Option<String>`)。注意: Nest の本物は未指定で `undefined`(JSON ではキーが消える)、こちらは `null`。
+**English**: Converted `@Get('find') find(@Query('q') q: string) { return { q }; }`, built and ran it in WSL: body `{"q":"hi"}` returns `{"q":"hi"}`, `{}` returns `{"q":null}` (`Option<String>`). Note: real Nest gives `undefined` (key omitted in JSON) when absent; this gives `null`.
+**再開用 / Resume**: 続き=`@Body`、動的 redirect、`undefined` と `null` の差の扱い。 / Next: `@Body`, dynamic redirects, the `undefined` vs `null` difference.
