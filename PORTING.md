@@ -6840,3 +6840,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 **日本語**: `@Get('find') find(@Query('q') q: string) { return { q }; }` を変換し、生成物を WSL でビルド・起動して実測: 本文 `{"q":"hi"}` → `{"q":"hi"}`、`{}` → `{"q":null}`(`Option<String>`)。注意: Nest の本物は未指定で `undefined`(JSON ではキーが消える)、こちらは `null`。
 **English**: Converted `@Get('find') find(@Query('q') q: string) { return { q }; }`, built and ran it in WSL: body `{"q":"hi"}` returns `{"q":"hi"}`, `{}` returns `{"q":null}` (`Option<String>`). Note: real Nest gives `undefined` (key omitted in JSON) when absent; this gives `null`.
 **再開用 / Resume**: 続き=`@Body`、動的 redirect、`undefined` と `null` の差の扱い。 / Next: `@Body`, dynamic redirects, the `undefined` vs `null` difference.
+
+## 2026-12-02 15:40 Nest @Body('key') / Nest @Body('key')
+**日本語**: 2RPoRea が `@Body('key')`(文字列)を変換、実ビルドで 201 を実測(pytest 125 件)。作業用の `F:\_nt*` は所有者が削除済みで問題なし(本物のリポジトリには無関係)。続き=本文全体の `@Body() dto`、動的 redirect。
+**English**: 2RPoRea converts `@Body('key')` (string); 201 measured in a real build (125 pytest). The scratch `F:\_nt*` folders were deleted by the owner, which is fine (unrelated to real repos). Next: whole-body `@Body() dto`, dynamic redirects.
