@@ -6967,3 +6967,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: f文字列 / f-strings
 **日本語**: `print(f"n={n} r={r}")` に対応(p3 が python3 と一致)。変数は int/float のみ。
 **English**: `print(f"…{expr}…")` supported (p3 matches python3); int/float expressions only.
+
+## 2026-12-02 py2rust: 2変数の同時代入 / tuple assignment
+**日本語**: `a, b = b, a + b` に対応(p4 が python3 と一致)。2変数のみ。
+**English**: `a, b = b, a + b` supported (p4 matches python3); two variables only.
