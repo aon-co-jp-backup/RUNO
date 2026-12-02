@@ -1356,3 +1356,20 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 - **2026-11-29 15:33 翻訳ワーカー試運転の結果 / Translation worker trial result**: 13:43〜15:23 の10分ごとの監視(11回)で異常0。aruaru-llm・aruaru-translate・open-web-server・open-easy-web は常に稼働、再起動0回、4サイトは常に200、使えるメモリは373〜493MB、負荷は0付近。ai-watchdog の停止記録は通知試験の1回だけ。翻訳ワーカーは稼働を続ける。*Ten-minute monitoring from 13:43 to 15:23 (11 checks) found no problem: the four services stayed active with 0 restarts, all four sites returned 200, available memory was 373 to 493 MB and load near 0. The only ai-watchdog stop was the mail test. The translation worker stays on.*
 
 - **2026-11-30 引っ越し用 / Move**: 親+子セッション全部の再開メッセージは [PORTING.md](PORTING.md) 末尾(日英)。*Resume message for the parent and all child sessions is at the end of PORTING.md (JA/EN).*
+
+## 2026-12-02 現状と完成予定 / Status and planned work (JA/EN)
+**日本語(現状・実測済み)**
+- pl2pl f2rust `dca94aa`: module の配列・文字列変数、配列初期値リスト(`(/ /)`・`[ ]`)、`reshape` 2次元、`data a /3*0/` の繰り返し、module 文字列配列に対応。`f10.sh` で f1〜f33 の33本が gfortran と出力一致、cargo test 95件成功。VPS の pl2pl 2か所も `dca94aa`。wp-text(罫線・ruby・字下げ・外字)は `14a6bf1`。
+- 2RPoRea `b90e7cf`: Express の `res.cookie`・`res.type`・`res.clearCookie`・`req.params`/`req.query` を含む動的 `res.redirect` を Reaxt へ変換(生成物を実ビルドして curl で確認、pytest 118件成功)。Reaxt `2d45199`: 2xx 状態・3xx 転送・ヘッダー・content_type(許可リスト)。
+- RFastAPI `33ba496`: rmojo の `limits.ms`(504)・body・複数ワーカー・`limits.mem_mb`(超過で 507)。
+- version-control `ef6320a`: VPS クローンの ff 同期。GitHub のシークレット `VPS_SSH_KEY`・`VPS_HOST` を runo と version-control に登録し、`vps-sync-clones`(dry-run)と `vps-recover` が Actions で成功(手動扱い14件は未コミットの変更ありで触らない)。
+**完成予定(未了)**: f2rust=実行時サイズ配列の初期値・3次元以上の reshape・2次元の `(/ /)`。2RPoRea=署名付き cookie・式を含む redirect・Nest `@Redirect`。RFastAPI=メモリ上限の先回り停止(RMojo 側の改修)・Windows ネイティブの実測。c2rust=1行形式の関数(未解決)。N88 実ファイル照合(実ファイルなし)。MANUAL 14クローンの扱い。open-easy-web の curve25519-dalek 本番入れ替え(VPS クローンに未コミット変更)。aruaru-IME windows 0.101。Mac・iPhone 実機。
+**再開用メッセージ(貼り付け用)**: 前の続きです。`F:\runo\PORTING.md` 末尾「2026-12-02 現状と完成予定」を読み、上の未了を確認なしで進めてください。決まり: 実測してから完了(コミット・テスト・出力一致を自分で確認)、秘密は書かない(`F:\conoha-vps.pem` はコミット禁止)、新RESTなし、`.tmp-*` は add しない、日英で4文書更新・push・VPS ff、返答は日本語のみ。
+
+**English (status, measured)**
+- pl2pl f2rust `dca94aa`: module array and string variables, array initializer lists, 2-D `reshape`, `data a /3*0/` repeats and module string arrays. `f10.sh` shows f1 to f33 (33 samples) matching gfortran; 95 cargo tests pass; both VPS pl2pl clones are at `dca94aa`. wp-text (ruled lines, ruby, indent, gaiji) is at `14a6bf1`.
+- 2RPoRea `b90e7cf`: Express `res.cookie`, `res.type`, `res.clearCookie` and dynamic `res.redirect` with `req.params`/`req.query` convert to Reaxt (generated code built and checked with curl; 118 pytest pass). Reaxt `2d45199`: 2xx status, 3xx redirects, headers, allow-listed content_type.
+- RFastAPI `33ba496`: rmojo `limits.ms` (504), body, multi-worker pool and `limits.mem_mb` (507 over the cap).
+- version-control `ef6320a`: ff-only sync of VPS clones. The GitHub secrets `VPS_SSH_KEY` and `VPS_HOST` are set in runo and version-control; `vps-sync-clones` (dry-run) and `vps-recover` succeeded in Actions (14 clones with uncommitted changes are left alone as MANUAL).
+**Planned (open)**: f2rust: initializers for runtime-sized arrays, reshape of 3 or more dimensions, 2-D `(/ /)`. 2RPoRea: signed cookies, expression redirects, Nest `@Redirect`. RFastAPI: pre-emptive memory stop (needs RMojo changes) and native Windows measurement. c2rust: one-line functions (unresolved). N88 real-file check (no real files). Handling of the 14 MANUAL clones. open-easy-web curve25519-dalek production swap (VPS clone dirty). aruaru-IME windows 0.101. Real Mac/iPhone devices.
+**Resume message (paste as is)**: Continuing from before. Read "2026-12-02 現状と完成予定" at the end of `F:\runo\PORTING.md`, then keep working through the open items above without asking. Rules: verify by measurement before saying done (check commits, tests and output matches yourself), never write secrets (never commit `F:\conoha-vps.pem`), no new REST, never `git add` `.tmp-*`, update the four docs in Japanese and English, push and fast-forward the VPS, reply in Japanese only.
