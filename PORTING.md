@@ -6844,3 +6844,8 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 15:40 Nest @Body('key') / Nest @Body('key')
 **日本語**: 2RPoRea が `@Body('key')`(文字列)を変換、実ビルドで 201 を実測(pytest 125 件)。作業用の `F:\_nt*` は所有者が削除済みで問題なし(本物のリポジトリには無関係)。続き=本文全体の `@Body() dto`、動的 redirect。
 **English**: 2RPoRea converts `@Body('key')` (string); 201 measured in a real build (125 pytest). The scratch `F:\_nt*` folders were deleted by the owner, which is fine (unrelated to real repos). Next: whole-body `@Body() dto`, dynamic redirects.
+
+## 2026-12-02 15:50 f2rust f49(size の2引数・2次元の全要素数) / f2rust f49
+**日本語**: do ループの境界に `size(m, 1)` のようなカンマ入りの式を書けるようにし、2次元配列の `size(m)` を全要素数にした。f1〜f49 の49本が gfortran と出力一致、cargo test 99件成功(pl2pl の最新コミットで確認)。未了: 3次元以上の reshape、2次元の `(/ /)` 代入、allocated()。
+**English**: Do-loop bounds may now contain comma expressions like `size(m, 1)`, and `size(m)` on a 2-D array returns the total element count. All 49 samples f1 to f49 match gfortran and 99 cargo tests pass. Open: reshape of 3+ dimensions, 2-D `(/ /)` assignment, allocated().
+**再開用メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、f2rust の未了(3次元 reshape・2次元 `(/ /)`・allocated())を確認なしで進めてください。実測してから完了、秘密・`.tmp-*` は add しない、新RESTなし、日英4文書更新、push、VPS は ff のみ。 / Continue from the end of PORTING.md with the open f2rust items, measuring before claiming done; no secrets, never add `.tmp-*`, no new REST, update the four docs in JA/EN, push, VPS ff-only.
