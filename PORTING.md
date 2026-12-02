@@ -7031,3 +7031,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: dict / dict support (JA/EN)
 **日本語**: pl2pl `3ac68e5`。py2rust が dict(文字列キー→整数値、挿入順を保つ)に対応: リテラル・`d[k]=v`・`d[k]`・`"k" in d`・`len(d)`・`for k in d`・`print(d)`。p1〜p18 が python3 と出力一致、cargo test 全成功。**制限**: 値は整数のみ。**未了**: クラス・例外・リスト引数/戻り値。
 **English**: pl2pl `3ac68e5`. py2rust now handles dicts (string keys to integer values, insertion order kept): literals, `d[k]=v`, `d[k]`, `"k" in d`, `len(d)`, `for k in d` and `print(d)`. p1-p18 match python3 and all cargo tests pass. **Limit**: integer values only. **Open**: classes, exceptions, list parameters and returns.
+
+## 2026-12-02 py2rust: 例外 / exceptions (JA/EN)
+**日本語**: pl2pl `eb548df`。py2rust が `try/except/finally` と `raise X("msg")` に対応(Rust の `catch_unwind` で実現、整数の 0 除算も捕捉)。p1〜p19 が python3 と出力一致、cargo test 全成功。**制限**: except の種類は区別しない・`as e` の値は使えない・try 内で初めて作る変数は外で見えない。**未了**: クラス、リスト引数/戻り値。
+**English**: pl2pl `eb548df`. py2rust now handles `try/except/finally` and `raise X("msg")` using Rust's `catch_unwind` (integer division by zero is caught too). p1-p19 match python3 and all cargo tests pass. **Limits**: exception types are not told apart, the `as e` value is unusable, and variables first created inside try are not visible outside. **Open**: classes, list parameters and returns.
