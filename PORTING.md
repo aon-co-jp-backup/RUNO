@@ -7023,3 +7023,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust の制限の明記 / py2rust limits recorded
 **日本語**: 整数は `i64` 固定(大きな階乗は桁あふれ)、リストの受け渡し・戻り値・キーワード引数は未対応。pl2pl の README に記載済み。次の候補: `i128`/多倍長の選択、リスト引数。
 **English**: Integers are fixed `i64` (large factorials overflow); list parameters/returns and keyword arguments are unsupported. Recorded in pl2pl's README. Next candidates: `i128`/bignum option, list parameters.
+
+## 2026-12-02 py2rust: 文字列リスト / string lists (JA/EN)
+**日本語**: pl2pl `19db03c`。py2rust が文字列リスト(`["a","b"]`・`append`・`for x in list`・`print(list)` の `['a', 'b']` 形式)に対応。p1〜p17 の17本が python3 と出力一致、cargo test 全成功(99件+4本)。**未了**: dict・クラス・例外(try/except)・リスト引数/戻り値。
+**English**: pl2pl `19db03c`. py2rust now handles string lists (literals, `append`, `for x in list`, and `print(list)` in the `['a', 'b']` form). All 17 samples p1-p17 match python3 and every cargo test passes (99 plus 4 binaries). **Open**: dict, classes, exceptions (try/except), list parameters and returns.
