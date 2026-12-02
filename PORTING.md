@@ -6849,3 +6849,8 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 **日本語**: do ループの境界に `size(m, 1)` のようなカンマ入りの式を書けるようにし、2次元配列の `size(m)` を全要素数にした。f1〜f49 の49本が gfortran と出力一致、cargo test 99件成功(pl2pl の最新コミットで確認)。未了: 3次元以上の reshape、2次元の `(/ /)` 代入、allocated()。
 **English**: Do-loop bounds may now contain comma expressions like `size(m, 1)`, and `size(m)` on a 2-D array returns the total element count. All 49 samples f1 to f49 match gfortran and 99 cargo tests pass. Open: reshape of 3+ dimensions, 2-D `(/ /)` assignment, allocated().
 **再開用メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、f2rust の未了(3次元 reshape・2次元 `(/ /)`・allocated())を確認なしで進めてください。実測してから完了、秘密・`.tmp-*` は add しない、新RESTなし、日英4文書更新、push、VPS は ff のみ。 / Continue from the end of PORTING.md with the open f2rust items, measuring before claiming done; no secrets, never add `.tmp-*`, no new REST, update the four docs in JA/EN, push, VPS ff-only.
+
+## 2026-12-02 15:55 f2rust: allocated() と 2次元 reshape は対応済みと確認 / verified
+**日本語**: f50(allocatable・allocated・deallocate)と f51(2次元 reshape)は、コード変更なしで gfortran と出力一致(実測)。PORTING 末尾の「allocated() 未了」は誤りで、対応済み。残り: 3次元以上の reshape(未試験)。
+**English**: f50 (allocatable, allocated, deallocate) and f51 (2-D reshape) match gfortran with no code change (measured). The "allocated() open" note was wrong; it is already supported. Open: reshape of 3+ dimensions (untested).
+**再開 / Resume**: PORTING.md 末尾を読み、3次元 reshape、c2rust、2RPoRea(Nest の `@Body() dto`)を確認なしで進める。 / Continue with 3-D reshape, c2rust and 2RPoRea Nest `@Body() dto`.
