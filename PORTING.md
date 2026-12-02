@@ -6979,3 +6979,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: math と abs / math and abs
 **日本語**: `import`(コメント化)、`math.sqrt`・`math.pi`、整数の `abs` に対応(p6 が python3 と一致)。`abs` の float は未対応。
 **English**: `import` (commented out), `math.sqrt`, `math.pi` and integer `abs` supported (p6 matches python3). Float `abs` is not supported yet.
+
+## 2026-12-02 py2rust: 文字列長・真偽値の print / len(str) and bool print
+**日本語**: `len(文字列)`、比較式の `print`(True/False 表示)に対応(p7 が python3 と一致)。
+**English**: `len(string)` and printing comparison results as True/False supported (p7 matches python3).
