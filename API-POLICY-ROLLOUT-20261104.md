@@ -42,7 +42,7 @@
 - RS-HTML: README.md, CLAUDE.md
 - RS-JSON: README.md, CLAUDE.md, PORTING.md
 - RJavaScript: README.md, CLAUDE.md
-- RS-Node.js: README.md
+- RNode.js: README.md
 - RS-Ops: README.md, CLAUDE.md
 - RS-React: README.md, CLAUDE.md
 - RS-Red: README.md, CLAUDE.md, PORTING.md

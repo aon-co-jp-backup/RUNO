@@ -90,7 +90,7 @@ Inventory of 102 repositories with non-Rust code (GitHub language bytes, not lin
 | Java_to |  public | 247KB | Python 18KB, Java 6KB, Shell 5KB, Inno Setup 2KB |
 | open-cuda |  public | 891KB | HLSL 17KB, HTML 4KB, PowerShell 3KB, Batchfile 2KB, Shell 2KB |
 | poem-runo |  public | 387KB | TypeScript 23KB, HTML 3KB, Makefile 2KB, Dockerfile 1KB |
-| RS-Node.js |  public | 78KB | JavaScript 26KB, Shell 0KB, TypeScript 0KB |
+| RNode.js |  public | 78KB | JavaScript 26KB, Shell 0KB, TypeScript 0KB |
 | rsa-rs |  public | 119KB | Shell 26KB |
 | COBOL_to |  public | 232KB | COBOL 20KB, Inno Setup 2KB, Shell 2KB |
 | version-control |  public | 147KB | Shell 13KB, HTML 10KB, Batchfile 0KB |

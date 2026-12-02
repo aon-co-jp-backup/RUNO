@@ -1107,8 +1107,8 @@ English: Techniques for running AI stably and fast on machines with no or little
 - Verified: open-web-server (production features) built this way passes the check and has no missing libraries on the VPS; the default WSL's `/usr/bin/ls` is correctly rejected (needs 2.43).
 
 ## 2026-11-20 追記: RNode.js(Rust 版 Node.js 互換)を姉妹に追加 / RNode.js added as a sister
-**日本語**: `RS-Node.js`(RNode.js)は、Node.js 互換を目指す Rust 製の実行環境です。JavaScript は Rust 製エンジン Boa、TypeScript は `RTypeScript` を通して動き、将来は `RJavaScript`(一から作る Rust 製エンジン)に差し替えられます。本物の Node.js(v26.5.0)と同じスクリプトの出力を比べて互換を確かめながら開発しており、現在の対応は `console`・`process`・`require`(`path`・`fs` の同期版)までです。Node.js を選んだ利用者への案内に、代わりの候補として追加しました。姉妹リポジトリ(Reaxt・RPoRea・RPoem・RMojo・open-cosmo・RTypeScript・RJavaScript・RS-Node.js・pl2pl)は同時に開発します。
-**English**: `RS-Node.js` (RNode.js) is a Rust runtime aiming at Node.js compatibility. JavaScript runs on the Rust engine Boa and TypeScript through `RTypeScript`; `RJavaScript` (our from-scratch Rust engine) can replace Boa later. It is developed by comparing script output against real Node.js (v26.5.0); current coverage is `console`, `process` and `require` (synchronous `path` and `fs`). It is now listed as an alternative in the notice shown to users who pick Node.js. The sister repositories (Reaxt, RPoRea, RPoem, RMojo, open-cosmo, RTypeScript, RJavaScript, RS-Node.js, pl2pl) are developed together.
+**日本語**: `RNode.js`(RNode.js)は、Node.js 互換を目指す Rust 製の実行環境です。JavaScript は Rust 製エンジン Boa、TypeScript は `RTypeScript` を通して動き、将来は `RJavaScript`(一から作る Rust 製エンジン)に差し替えられます。本物の Node.js(v26.5.0)と同じスクリプトの出力を比べて互換を確かめながら開発しており、現在の対応は `console`・`process`・`require`(`path`・`fs` の同期版)までです。Node.js を選んだ利用者への案内に、代わりの候補として追加しました。姉妹リポジトリ(Reaxt・RPoRea・RPoem・RMojo・open-cosmo・RTypeScript・RJavaScript・RNode.js・pl2pl)は同時に開発します。
+**English**: `RNode.js` (RNode.js) is a Rust runtime aiming at Node.js compatibility. JavaScript runs on the Rust engine Boa and TypeScript through `RTypeScript`; `RJavaScript` (our from-scratch Rust engine) can replace Boa later. It is developed by comparing script output against real Node.js (v26.5.0); current coverage is `console`, `process` and `require` (synchronous `path` and `fs`). It is now listed as an alternative in the notice shown to users who pick Node.js. The sister repositories (Reaxt, RPoRea, RPoem, RMojo, open-cosmo, RTypeScript, RJavaScript, RNode.js, pl2pl) are developed together.
 
 
 ## 2026-11-20 現状と完成予定 / Status and planned work (日本語・English)
@@ -1518,7 +1518,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 
 ## 2026-11-22 追記: 索引リポジトリの確認(日本語のみ)
 - 4姉妹(RPoem・open-cosmo・Reaxt・RPoRea)のCIは最新で成功、`F:\runo` は `origin/main` と同期済みです。
-- 別セッションの報告(aruaru-IME v0.2.30、RS-Node.js のESM対応、README索引3行の修正)は、記録として確認しただけで、このリポジトリでの変更はありません。
+- 別セッションの報告(aruaru-IME v0.2.30、RNode.js のESM対応、README索引3行の修正)は、記録として確認しただけで、このリポジトリでの変更はありません。
 - `open-tv-chat` の実装は、翻訳モデルのダウンロード許可待ちの状態で、最初の一歩を選ぶところまで進みました(詳細は `open-tv-chat/PORTING.md` 末尾)。
 - 残り: Mac・iPhone の実機確認(実機なし)。aruaru-IME v0.2.30 の exe は未インストール試験です。
 
@@ -1527,7 +1527,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 ### 日本語
 **優先して一緒に開発しているリポジトリ(すべて `aon-co-jp` 配下、`F:\<名前>`)**
 - 変換: `pl2pl`(最優先。COBOL・C・C++・Fortran→Web)、`COBOL_to`、`Java_to`(元の2つの削除だけは最後に本人確認)
-- 4姉妹: `RPoem`、`open-cosmo`、`Reaxt`、`RPoRea`。姉妹: `RMojo`、`RTypeScript`、`RJavaScript`、`RS-Node.js`
+- 4姉妹: `RPoem`、`open-cosmo`、`Reaxt`、`RPoRea`。姉妹: `RMojo`、`RTypeScript`、`RJavaScript`、`RNode.js`
 - AI・計算: `aruaru-llm`、`open-cuda`、`open-cpu`、`open-directx`、`rs-whisper`
 - 会話・入力: `open-tv-chat`、`open-LiveKit`、`aruaru-IME`
 - 基盤・運用: `open-web-server`、`open-easy-web`、`RS-JSON`、`version-control`、`runo`(この索引)、`2FastAPI`、`RFastAPI`
@@ -1539,7 +1539,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 ### English
 **Priority repositories developed together (all under `aon-co-jp`, at `F:\<name>`)**
 - Conversion: `pl2pl` (top priority; COBOL/C/C++/Fortran to web), `COBOL_to`, `Java_to` (only deleting these two originals needs the owner's confirmation, last)
-- Four sisters: `RPoem`, `open-cosmo`, `Reaxt`, `RPoRea`; related: `RMojo`, `RTypeScript`, `RJavaScript`, `RS-Node.js`
+- Four sisters: `RPoem`, `open-cosmo`, `Reaxt`, `RPoRea`; related: `RMojo`, `RTypeScript`, `RJavaScript`, `RNode.js`
 - AI/compute: `aruaru-llm`, `open-cuda`, `open-cpu`, `open-directx`, `rs-whisper`
 - Chat/input: `open-tv-chat`, `open-LiveKit`, `aruaru-IME`
 - Infrastructure: `open-web-server`, `open-easy-web`, `RS-JSON`, `version-control`, `runo` (this index), `2FastAPI`, `RFastAPI`

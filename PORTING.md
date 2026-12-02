@@ -4669,7 +4669,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 
 ## 2026-11-22 追記: 索引リポジトリの確認(日本語のみ)
 - 4姉妹(RPoem・open-cosmo・Reaxt・RPoRea)のCIは最新で成功、`F:\runo` は `origin/main` と同期済みです。
-- 別セッションの報告(aruaru-IME v0.2.30、RS-Node.js のESM対応、README索引3行の修正)は、記録として確認しただけで、このリポジトリでの変更はありません。
+- 別セッションの報告(aruaru-IME v0.2.30、RNode.js のESM対応、README索引3行の修正)は、記録として確認しただけで、このリポジトリでの変更はありません。
 - `open-tv-chat` の実装は、翻訳モデルのダウンロード許可待ちの状態で、最初の一歩を選ぶところまで進みました(詳細は `open-tv-chat/PORTING.md` 末尾)。
 - 残り: Mac・iPhone の実機確認(実機なし)。aruaru-IME v0.2.30 の exe は未インストール試験です。
 
@@ -4678,7 +4678,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 ### 日本語
 **優先して一緒に開発しているリポジトリ(すべて `aon-co-jp` 配下、`F:\<名前>`)**
 - 変換: `pl2pl`(最優先。COBOL・C・C++・Fortran→Web)、`COBOL_to`、`Java_to`(元の2つの削除だけは最後に本人確認)
-- 4姉妹: `RPoem`、`open-cosmo`、`Reaxt`、`RPoRea`。姉妹: `RMojo`、`RTypeScript`、`RJavaScript`、`RS-Node.js`
+- 4姉妹: `RPoem`、`open-cosmo`、`Reaxt`、`RPoRea`。姉妹: `RMojo`、`RTypeScript`、`RJavaScript`、`RNode.js`
 - AI・計算: `aruaru-llm`、`open-cuda`、`open-cpu`、`open-directx`、`rs-whisper`
 - 会話・入力: `open-tv-chat`、`open-LiveKit`、`aruaru-IME`
 - 基盤・運用: `open-web-server`、`open-easy-web`、`RS-JSON`、`version-control`、`runo`(この索引)、`2FastAPI`、`RFastAPI`
@@ -4690,7 +4690,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 ### English
 **Priority repositories developed together (all under `aon-co-jp`, at `F:\<name>`)**
 - Conversion: `pl2pl` (top priority; COBOL/C/C++/Fortran to web), `COBOL_to`, `Java_to` (only deleting these two originals needs the owner's confirmation, last)
-- Four sisters: `RPoem`, `open-cosmo`, `Reaxt`, `RPoRea`; related: `RMojo`, `RTypeScript`, `RJavaScript`, `RS-Node.js`
+- Four sisters: `RPoem`, `open-cosmo`, `Reaxt`, `RPoRea`; related: `RMojo`, `RTypeScript`, `RJavaScript`, `RNode.js`
 - AI/compute: `aruaru-llm`, `open-cuda`, `open-cpu`, `open-directx`, `rs-whisper`
 - Chat/input: `open-tv-chat`, `open-LiveKit`, `aruaru-IME`
 - Infrastructure: `open-web-server`, `open-easy-web`, `RS-JSON`, `version-control`, `runo` (this index), `2FastAPI`, `RFastAPI`
@@ -6749,6 +6749,11 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 
 
 ## 2026-12-02 改名: Rust 版の名前を R 始まりに統一 / Rename: Rust editions use the R prefix
-**日本語**: ユーザー指示で、TypeScript の Rust 版は **RTypeScript**(旧 RS-TypeScript)、JavaScript の Rust 版は **RJavaScript**(旧 RS-JavaScript)、BootStrap の Rust 版は **RBootStrap**(旧 RS-BootStrap)に統一した。GitHub のリポジトリ名・手元フォルダー(`F:\RTypeScript` など)・crate 名(`rtypescript`・`rjavascript`・`rbootstrap`)・文書・参照(pl2pl、runo、Reaxt、RPoem、RPoRea、RS-Node.js、open-easy-web ほか)を一括で置換し push 済み(旧URLは自動で転送)。RTypeScript 65件・RBootStrap 26件・RS-Node.js 42件(`--features ts`)の試験が成功。VPS の紹介ページ(easy-web.tokyo/RS-Node.js)も更新。**未確認/未了**: `RS-CSS`・`RS-HTML`・`RS-React`・`RS-GraphQL` など他の `RS-` 名(指示は3つのみ)、`runo/repository/RFrontEnd/` 内の古い複製フォルダー名、Cargo.lock を持つ依存先の再生成。f2rust は `move_alloc`(f47)に対応、f1〜f47 の47件が gfortran と一致(f は Fortran の試料番号)。
-**English**: At the user's request the Rust editions are unified: **RTypeScript** (was RS-TypeScript), **RJavaScript** (was RS-JavaScript) and **RBootStrap** (was RS-BootStrap). GitHub repository names, local folders (for example `F:\RTypeScript`), crate names (`rtypescript`, `rjavascript`, `rbootstrap`), docs and references (pl2pl, runo, Reaxt, RPoem, RPoRea, RS-Node.js, open-easy-web and more) were replaced in one pass and pushed (old URLs redirect). Tests pass: RTypeScript 65, RBootStrap 26, RS-Node.js 42 (`--features ts`). The VPS intro page (easy-web.tokyo/RS-Node.js) was updated. **Unverified/open**: other `RS-` names such as `RS-CSS`, `RS-HTML`, `RS-React`, `RS-GraphQL` (only three were requested), the old copy folders under `runo/repository/RFrontEnd/`, and regenerating lock files in dependents. f2rust now handles `move_alloc` (f47); all 47 samples f1 to f47 match gfortran (the f is the Fortran sample number).
+**日本語**: ユーザー指示で、TypeScript の Rust 版は **RTypeScript**(旧 RS-TypeScript)、JavaScript の Rust 版は **RJavaScript**(旧 RS-JavaScript)、BootStrap の Rust 版は **RBootStrap**(旧 RS-BootStrap)に統一した。GitHub のリポジトリ名・手元フォルダー(`F:\RTypeScript` など)・crate 名(`rtypescript`・`rjavascript`・`rbootstrap`)・文書・参照(pl2pl、runo、Reaxt、RPoem、RPoRea、RNode.js、open-easy-web ほか)を一括で置換し push 済み(旧URLは自動で転送)。RTypeScript 65件・RBootStrap 26件・RNode.js 42件(`--features ts`)の試験が成功。VPS の紹介ページ(easy-web.tokyo/RNode.js)も更新。**未確認/未了**: `RS-CSS`・`RS-HTML`・`RS-React`・`RS-GraphQL` など他の `RS-` 名(指示は3つのみ)、`runo/repository/RFrontEnd/` 内の古い複製フォルダー名、Cargo.lock を持つ依存先の再生成。f2rust は `move_alloc`(f47)に対応、f1〜f47 の47件が gfortran と一致(f は Fortran の試料番号)。
+**English**: At the user's request the Rust editions are unified: **RTypeScript** (was RS-TypeScript), **RJavaScript** (was RS-JavaScript) and **RBootStrap** (was RS-BootStrap). GitHub repository names, local folders (for example `F:\RTypeScript`), crate names (`rtypescript`, `rjavascript`, `rbootstrap`), docs and references (pl2pl, runo, Reaxt, RPoem, RPoRea, RNode.js, open-easy-web and more) were replaced in one pass and pushed (old URLs redirect). Tests pass: RTypeScript 65, RBootStrap 26, RNode.js 42 (`--features ts`). The VPS intro page (easy-web.tokyo/RNode.js) was updated. **Unverified/open**: other `RS-` names such as `RS-CSS`, `RS-HTML`, `RS-React`, `RS-GraphQL` (only three were requested), the old copy folders under `runo/repository/RFrontEnd/`, and regenerating lock files in dependents. f2rust now handles `move_alloc` (f47); all 47 samples f1 to f47 match gfortran (the f is the Fortran sample number).
 **再開用メッセージ / Resume message**: 前の続きです。`F:\runo\PORTING.md` と `F:\pl2pl\PORTING.md` の末尾「2026-12-02」を読み、未了(他の `RS-` 名を統一するかをユーザーに確認、f2rust の3次元以上 reshape と2次元 `(/ /)`、2RPoRea の式 redirect、RFastAPI 実サーバー、pyai の自作部品、RHTML/RCSS、2RPoRea 紹介ページ)を進める。決まり: 実測してから完了、秘密なし、`.tmp-*` は add しない、新RESTなし、日英4文書→push→VPS ff、日本語で返答。 / Continuing: read the ends of both PORTING.md files; ask whether to unify the other `RS-` names, then the open items above. Rules as before.
+
+## 2026-12-02 改名: RS-Node.js→RNode.js / Rename
+**日本語**: Node.js の Rust 版を RS-Node.js から **RNode.js** に改名(GitHub・手元 `F:\RNode.js`・文書。旧URLは転送)。cargo test(`--features ts`)42件成功。VPS は `/RNode.js` を追加(200、旧 `/RS-Node.js` も当面200、バックアップ `domains.toml.before-rnodejs-20261202`)。改名記録行は旧名のまま残す。
+**English**: The Rust edition of Node.js was renamed from RS-Node.js to **RNode.js** (GitHub, local `F:\RNode.js`, docs; old URL redirects). 42 cargo tests pass with `--features ts`. VPS serves `/RNode.js` (200; old `/RS-Node.js` still 200; backup `domains.toml.before-rnodejs-20261202`). Rename-record lines keep the old name.
+**再開用 / Resume**: 続き=f48(2次元 `sum(m)` の展開)、他の `RS-` 名(RS-CSS・RS-HTML)の統一可否を確認。 / Next: f48 (flatten 2-D `sum(m)`), ask whether to unify other `RS-` names.
