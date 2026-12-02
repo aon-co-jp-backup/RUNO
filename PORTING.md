@@ -7019,3 +7019,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: 既定引数 / default arguments
 **日本語**: `def area(w, h=2)` の既定値を、呼び出し側で補って変換(p16 が python3 と一致)。引数は整数のみ・キーワード引数での呼び出しは未対応。
 **English**: Defaults like `def area(w, h=2)` are filled in at each call site (p16 matches python3). Integer parameters only; keyword-argument calls are unsupported.
+
+## 2026-12-02 py2rust の制限の明記 / py2rust limits recorded
+**日本語**: 整数は `i64` 固定(大きな階乗は桁あふれ)、リストの受け渡し・戻り値・キーワード引数は未対応。pl2pl の README に記載済み。次の候補: `i128`/多倍長の選択、リスト引数。
+**English**: Integers are fixed `i64` (large factorials overflow); list parameters/returns and keyword arguments are unsupported. Recorded in pl2pl's README. Next candidates: `i128`/bignum option, list parameters.
