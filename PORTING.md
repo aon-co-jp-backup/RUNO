@@ -7027,3 +7027,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: 文字列リスト / string lists (JA/EN)
 **日本語**: pl2pl `19db03c`。py2rust が文字列リスト(`["a","b"]`・`append`・`for x in list`・`print(list)` の `['a', 'b']` 形式)に対応。p1〜p17 の17本が python3 と出力一致、cargo test 全成功(99件+4本)。**未了**: dict・クラス・例外(try/except)・リスト引数/戻り値。
 **English**: pl2pl `19db03c`. py2rust now handles string lists (literals, `append`, `for x in list`, and `print(list)` in the `['a', 'b']` form). All 17 samples p1-p17 match python3 and every cargo test passes (99 plus 4 binaries). **Open**: dict, classes, exceptions (try/except), list parameters and returns.
+
+## 2026-12-02 py2rust: dict / dict support (JA/EN)
+**日本語**: pl2pl `3ac68e5`。py2rust が dict(文字列キー→整数値、挿入順を保つ)に対応: リテラル・`d[k]=v`・`d[k]`・`"k" in d`・`len(d)`・`for k in d`・`print(d)`。p1〜p18 が python3 と出力一致、cargo test 全成功。**制限**: 値は整数のみ。**未了**: クラス・例外・リスト引数/戻り値。
+**English**: pl2pl `3ac68e5`. py2rust now handles dicts (string keys to integer values, insertion order kept): literals, `d[k]=v`, `d[k]`, `"k" in d`, `len(d)`, `for k in d` and `print(d)`. p1-p18 match python3 and all cargo tests pass. **Limit**: integer values only. **Open**: classes, exceptions, list parameters and returns.
