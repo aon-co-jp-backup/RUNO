@@ -6975,3 +6975,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: 再帰・引数変更・break/continue / recursion, mutable params
 **日本語**: 関数引数を `mut` にし、再帰(fact)・`while True`・`break`/`continue`・gcd を p5 で python3 と一致確認。
 **English**: Function params are now `mut`; recursion (fact), `while True`, `break`/`continue` and gcd verified against python3 in p5.
+
+## 2026-12-02 py2rust: math と abs / math and abs
+**日本語**: `import`(コメント化)、`math.sqrt`・`math.pi`、整数の `abs` に対応(p6 が python3 と一致)。`abs` の float は未対応。
+**English**: `import` (commented out), `math.sqrt`, `math.pi` and integer `abs` supported (p6 matches python3). Float `abs` is not supported yet.
