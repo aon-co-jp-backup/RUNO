@@ -6915,3 +6915,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 追記: f2rust 配列全体の print と引数内の添字 / whole-array print, index in args
 **日本語**: pl2pl 上記コミット。`print *, a`(1次元の整数・実数配列全体)と、`mod(a(i), 2)` のように関数引数の中の配列添字に対応(f56、f1〜f56 の56本が gfortran と一致、cargo test 99件成功)。**未了**: `where`、`count`(配列の条件数え)。
 **English**: pl2pl commit above. Whole 1-D integer/real array `print *, a` and array indexing inside function arguments such as `mod(a(i), 2)` now work (f56; all 56 samples f1-f56 match gfortran; 99 cargo tests pass). **Open**: `where` and `count` over arrays.
+
+## 2026-12-02 追記: f2rust count / count
+**日本語**: pl2pl 上記コミット。1次元配列の `count(a > x)`(比較は > < >= <= == /=)に対応(f57、f1〜f57 の57本が gfortran と一致、cargo test 99件成功)。**未了**: `where`、2次元以上の `count`、`count(mask)` の論理配列。
+**English**: Supported `count(a > x)` over 1-D arrays (comparisons > < >= <= == /=); f57 added, all 57 samples f1-f57 match gfortran, 99 cargo tests pass. **Open**: `where`, `count` on 2-D or higher arrays and on logical mask arrays.
