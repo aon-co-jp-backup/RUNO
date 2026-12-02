@@ -6919,3 +6919,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 追記: f2rust count / count
 **日本語**: pl2pl 上記コミット。1次元配列の `count(a > x)`(比較は > < >= <= == /=)に対応(f57、f1〜f57 の57本が gfortran と一致、cargo test 99件成功)。**未了**: `where`、2次元以上の `count`、`count(mask)` の論理配列。
 **English**: Supported `count(a > x)` over 1-D arrays (comparisons > < >= <= == /=); f57 added, all 57 samples f1-f57 match gfortran, 99 cargo tests pass. **Open**: `where`, `count` on 2-D or higher arrays and on logical mask arrays.
+
+## 2026-12-02 追記: f2rust 一行 where / single-line where
+**日本語**: pl2pl 上記コミット。`where (a < 0) a = 0`(同じ1次元配列への条件つき代入、整数・実数)に対応(f58、f1〜f58 の58本が gfortran と一致、cargo test 99件成功)。**未了**: 複数行の `where ... elsewhere ... end where`、別配列への代入、2次元以上。
+**English**: Single-line `where (a < 0) a = 0` (conditional assignment to the same 1-D array, integer and real) is supported (f58; all 58 samples f1-f58 match gfortran; 99 cargo tests pass). **Open**: multi-line `where ... elsewhere ... end where`, assignment to a different array, 2-D and higher.
