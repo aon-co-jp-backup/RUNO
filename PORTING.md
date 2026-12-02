@@ -6762,3 +6762,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 **日本語**: RS-CSS を **RCSS**、RS-HTML を **RHTML** に改名(GitHub・手元 `F:\RCSS`・`F:\RHTML`・文書。旧URLは転送。クレート名 rcss3/rhtml5 は不変)。cargo test: RCSS 13・RHTML 42・RBootStrap 26 件成功。f2rust は f48(2次元 reshape・sum)まで一致(f1〜f48、cargo test 99件)。改名記録行は旧名のまま。
 **English**: RS-CSS renamed **RCSS**, RS-HTML renamed **RHTML** (GitHub, local folders, docs; old URLs redirect; crate names rcss3/rhtml5 unchanged). Tests pass (RCSS 13, RHTML 42, RBootStrap 26). f2rust matches gfortran for f1-f48 (99 cargo tests). Rename-record lines keep old names.
 **再開用 / Resume**: 続き=VPS の紹介ページ(RS-CSS/RS-HTML)の名前追従、c2rust・2RPoRea・RFastAPI の未了。 / Next: VPS intro pages for the new names, then c2rust, 2RPoRea, RFastAPI open items.
+
+## 2026-12-02 15:12 確認 / Check
+**日本語**: c2rust の1行関数は解決済み(上の節)で、再作業は不要。VPS の pl2pl クローン2か所は `1473c6e` に揃った。次の手: c2rust のポインター変数・malloc・文字列、2RPoRea の式つき redirect、RFastAPI の実サーバー実行。
+**English**: c2rust one-line functions are already resolved (section above); no rework. Both VPS pl2pl clones are at `1473c6e`. Next: c2rust pointer variables/malloc/strings, 2RPoRea expression redirects, a real-server run of RFastAPI.
