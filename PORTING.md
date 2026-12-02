@@ -7055,3 +7055,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 f2rust: 2次元 where と全配列代入 / 2-D where and whole-array assignment (JA/EN)
 **日本語**: pl2pl `166437f`。f2rust が 2 次元配列の `where (a > x) b = a elsewhere b = v`(別配列も可、配列名は `a[i][j]` に置換)と、2 次元配列全体へのスカラー代入 `b = 0`・要素ごとの式 `a = a + 1` に対応(従来は TODO か型エラー)。f1〜f63 の63本が gfortran と出力一致、cargo test 全成功。なお 1 次元の `b = 7` は `892f50c`(f61)で対応済みだった。**未了**: 3 次元の where、複数文の where ブロック、c2rust の `vprintf`/`va_copy`。
 **English**: pl2pl `166437f`. f2rust now handles 2-D `where (a > x) b = a elsewhere b = v` (other arrays allowed; array names become `a[i][j]`) and whole-array scalar assignment `b = 0` and elementwise `a = a + 1` on 2-D arrays (previously TODO or a type error). All 63 samples f1-f63 match gfortran and every cargo test passes. The 1-D `b = 7` was already done in `892f50c` (f61). **Open**: 3-D where, multi-statement where blocks, c2rust `vprintf`/`va_copy`.
+
+## 2026-12-02 c2rust: va_copy / va_copy support (JA/EN)
+**日本語**: pl2pl `244cd62`。可変長引数の `va_copy(ap2, ap)` が、コピー時点の位置から独立して読み進むようになった(従来は位置を共有して範囲外参照で panic)。`c_variadic5.c` は gcc と出力一致(66)、cargo test 全成功。**未了**: `vprintf`/`vsnprintf` など va_list を他関数へ渡す形。
+**English**: pl2pl `244cd62`. `va_copy(ap2, ap)` in variadic functions now reads independently from the copy point (previously the position was shared and it panicked out of bounds). `c_variadic5.c` matches gcc (66) and every cargo test passes. **Open**: passing a va_list to other functions (`vprintf`, `vsnprintf`).
