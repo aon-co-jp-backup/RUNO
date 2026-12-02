@@ -7059,3 +7059,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 c2rust: va_copy / va_copy support (JA/EN)
 **日本語**: pl2pl `244cd62`。可変長引数の `va_copy(ap2, ap)` が、コピー時点の位置から独立して読み進むようになった(従来は位置を共有して範囲外参照で panic)。`c_variadic5.c` は gcc と出力一致(66)、cargo test 全成功。**未了**: `vprintf`/`vsnprintf` など va_list を他関数へ渡す形。
 **English**: pl2pl `244cd62`. `va_copy(ap2, ap)` in variadic functions now reads independently from the copy point (previously the position was shared and it panicked out of bounds). `c_variadic5.c` matches gcc (66) and every cargo test passes. **Open**: passing a va_list to other functions (`vprintf`, `vsnprintf`).
+
+## 2026-12-03 c2rust: vprintf ラッパー / vprintf wrappers (JA/EN)
+**日本語**: pl2pl `1d0a217`。`void f(const char *fmt, ...)` が `vprintf(fmt, ap)` と固定の `printf` だけのラッパーなら、書式が文字列リテラルの呼び出しを `print!` へ展開する(従来は TODO)。`c_vprintf.c` は gcc と出力一致、cargo test 全成功。**対象外(従来どおり TODO)**: 書式が変数の呼び出し、`vsnprintf`/`vfprintf`、戻り値のあるラッパー、本体に他の処理があるもの。
+**English**: pl2pl `1d0a217`. A `void f(const char *fmt, ...)` wrapper containing only `vprintf(fmt, ap)` and fixed `printf` statements is now inlined at call sites with a literal format (previously TODO). `c_vprintf.c` matches gcc and every cargo test passes. **Still TODO**: non-literal formats, `vsnprintf`/`vfprintf`, wrappers with a return value or other logic.
