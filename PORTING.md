@@ -6983,3 +6983,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: 文字列長・真偽値の print / len(str) and bool print
 **日本語**: `len(文字列)`、比較式の `print`(True/False 表示)に対応(p7 が python3 と一致)。
 **English**: `len(string)` and printing comparison results as True/False supported (p7 matches python3).
+
+## 2026-12-02 py2rust: floatリスト / float lists
+**日本語**: float を含むリストを `Vec<f64>` として扱う(リテラル・append・for-in・sum・添字)。p8 が python3 と一致。未対応: 文字列リスト・dict・クラス・例外。
+**English**: Lists containing floats become `Vec<f64>` (literal, append, for-in, sum, index); p8 matches python3. Unsupported: string lists, dicts, classes, exceptions.
