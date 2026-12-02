@@ -6854,3 +6854,8 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 **日本語**: f50(allocatable・allocated・deallocate)と f51(2次元 reshape)は、コード変更なしで gfortran と出力一致(実測)。PORTING 末尾の「allocated() 未了」は誤りで、対応済み。残り: 3次元以上の reshape(未試験)。
 **English**: f50 (allocatable, allocated, deallocate) and f51 (2-D reshape) match gfortran with no code change (measured). The "allocated() open" note was wrong; it is already supported. Open: reshape of 3+ dimensions (untested).
 **再開 / Resume**: PORTING.md 末尾を読み、3次元 reshape、c2rust、2RPoRea(Nest の `@Body() dto`)を確認なしで進める。 / Continue with 3-D reshape, c2rust and 2RPoRea Nest `@Body() dto`.
+
+## 2026-12-02 15:55 f2rust: 3次元配列の宣言 / 3-D array declarations
+**日本語**: `integer :: a(2,2,2)` を `Vec<Vec<Vec<T>>>` に変換(添字は既存の書き換えで動作)。f52 を含む f1〜f52 の52本が gfortran と出力一致、cargo test 99件成功(実測)。未了: 3次元の初期値・`reshape` で3次元、3次元の全体演算(sum 等)。
+**English**: `integer :: a(2,2,2)` now becomes `Vec<Vec<Vec<T>>>` (indexing works through the existing rewrite). All 52 samples f1 to f52, including f52, match gfortran and 99 cargo tests pass (measured). Open: 3-D initializers, 3-D `reshape`, whole-array operations such as `sum` on 3-D arrays.
+**再開 / Resume**: PORTING.md 末尾を読み、3次元の sum・reshape、c2rust、2RPoRea(Nest `@Body() dto`)を確認なしで進める。 / Continue with 3-D sum/reshape, c2rust and 2RPoRea Nest `@Body() dto`.
