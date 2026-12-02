@@ -6991,3 +6991,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: 負数の // と % / floor division and modulo
 **日本語**: 整数の `//` を `i64::div_euclid`、`%` を `i64::rem_euclid` にして、負の被除数でも Python と一致(p9)。**制限**: 除数が正のときだけ一致(負の除数は Python と結果が違う)。
 **English**: Integer `//` now uses `i64::div_euclid` and `%` uses `i64::rem_euclid`, matching Python for negative dividends (p9). **Limit**: only for positive divisors (a negative divisor differs from Python).
+
+## 2026-12-02 py2rust: リスト要素への代入 / list element assignment
+**日本語**: `a[i] = v`・`a[i] += v` に対応し、バブルソート(p10)が python3 と一致。
+**English**: `a[i] = v` and `a[i] += v` supported; a bubble sort (p10) matches python3.
