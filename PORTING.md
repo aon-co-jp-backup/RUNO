@@ -7071,3 +7071,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-03 f2rust: 3次元 where / 3-D where (JA/EN)
 **日本語**: pl2pl `0f84b27`。3次元配列の1行 where(ブロック形式から展開)と全配列へのスカラー代入に対応。f65 は gfortran と一致、f1〜f64 も差分0(今回の一括照合では f65 は記述誤りで対象外だったため個別に確認)、cargo test 全成功。**未了**: vsnprintf・vfprintf。
 **English**: pl2pl `0f84b27`. 3-D where (also from the block form) and whole-array scalar assignment on 3-D arrays. f65 matches gfortran and f1-f64 show no differences (f65 was invalid Fortran in the batch run, so it was checked individually after fixing); cargo test passes. **Open**: vsnprintf, vfprintf.
+
+## 2026-12-03 c2rust: vfprintf
+日本語: `vfprintf(stdout/stderr, fmt, ap)` を使う可変長ラッパーを呼び出し側へ展開(c_vfprintf.c が gcc と標準出力・標準エラーとも一致、cargo test 全件成功)。未対応: vsnprintf ラッパー、書式が文字列リテラルでない呼び出し。
+English: variadic wrappers using `vfprintf(stdout/stderr, fmt, ap)` are inlined at call sites (c_vfprintf.c matches gcc on stdout and stderr; all cargo tests pass). Not yet: vsnprintf wrappers, non-literal formats.
