@@ -6923,3 +6923,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 追記: f2rust 一行 where / single-line where
 **日本語**: pl2pl 上記コミット。`where (a < 0) a = 0`(同じ1次元配列への条件つき代入、整数・実数)に対応(f58、f1〜f58 の58本が gfortran と一致、cargo test 99件成功)。**未了**: 複数行の `where ... elsewhere ... end where`、別配列への代入、2次元以上。
 **English**: Single-line `where (a < 0) a = 0` (conditional assignment to the same 1-D array, integer and real) is supported (f58; all 58 samples f1-f58 match gfortran; 99 cargo tests pass). **Open**: multi-line `where ... elsewhere ... end where`, assignment to a different array, 2-D and higher.
+
+## 2026-12-02 追記: 複数行 where の設計メモ / multi-line where design note
+**日本語**: `where ... elsewhere ... end where` を一行の `where` の連続へ展開してはいけない。マスクは最初に1回だけ評価されるため、同じ配列を代入すると elsewhere のマスクが変わってしまう(例: `where (a<0) a=0 elsewhere a=1` は、展開すると 0 になった要素も 1 にされる)。実装するなら添字ごとの `for k in 1..=n { if マスク(元の値) { … } else { … } }` で、マスクを先に配列へ保存して使う。未着手。
+**English**: `where ... elsewhere ... end where` must not be expanded into consecutive single-line `where`s: the mask is evaluated once up front, so assigning the same array changes the elsewhere mask (e.g. `where (a<0) a=0 elsewhere a=1` would also set the freshly zeroed elements to 1). The right implementation saves the mask first and loops per index (`for k in 1..=n { if mask[k] { ... } else { ... } }`). Not started.
