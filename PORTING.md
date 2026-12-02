@@ -6771,3 +6771,8 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 **日本語**: `malloc`・ポインター添字・`free` を含む C(合計 12 を出力)は c2rust で変換でき、rustc の出力 `12` が gcc と一致(WSL で実測)。ポインター/malloc は「作業中」でなく基本形は対応済み。未確認: 構造体ポインター・`realloc`・文字列の動的確保。
 **English**: A C program with `malloc`, pointer indexing and `free` (prints 12) converts with c2rust; the rustc output `12` matches gcc (measured in WSL). The basic pointer/malloc case is supported. Unverified: struct pointers, `realloc`, dynamic strings.
 **再開用 / Resume**: 続き=c2rust の構造体ポインター・realloc、2RPoRea の式つき redirect、RFastAPI の実サーバー実行。 / Next: c2rust struct pointers and realloc, 2RPoRea expression redirects, RFastAPI real-server run.
+
+## 2026-12-02 15:14 c2rust 構造体ポインター・realloc / struct pointers and realloc
+**日本語**: `struct P *p = malloc(...)`・`p->x`・`realloc`・`free` を含む C(出力 `12` と `13`)が c2rust で変換でき、rustc の出力が gcc と一致(WSL 実測)。未確認: 文字列の動的確保、リンクリスト。
+**English**: A C program with `struct P *p = malloc(...)`, `p->x`, `realloc` and `free` (prints 12 and 13) converts with c2rust and the rustc output matches gcc (measured in WSL). Unverified: dynamic strings and linked lists.
+**再開用 / Resume**: 続き=c2rust のリンクリスト・文字列、2RPoRea の式つき redirect、RFastAPI の実サーバー実行。 / Next: c2rust linked lists and strings, 2RPoRea expression redirects, RFastAPI real-server run.
