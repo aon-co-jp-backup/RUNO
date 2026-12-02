@@ -126,7 +126,7 @@ Inventory of 102 repositories with non-Rust code (GitHub language bytes, not lin
 | nameandemail |  public | 0KB | HTML 1KB |
 | rs-kokoro-ja |  public | 42KB | Python 1KB |
 | pdf-r2l-mac |  public | 7KB | Shell 1KB, PowerShell 0KB |
-| RS-TypeScript |  public | 103KB | TypeScript 1KB |
+| RTypeScript |  public | 103KB | TypeScript 1KB |
 | rs-xorriso |  public | 15KB | PowerShell 1KB |
 | rs-FFmpeg |  public | 15KB | PowerShell 1KB |
 | aruaru.pro |  public | 121KB | Shell 0KB |

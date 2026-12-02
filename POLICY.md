@@ -1023,7 +1023,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 ### 日本語
 **優先して一緒に開発しているリポジトリ(すべて `aon-co-jp` 配下、`F:\<名前>`)**
 - 変換: `pl2pl`(最優先。COBOL・C・C++・Fortran→Web)、`COBOL_to`、`Java_to`(元の2つの削除だけは最後に本人確認)
-- 4姉妹: `RPoem`、`open-cosmo`、`Reaxt`、`RPoRea`。姉妹: `RMojo`、`RS-TypeScript`、`RS-JavaScript`、`RS-Node.js`
+- 4姉妹: `RPoem`、`open-cosmo`、`Reaxt`、`RPoRea`。姉妹: `RMojo`、`RTypeScript`、`RJavaScript`、`RS-Node.js`
 - AI・計算: `aruaru-llm`、`open-cuda`、`open-cpu`、`open-directx`、`rs-whisper`
 - 会話・入力: `open-tv-chat`、`open-LiveKit`、`aruaru-IME`
 - 基盤・運用: `open-web-server`、`open-easy-web`、`RS-JSON`、`version-control`、`runo`(この索引)、`2FastAPI`、`RFastAPI`
@@ -1035,7 +1035,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 ### English
 **Priority repositories developed together (all under `aon-co-jp`, at `F:\<name>`)**
 - Conversion: `pl2pl` (top priority; COBOL/C/C++/Fortran to web), `COBOL_to`, `Java_to` (only deleting these two originals needs the owner's confirmation, last)
-- Four sisters: `RPoem`, `open-cosmo`, `Reaxt`, `RPoRea`; related: `RMojo`, `RS-TypeScript`, `RS-JavaScript`, `RS-Node.js`
+- Four sisters: `RPoem`, `open-cosmo`, `Reaxt`, `RPoRea`; related: `RMojo`, `RTypeScript`, `RJavaScript`, `RS-Node.js`
 - AI/compute: `aruaru-llm`, `open-cuda`, `open-cpu`, `open-directx`, `rs-whisper`
 - Chat/input: `open-tv-chat`, `open-LiveKit`, `aruaru-IME`
 - Infrastructure: `open-web-server`, `open-easy-web`, `RS-JSON`, `version-control`, `runo` (this index), `2FastAPI`, `RFastAPI`

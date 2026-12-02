@@ -33,7 +33,7 @@
 - RFrontEnd: README.md, CLAUDE.md, PORTING.md
 - RPoem: README.md, CLAUDE.md, PORTING.md
 - RS-Blog: README.md, CLAUDE.md, PORTING.md
-- RS-BootStrap: README.md, CLAUDE.md, PORTING.md
+- RBootStrap: README.md, CLAUDE.md, PORTING.md
 - RS-CSS: README.md, CLAUDE.md
 - RS-EC: README.md, CLAUDE.md, PORTING.md
 - RS-Gitbucket: README.md, CLAUDE.md
@@ -41,14 +41,14 @@
 - RS-Guard: README.md, CLAUDE.md
 - RS-HTML: README.md, CLAUDE.md
 - RS-JSON: README.md, CLAUDE.md, PORTING.md
-- RS-JavaScript: README.md, CLAUDE.md
+- RJavaScript: README.md, CLAUDE.md
 - RS-Node.js: README.md
 - RS-Ops: README.md, CLAUDE.md
 - RS-React: README.md, CLAUDE.md
 - RS-Red: README.md, CLAUDE.md, PORTING.md
 - RS-SmartTCP: README.md, CLAUDE.md, PORTING.md
 - RS-Sync: README.md, CLAUDE.md, PORTING.md
-- RS-TypeScript: README.md, CLAUDE.md
+- RTypeScript: README.md, CLAUDE.md
 - RUNO: README.md, CLAUDE.md, PORTING.md
 - Rust-JSON: README.md, CLAUDE.md, PORTING.md
 - ai-ime-runo: README.md
