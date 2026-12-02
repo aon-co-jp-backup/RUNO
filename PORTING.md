@@ -6766,3 +6766,8 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 15:12 確認 / Check
 **日本語**: c2rust の1行関数は解決済み(上の節)で、再作業は不要。VPS の pl2pl クローン2か所は `1473c6e` に揃った。次の手: c2rust のポインター変数・malloc・文字列、2RPoRea の式つき redirect、RFastAPI の実サーバー実行。
 **English**: c2rust one-line functions are already resolved (section above); no rework. Both VPS pl2pl clones are at `1473c6e`. Next: c2rust pointer variables/malloc/strings, 2RPoRea expression redirects, a real-server run of RFastAPI.
+
+## 2026-12-02 15:15 c2rust malloc の実測 / c2rust malloc measured
+**日本語**: `malloc`・ポインター添字・`free` を含む C(合計 12 を出力)は c2rust で変換でき、rustc の出力 `12` が gcc と一致(WSL で実測)。ポインター/malloc は「作業中」でなく基本形は対応済み。未確認: 構造体ポインター・`realloc`・文字列の動的確保。
+**English**: A C program with `malloc`, pointer indexing and `free` (prints 12) converts with c2rust; the rustc output `12` matches gcc (measured in WSL). The basic pointer/malloc case is supported. Unverified: struct pointers, `realloc`, dynamic strings.
+**再開用 / Resume**: 続き=c2rust の構造体ポインター・realloc、2RPoRea の式つき redirect、RFastAPI の実サーバー実行。 / Next: c2rust struct pointers and realloc, 2RPoRea expression redirects, RFastAPI real-server run.
