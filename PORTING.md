@@ -6810,3 +6810,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 15:40 Nest リテラル戻り値 / Nest literal return
 **日本語**: 2RPoRea が Nest のリテラル戻り値と `@HttpCode` を変換(pytest 123 件成功、実ビルドは未確認)。続き=`@Param`/`@Query`、この形の実ビルド確認。
 **English**: 2RPoRea converts Nest literal returns and `@HttpCode` (123 pytest pass; real build unverified). Next: `@Param`/`@Query` and a real build of this form.
+
+## 2026-12-02 15:42 Nest リテラル戻り値の実ビルド / Nest literal return built
+**日本語**: 生成物を WSL でビルド・起動して実測(200 "hello"、202 {"ok":true})。続き=`@Param`/`@Query`。作業用 `F:\_nt2`・`F:\_nt3` は所有者が削除可。
+**English**: Built and run in WSL (200 "hello", 202 {"ok":true}). Next: `@Param`/`@Query`. Scratch folders `F:\_nt2` and `F:\_nt3` can be deleted by the owner.
