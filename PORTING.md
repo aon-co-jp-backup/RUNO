@@ -7035,3 +7035,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: 例外 / exceptions (JA/EN)
 **日本語**: pl2pl `eb548df`。py2rust が `try/except/finally` と `raise X("msg")` に対応(Rust の `catch_unwind` で実現、整数の 0 除算も捕捉)。p1〜p19 が python3 と出力一致、cargo test 全成功。**制限**: except の種類は区別しない・`as e` の値は使えない・try 内で初めて作る変数は外で見えない。**未了**: クラス、リスト引数/戻り値。
 **English**: pl2pl `eb548df`. py2rust now handles `try/except/finally` and `raise X("msg")` using Rust's `catch_unwind` (integer division by zero is caught too). p1-p19 match python3 and all cargo tests pass. **Limits**: exception types are not told apart, the `as e` value is unusable, and variables first created inside try are not visible outside. **Open**: classes, list parameters and returns.
+
+## 2026-12-02 py2rust: クラス / classes (JA/EN)
+**日本語**: pl2pl `97b8eb8`。py2rust がクラス(`struct`+`impl`、`__init__`→`new`、メソッド、`self.x` の読み書き、`obj.x = v`、`obj.m()`)に対応。p1〜p20 が python3 と出力一致、cargo test 全成功。**制限**: フィールドと引数は整数か文字列リテラルのみ、継承・`__str__`・クラス変数・オブジェクトの引数渡しは未対応。**未了**: リスト引数/戻り値、辞書の値が整数以外、継承。
+**English**: pl2pl `97b8eb8`. py2rust now handles classes (`struct` plus `impl`, `__init__` to `new`, methods, reading and writing `self.x`, `obj.x = v`, `obj.m()`). p1-p20 match python3 and all cargo tests pass. **Limits**: fields and arguments are integers or string literals only; inheritance, `__str__`, class variables and passing objects as arguments are unsupported. **Open**: list parameters and returns, non-integer dict values, inheritance.
