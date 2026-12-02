@@ -6911,3 +6911,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 追記: f2rust の未対応を実測で確認 / f2rust gaps measured
 **日本語**: 試験で、f2rust は `where (a < 0) a = 0`、配列全体の `print *, a`(`[i32; N]` を Display できない)、`count`/`any`/`all` が未対応と分かった(gfortran は正常)。次の候補。サンプルは未コミット(再作成して試す)。
 **English**: Probing showed f2rust does not yet support `where (a < 0) a = 0`, whole-array `print *, a` (the `[i32; N]` has no Display) or `count`/`any`/`all` (gfortran runs them fine). These are the next candidates; the probe sample was not committed (recreate it to test).
+
+## 2026-12-02 追記: f2rust 配列全体の print と引数内の添字 / whole-array print, index in args
+**日本語**: pl2pl 上記コミット。`print *, a`(1次元の整数・実数配列全体)と、`mod(a(i), 2)` のように関数引数の中の配列添字に対応(f56、f1〜f56 の56本が gfortran と一致、cargo test 99件成功)。**未了**: `where`、`count`(配列の条件数え)。
+**English**: pl2pl commit above. Whole 1-D integer/real array `print *, a` and array indexing inside function arguments such as `mod(a(i), 2)` now work (f56; all 56 samples f1-f56 match gfortran; 99 cargo tests pass). **Open**: `where` and `count` over arrays.
