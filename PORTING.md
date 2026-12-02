@@ -6895,3 +6895,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 追記: c2rust 可変長引数 / c2rust variadic functions
 **日本語**: pl2pl c2rust が `T f(int n, ...)`(`va_list`/`va_start`/`va_arg`/`va_end`)に対応。末尾引数を配列 `T *__va` にまとめ、呼び出し側は余分な引数を直前の行の配列へ集める(要素型は関数ごとに1種類、最初の `va_arg` の型)。int と double の2本が gcc と出力一致、cargo test 全成功。**限界**: 呼び出しが `else if (...)` など単独の文でない位置にあると直前行への巻き上げが合わない。`vprintf` 系・`va_copy` は未対応。**未了**: 2RPoRea `@Body()` dto。
 **English**: pl2pl c2rust now handles `T f(int n, ...)` with `va_list`/`va_start`/`va_arg`/`va_end`: trailing args become an array `T *__va`, and callers hoist the extra args into an array on the preceding line (one element type per function, taken from the first `va_arg`). int and double samples match gcc; all cargo tests pass. **Limits**: a call inside e.g. `else if (...)` breaks the hoist; `vprintf`-style and `va_copy` are unsupported. **Open**: 2RPoRea `@Body()` dto.
+
+## 2026-12-02 追記: 2RPoRea Nest `@Body()` dto / Nest `@Body()` dto
+**日本語**: 2RPoRea が `@Body() dto: T` の `dto.field` 参照(`{ sum: dto.a }` など)を Reaxt の入力欄へ変換(pytest 126件成功)。dto そのもの(`return dto`・展開)は型が決まらないため従来どおり 501 の TODO。
+**English**: 2RPoRea now converts `dto.field` reads from `@Body() dto: T` (e.g. `{ sum: dto.a }`) into Reaxt input fields (126 pytest pass). Using the dto itself (`return dto`, spread) has no fixed type and stays a 501 TODO.
