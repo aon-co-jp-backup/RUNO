@@ -6971,3 +6971,7 @@ Continuing from before. Read the 2026-11-29 to 2026-12-01 sections at the end of
 ## 2026-12-02 py2rust: 2変数の同時代入 / tuple assignment
 **日本語**: `a, b = b, a + b` に対応(p4 が python3 と一致)。2変数のみ。
 **English**: `a, b = b, a + b` supported (p4 matches python3); two variables only.
+
+## 2026-12-02 py2rust: 再帰・引数変更・break/continue / recursion, mutable params
+**日本語**: 関数引数を `mut` にし、再帰(fact)・`while True`・`break`/`continue`・gcd を p5 で python3 と一致確認。
+**English**: Function params are now `mut`; recursion (fact), `while True`, `break`/`continue` and gcd verified against python3 in p5.
