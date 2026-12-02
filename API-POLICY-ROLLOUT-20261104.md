@@ -34,12 +34,12 @@
 - RPoem: README.md, CLAUDE.md, PORTING.md
 - RS-Blog: README.md, CLAUDE.md, PORTING.md
 - RBootStrap: README.md, CLAUDE.md, PORTING.md
-- RS-CSS: README.md, CLAUDE.md
+- RCSS: README.md, CLAUDE.md
 - RS-EC: README.md, CLAUDE.md, PORTING.md
 - RS-Gitbucket: README.md, CLAUDE.md
 - RS-GraphQL: README.md, CLAUDE.md, PORTING.md
 - RS-Guard: README.md, CLAUDE.md
-- RS-HTML: README.md, CLAUDE.md
+- RHTML: README.md, CLAUDE.md
 - RS-JSON: README.md, CLAUDE.md, PORTING.md
 - RJavaScript: README.md, CLAUDE.md
 - RNode.js: README.md
