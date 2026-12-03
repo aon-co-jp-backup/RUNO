@@ -1883,3 +1883,7 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 ## 2026-12-03 aruaru-db Go コネクタ: 重大な脆弱性通知の対応 / Go connector critical alerts
 **日本語**: `ea6784c` で pgx を 5.13.0、golang.org/x 系を最新にしました(x/crypto は依存から外れました)。必要な Go は 1.21 から **1.26** に上がります。`go vet` と単体試験は成功。**未確認**: 実サーバーとの往復試験(`ARUARU_DB_TEST_DSN` 未設定のため飛ばされています)。
 **English**: `ea6784c` moves pgx to 5.13.0 and updates the golang.org/x modules (x/crypto is no longer a dependency). The required Go version rises from 1.21 to **1.26**. `go vet` and unit tests pass. **Unverified**: the live round trip against a server (skipped because `ARUARU_DB_TEST_DSN` is not set).
+
+## 2026-12-03 open-cg-cad: russh の更新 / russh update
+**日本語**: `19c774e` で russh を 0.63 から 0.65(0.65.4 で解決)に更新。Windows の `cargo test` は成功。**未確認**: 実サーバーへの SSH/SFTP 接続。本番の入れ替えはしていません。同じ指摘が open-english 系にも残っています。
+**English**: `19c774e` moves russh from 0.63 to 0.65 (resolves to 0.65.4). `cargo test` passes on Windows. **Unverified**: a real SSH/SFTP connection. No production swap. The same advisory is still open in the open-english family.
