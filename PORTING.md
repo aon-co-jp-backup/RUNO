@@ -7359,3 +7359,20 @@ Continuing from before. Read "2026-12-03 aruaru-db: 残りの修正の完了" at
 - VPS: the RS-Ops clone was updated. RS-Red and open-kagaku have uncommitted changes and were left alone. No production swap. Live TLS connections are unverified.
 
 **再開メッセージ / Resume message**: 前の続きです。`F:\runo\PORTING.md` の末尾を読み、open-kagaku の通知の再確認、残りのリポジトリの脆弱性通知、pl2pl と変換系の未確認項目を、2026-12-03 21:00 まで確認なしで進めてください。実測してから完了、秘密は書かない、新しい REST は作らない、返答は日本語のみ。 / Continuing: read the end of `F:\runo\PORTING.md`, then recheck open-kagaku's alerts, fix alerts in the remaining repositories and work through the unverified pl2pl and converter items until 2026-12-03 21:00 without asking. Verify before claiming done, no secrets, no new REST, reply in Japanese.
+
+
+## 2026-12-03 aruaru.pro の古い TLS と open-aruaru の重大通知 / old TLS in aruaru.pro, critical alerts in open-aruaru
+
+**日本語**
+- aruaru.pro(`8a481c3`): Stripe の部品を OS 側の TLS(native-tls)を使う形に切り替え、古い rustls 0.21 を外しました。WSL の試験48件が成功。通知は low の rand 1件になりました。実際の Stripe との通信は未確認。Linux では OpenSSL が必要です(VPS には 3.5.5 あり)。
+- open-aruaru(`67b833c`): `github-easy-push` は lock だけがあり `package.json` と本体がありませんでした。lock から依存の一覧を作り直し、版を上げて `npm audit` 0件。本体がないので動作確認はできません。
+- open-aruaru は `apps/*`・`frontend`・`aruaru-core` などに通知がまだ多く残っています(未対応)。
+- 本番の入れ替えはしていません。
+
+**English**
+- aruaru.pro (`8a481c3`): switched the Stripe crate to the OS TLS runtime (native-tls), removing the old rustls 0.21. 48 tests pass on WSL and only one low alert (rand) remains. A live Stripe connection is unverified. Linux builds need OpenSSL (the VPS has 3.5.5).
+- open-aruaru (`67b833c`): `github-easy-push` held only a lockfile, with no `package.json` or sources. The manifest was rebuilt from the lockfile with newer versions; `npm audit` reports 0. Nothing could be run without the sources.
+- open-aruaru still has many alerts under `apps/*`, `frontend`, `aruaru-core` and others (not done).
+- No production swap.
+
+**再開メッセージ / Resume message**: 前の続きです。`F:\runo\PORTING.md` の末尾を読み、open-aruaru の残りの通知、maid-cafe-se・2FastAPI-VSC・webeditor-sftp・open-easy-web・open-bar などの通知、pl2pl と変換系の未確認項目を、2026-12-03 21:00 まで確認なしで進めてください。実測してから完了、秘密は書かない、新しい REST は作らない、返答は日本語のみ。 / Continuing: read the end of `F:\runo\PORTING.md`, then work on the remaining open-aruaru alerts, those of maid-cafe-se, 2FastAPI-VSC, webeditor-sftp, open-easy-web, open-bar and others, and the unverified pl2pl and converter items until 2026-12-03 21:00 without asking. Verify before claiming done, no secrets, no new REST, reply in Japanese.
