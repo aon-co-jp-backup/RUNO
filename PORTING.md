@@ -7289,3 +7289,7 @@ English: `strip`/`lstrip`/`rstrip` now also remove U+001C..U+001F as Python does
 ## 2026-12-03 maid-cafe-tokyo: russh の更新 / russh update
 **日本語**: open-english の写しを持つ maid-cafe-tokyo (english/server) も russh 0.65.4・pageant 0.2.5 に更新(`0081fd7`)。`cargo test` は113件成功、2件は対象外(Windows)。**未確認**: 実際の SSH 接続。本番バイナリは入れ替えていません。
 **English**: maid-cafe-tokyo (english/server), which carries a copy of open-english, is also on russh 0.65.4 and pageant 0.2.5 (`0081fd7`). `cargo test`: 113 passed, 2 ignored (Windows). **Unverified**: a real SSH connection. No production binary was swapped.
+
+## 2026-12-03 maid-cafe-vsc: 依存の脆弱性修正 / dependency fixes
+**日本語**: maid-cafe-vsc で zip を 9.9.0 に(重大・高の通知の対象外の版)、npm の glob と minimatch を修正版に固定(`4be9de7`)。Rust の試験2件、`npm test` 22件、mocha の簡単な動作確認が成功。`npm audit` は0件。**未確認**: VS Code 内の通し試験(`test:vscode`)。拡張の公開はしていません。
+**English**: In maid-cafe-vsc, zip is now 9.9.0 (outside the critical/high ranges) and npm glob and minimatch are pinned to patched releases (`4be9de7`). 2 Rust tests, 22 `npm test` tests and a small mocha smoke check pass; `npm audit` reports 0. **Unverified**: the in-editor run (`test:vscode`). The extension was not published.
