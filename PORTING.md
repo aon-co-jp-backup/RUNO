@@ -7281,3 +7281,7 @@ English: `strip`/`lstrip`/`rstrip` now also remove U+001C..U+001F as Python does
 ## 2026-12-03 open-cg-cad: russh の更新 / russh update
 **日本語**: `19c774e` で russh を 0.63 から 0.65(0.65.4 で解決)に更新。Windows の `cargo test` は成功。**未確認**: 実サーバーへの SSH/SFTP 接続。本番の入れ替えはしていません。同じ指摘が open-english 系にも残っています。
 **English**: `19c774e` moves russh from 0.63 to 0.65 (resolves to 0.65.4). `cargo test` passes on Windows. **Unverified**: a real SSH/SFTP connection. No production swap. The same advisory is still open in the open-english family.
+
+## 2026-12-03 open-english 系: russh の更新 / russh update in the open-english family
+**日本語**: russh 0.65.4・pageant 0.2.5 へ更新(open-english=6cbd5fb maid-cafe-english=284ffe8)。両方とも `cargo test` は113件成功(Windows)。**未確認**: 実サーバーへの SSH 接続。リリースと本番の入れ替えはしていません。`maid-cafe-tokyo` 内の写しは未対応です。
+**English**: Updated to russh 0.65.4 and pageant 0.2.5 (open-english=6cbd5fb maid-cafe-english=284ffe8). `cargo test` passes 113 tests in both (Windows). **Unverified**: a real SSH connection. No release or production swap. The copy inside `maid-cafe-tokyo` is not done yet.
