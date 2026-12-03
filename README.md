@@ -1909,3 +1909,7 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 ## 2026-12-03 aruaru.pro: rustls の更新 / rustls update
 **日本語**: aruaru.pro の rustls を 0.23.47 に更新(`c9c54f9`)。`cargo test` 48件成功(Windows)。別系統の rustls 0.21.12 は依存に残っています。**未確認**: 実際の TLS 通信と本番の入れ替え。
 **English**: Updated rustls to 0.23.47 in aruaru.pro (`c9c54f9`). `cargo test` passes 48 tests (Windows). An older rustls 0.21.12 is still pulled in by another dependency. **Unverified**: a live TLS connection; no production swap.
+
+## 2026-12-03 webeditor-sftp: 依存の脆弱性修正 / dependency fixes
+**日本語**: webeditor-sftp で russh 0.65.4・cookie 0.18.3 に更新し、npm の通知対象も修正版に(`94d2d98`)。core の試験18件、`cargo check --workspace`、画面の `npm run build`、拡張の compile が成功。`npm audit` は2か所とも0件。**未確認**: 実サーバーへの SFTP 接続、画面と拡張の実行。lru と glib の通知は残ります。
+**English**: webeditor-sftp now uses russh 0.65.4 and cookie 0.18.3, with patched npm dependencies (`94d2d98`). 18 core tests, `cargo check --workspace`, the web `npm run build` and the extension compile pass; both `npm audit` runs report 0. **Unverified**: a real SFTP server connection and running the UI or extension. The lru and glib alerts remain.
