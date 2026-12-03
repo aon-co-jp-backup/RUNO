@@ -7227,3 +7227,9 @@ English: `strip`/`lstrip`/`rstrip` now also remove U+001C..U+001F as Python does
 - pl2pl itself: added `dependabot.yml` and a daily `cargo audit` workflow; a local `cargo audit` reported nothing.
 - Measured: `cargo test` passes; axum and Poem apps bridging a C program (db=sqlite) build in release, answer the call, return 413 for a 100 KB body and 200 for static files.
 - Unverified / open: building the Go and RPoem output this time, results of the new workflow, moving all repositories to Rust or RPoem/RPoRea, fixing the existing alerts. `sqlx` in the output is declared but unused; the page still loads Bootstrap `@5` from a CDN.
+
+## 2026-12-03 監査の自動化と依存修正(第2弾) / Audit automation and dependency fixes, step 2
+
+**日本語**: 主要8リポジトリ(RPoem・open-cosmo・Reaxt・open-web-server・open-easy-web・aruaru-llm・open-runo・RS-JSON)に毎日の `cargo audit` を追加。依存更新は open-runo(試験400件成功)・open-english(111件)・Reaxt(147件、監査の脆弱性0)・aruaru-llm(198件、監査の脆弱性0)を push。**未了**: open-runo は版の指定の変更が要る指摘が残り、open-media は Linux ビルドに同梱 ffmpeg が無いため未確認、open-aruaru はビルドに DB 設定が要り未確認。本番バイナリは入れ替えていません。
+
+**English**: Added a daily `cargo audit` to eight main repositories (RPoem, open-cosmo, Reaxt, open-web-server, open-easy-web, aruaru-llm, open-runo, RS-JSON). Pushed dependency updates for open-runo (400 tests pass), open-english (111), Reaxt (147, no vulnerabilities in audit) and aruaru-llm (198, no vulnerabilities). **Open**: open-runo still has advisories needing manifest changes; open-media is unverified on Linux (bundled ffmpeg missing); open-aruaru needs a database setting to build, unverified. No production binaries were swapped.
