@@ -2049,3 +2049,9 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 **日本語**: 主要8リポジトリ(RPoem・open-cosmo・Reaxt・open-web-server・open-easy-web・aruaru-llm・open-runo・RS-JSON)に毎日の `cargo audit` を追加。依存更新は open-runo(試験400件成功)・open-english(111件)・Reaxt(147件、監査の脆弱性0)・aruaru-llm(198件、監査の脆弱性0)を push。**未了**: open-runo は版の指定の変更が要る指摘が残り、open-media は Linux ビルドに同梱 ffmpeg が無いため未確認、open-aruaru はビルドに DB 設定が要り未確認。本番バイナリは入れ替えていません。
 
 **English**: Added a daily `cargo audit` to eight main repositories (RPoem, open-cosmo, Reaxt, open-web-server, open-easy-web, aruaru-llm, open-runo, RS-JSON). Pushed dependency updates for open-runo (400 tests pass), open-english (111), Reaxt (147, no vulnerabilities in audit) and aruaru-llm (198, no vulnerabilities). **Open**: open-runo still has advisories needing manifest changes; open-media is unverified on Linux (bundled ffmpeg missing); open-aruaru needs a database setting to build, unverified. No production binaries were swapped.
+
+## 2026-12-03 2RPoRea: CI の追加と対応範囲 / CI and coverage
+
+**日本語**: push のたびに `pytest` を実行する CI を追加(手元で126件成功)。依存ライブラリはありません。**変換できる範囲**: Python は 2Poem、Java は Java_to、COBOL は COBOL_to に任せて RPoem 向けに変換。PHP(Laravel)・Perl(Mojolicious/Dancer)は経路を作り、文字列をそのまま返す処理だけ訳して他は501。画面側は静的な JSX だけを Reaxt へ移し、状態・副作用・データ取得は移しません。それ以外の言語は MIGRATION.md に TODO として出します。どの言語とフレームワークの組み合わせでも変換できる状態ではありません。
+
+**English**: Added CI running `pytest` on every push (126 pass locally). No runtime dependencies. **Coverage**: Python goes to 2Poem, Java to Java_to, COBOL to COBOL_to, all targeting RPoem. PHP (Laravel) and Perl (Mojolicious/Dancer) get routes; only literal responses are translated, others return 501. On the frontend only static JSX moves to Reaxt (no state, effects or data fetching). Other languages are listed as TODO in MIGRATION.md. Arbitrary language/framework combinations are not supported yet.
