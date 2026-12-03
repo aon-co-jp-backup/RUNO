@@ -1877,3 +1877,7 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 ## 2026-12-03 open-media: 脆弱な依存の更新 / Vulnerable dependency updates
 **日本語**: `d6b10e5` で cookie・url・rustix・tokio を修正版にし、open-bar を `e2a66b7`(wasapi 0.27)へ更新。Linux の試験152件成功、Windows は `cargo check` 成功。新しい open-bar には音の挙動の変更(高音復元の後に -3dB の余裕、排他モードの周期を20ms以上)も含まれます。**未確認**: 実機での再生(音の試験はしていません)。監査の残りは chrono・proc-macro-error・zbus 系・glib で、修正版がないか画面部品(GTK)の制約です。リリースはしていません。
 **English**: `d6b10e5` patches cookie, url, rustix and tokio and moves open-bar to `e2a66b7` (wasapi 0.27). 152 tests pass on Linux; `cargo check` passes on Windows. The newer open-bar also changes audio behaviour (-3 dB headroom after treble restore, exclusive period of at least 20 ms). **Unverified**: playback on real hardware (no audio tests were run). Remaining audit items (chrono, proc-macro-error, the zbus family, glib) have no fix or are tied to the GTK stack. No release was made.
+
+## 2026-12-03 open-media: 残りの脆弱性通知の対応 / Remaining alerts
+**日本語**: `5e7be70` で serde_with を 3.25 に更新(Linux 試験152件成功、Windows `cargo check` 成功)。ビルドしていない保管用の旧インストーラーは `Cargo.toml` を `.archived` に改名し `Cargo.lock` を削除して、古い `zip` の通知の対象から外しました(コード自体は直していません。git で戻せます)。
+**English**: `5e7be70` updates serde_with to 3.25 (152 tests pass on Linux, `cargo check` passes on Windows). The archived, never-built installer had its `Cargo.toml` renamed to `.archived` and its `Cargo.lock` removed, taking the old `zip` out of alert scope (the code itself is not fixed; recoverable from git).
