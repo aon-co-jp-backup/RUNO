@@ -1922,3 +1922,25 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 **日本語**: aruaru-db `ab0b0dd`・`c72404d` で russh 0.65.4、rustls、JDBC 42.7.12、MongoDB ドライバー 3.x(呼び出し4か所を書き直し)、vite 6.4 に更新。S3 試験の環境変数の取り合いを直列化。WSL の `cargo test --workspace` は289件成功。admin と web 版の画面はビルド成功。**未確認・未了**: 実際の MongoDB・SFTP サーバーとの接続、Java コネクタのビルド(mvn なし)、デスクトップ版(win)のビルドは更新前(`849f082`)も同じ `vite-plugin-pwa` のエラーで失敗し、`tsc` の型エラーもある。SFTP はサーバーの鍵を確かめず全部受け入れる(以前からの制限)。通知一覧の再走査は未反映。本番の入れ替えなし(VPS の `/root/repository/aruaru-db` は未コミットの `Cargo.lock` があるため触っていない)。
 **English**: aruaru-db `ab0b0dd` and `c72404d` update russh to 0.65.4, rustls, JDBC to 42.7.12, the MongoDB driver to 3.x (four call sites rewritten) and vite to 6.4, and serialize S3 tests that share environment variables. `cargo test --workspace` on WSL: 289 pass. The admin and web UIs build. **Unverified / open**: real MongoDB and SFTP servers; the Java connector build (no mvn); the desktop (win) UI build fails with the same `vite-plugin-pwa` error as before the update (`849f082`) and has `tsc` type errors. SFTP still accepts any host key (existing limitation). The alert list has not been rescanned yet. No production swap (the VPS clone has an uncommitted `Cargo.lock` and was left alone).
 **再開メッセージ / Resume message**: 前の続きです。`F:\runo\PORTING.md` の末尾を読み、(1) aruaru-db の通知が閉じたか確認、(2) 残りの脆弱性通知(open-aruaru・open-kagaku・world-lab・open-koumuten・RS-Red・RS-Ops ほか)、(3) aruaru-db デスクトップ版のビルド失敗、の順に確認なしで進めてください。決まり: 実測してから完了、秘密は書かない、新しいRESTは作らない、返答は日本語のみ。 / Continuing: read the end of `F:\runo\PORTING.md`, then (1) confirm the aruaru-db alerts closed, (2) fix the remaining alerts, (3) fix the aruaru-db desktop build, without asking. Verify before claiming done; no secrets; no new REST; reply in Japanese.
+
+## 2026-12-03 aruaru-db: 残りの修正の完了・停止時点の再開メッセージ / remaining fixes and resume message at stop
+
+**日本語**
+- デスクトップ版(win)の画面ビルドを修正(`517823f`): 原因はダイアログ部品の代わり(stub)と React の型の指定が無かったこと。`tsc -b && vite build` が成功し、ブラウザで画面表示を確認(サーバー未起動のため「接続できません」表示)。インストーラーの作成は未実行。
+- 依存の更新(`2e6bdea`): datafusion 56、arrow・parquet 60、mysql_async 0.37、cookie 0.18.3。lock から thrift が消え、lru は 0.18.5。WSL の `cargo test --workspace` は289件成功。
+- 通知: 64件から3件へ(記録時点)。`thrift`・`lru` の2件は lock 上は解消済みで、GitHub の再走査待ちとみられる(未確認)。`glib`(`admin/src-tauri`)は GTK3 系の部品が古い版に固定しているため残る。
+- 未確認: 実際の MongoDB・MySQL・SFTP サーバーとの接続、実データの parquet・分析クエリ、Java コネクタのビルド、Tauri 版 `admin` の本体ビルド(cookie 更新後)。SFTP バックアップはサーバーの鍵を確かめず受け入れる(以前からの制限)。
+- 本番のプログラムは入れ替えていない。VPS の `/root/repository/aruaru-db` は未コミットの `Cargo.lock` があるため触っていない。
+
+**English**
+- Fixed the desktop (win) UI build (`517823f`): the dialog stub alias and React type paths were missing. `tsc -b && vite build` passes and the page renders in a browser ("cannot connect" because no server ran). No installer was built.
+- Dependency updates (`2e6bdea`): datafusion 56, arrow and parquet 60, mysql_async 0.37, cookie 0.18.3. thrift is gone from the lockfile and lru is 0.18.5. `cargo test --workspace` on WSL: 289 pass.
+- Alerts: from 64 down to 3 at the time of writing. `thrift` and `lru` are resolved in the lockfile and are presumably waiting for a GitHub rescan (unverified). `glib` in `admin/src-tauri` remains because the GTK3 stack pins the old version.
+- Unverified: real MongoDB, MySQL and SFTP servers, real-data parquet and analytical queries, the Java connector build, and the Tauri `admin` build after the cookie update. SFTP backup still accepts any host key (existing limitation).
+- No production binaries were swapped. The VPS clone `/root/repository/aruaru-db` has an uncommitted `Cargo.lock` and was left alone.
+
+**再開メッセージ(別アカウントでそのまま貼り付け)**
+前の続きです。`F:\runo\PORTING.md` の末尾「2026-12-03 aruaru-db: 残りの修正の完了」を読んでください。繰り返し作業は 2026-12-03 に停止しました。残りは (1) aruaru-db の通知の再確認、(2) 他リポジトリの脆弱性通知(open-aruaru・open-kagaku・world-lab・open-koumuten・RS-Red・RS-Ops ほか)、(3) 上の「未確認」、です。作業用クローンは一時フォルダーなので、GitHub から取り直してください。決まり: 実測してから完了、秘密は書かない、新しい REST は作らない、返答は日本語のみ。
+
+**Resume message (paste as is on another account)**
+Continuing from before. Read "2026-12-03 aruaru-db: 残りの修正の完了" at the end of `F:\runo\PORTING.md`. The loop was stopped on 2026-12-03. Open: (1) recheck the aruaru-db alerts, (2) the alerts in other repositories (open-aruaru, open-kagaku, world-lab, open-koumuten, RS-Red, RS-Ops and others), (3) the unverified items above. Work clones were temporary, so clone again from GitHub. Verify before claiming done, never write secrets, no new REST, reply in Japanese only.
