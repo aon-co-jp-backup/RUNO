@@ -2100,3 +2100,18 @@ Continuing from before. Read "2026-12-03 aruaru-db: 残りの修正の完了" at
 - Open: the `rust-wasm` page is plain JavaScript, not WASM; 2RPoRea outputs need retesting.
 
 **再開メッセージ / Resume message**: 前の続きです。`F:\runo\PORTING.md` の末尾を読み、2RPoRea の Reaxt 出力の実行確認と rust-wasm 画面の WASM 化を 2026-12-03 21:00 まで確認なしで進めてください。 / Continuing: read the end of `F:\runo\PORTING.md`, then verify 2RPoRea's Reaxt output by running it and work on a real WASM page, until 2026-12-03 21:00.
+
+
+## 2026-12-03 2RPoRea の Reaxt 出力を実行して修正 / Ran and fixed 2RPoRea's Reaxt output
+
+**日本語**
+- 直した点: (1) 生成する `Cargo.toml` の Reaxt の場所が出力フォルダー内を指していた。既定を `../../Reaxt`(`reaxt-server` から見た相対)にし、`--reaxt-path` を追加。(2) 呼び出し名の版 `app.v1.Routes` を `app.Routes` に変更(Versionless)。(3) 画面部品の取り出しでファイル全体を読み、別の部品を表示していた。指定の部品だけを読むようにした。(4) 生成コードの先頭の説明を実態に合わせた。
+- 確認(WSL): Express 2経路+React 1画面の小さな例を変換してビルド。画面200、呼び出しは200と201、`x-reaxt` ヘッダーなしは403。試験130件成功。
+- 未了: React Router の `<Routes>` は移植しない。画面の `data-todo` に元ファイル名が HTML に出る。波括弧の警告が1件。Nest・Laravel の出力の実行は未確認。
+
+**English**
+- Fixed: (1) the generated `Cargo.toml` pointed Reaxt inside the output folder; the default is now `../../Reaxt` (relative to `reaxt-server`) with a new `--reaxt-path`. (2) Versioned call names `app.v1.Routes` are now `app.Routes`. (3) The component lookup read the whole file and rendered another component; it now reads only the named one. (4) The header comment of generated code now matches reality.
+- Verified on WSL: a small example (two Express routes, one React page) converts and builds; the page returns 200, calls return 200 and 201, calls without the `x-reaxt` header get 403. 130 tests pass.
+- Open: React Router `<Routes>` is not ported; the page's `data-todo` attribute exposes the source file name in HTML; one unused-braces warning; Nest and Laravel outputs not run.
+
+**再開メッセージ / Resume message**: 前の続きです。`F:\runo\PORTING.md` の末尾を読み、2RPoRea の Nest・Laravel の出力の実行確認と、画面の `data-todo` に元ファイル名が出る点を直してください。 / Continuing: read the end of `F:\runo\PORTING.md`, then run 2RPoRea's Nest and Laravel outputs and stop the source file name leaking through `data-todo`.
