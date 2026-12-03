@@ -1944,3 +1944,20 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 Continuing from before. Read "2026-12-03 aruaru-db: 残りの修正の完了" at the end of `F:\runo\PORTING.md`. The loop was stopped on 2026-12-03. Open: (1) recheck the aruaru-db alerts, (2) the alerts in other repositories (open-aruaru, open-kagaku, world-lab, open-koumuten, RS-Red, RS-Ops and others), (3) the unverified items above. Work clones were temporary, so clone again from GitHub. Verify before claiming done, never write secrets, no new REST, reply in Japanese only.
 
 **追記 / Update (2026-12-03)**: 再走査後の aruaru-db の通知は `glib` の1件だけです(`thrift`・`lru` の解消を確認)。再開時の残り (1) は完了です。 / After the rescan, only the `glib` alert remains on aruaru-db (`thrift` and `lru` confirmed closed), so open item (1) is done.
+
+
+## 2026-12-03 rustls の脆弱性通知: 5リポジトリ / rustls alerts in five repositories
+
+**日本語**
+- RS-Red(`008191f`)・RS-Ops(`2736bf2`)・open-koumuten(`5ec6f24`)・open-kagaku(`71ea328`)・world-lab(`69460af`)の `Cargo.lock` を rustls 0.23.47 に更新して push。
+- WSL の `cargo test --workspace`: 58・43・23・34件成功、失敗0。world-lab は試験が0件でビルド成功のみ。
+- 通知は4リポジトリが0件。open-kagaku は lock 上 rustls 0.23.47・jsonwebtoken なしですが、一覧には5件が残っています(再走査待ちとみられる、未確認)。
+- VPS: RS-Ops のクローンは更新。RS-Red と open-kagaku は未コミットの変更があるため触っていません。本番の入れ替えはしていません。実際の TLS 通信は未確認です。
+
+**English**
+- Updated rustls to 0.23.47 in the `Cargo.lock` of RS-Red (`008191f`), RS-Ops (`2736bf2`), open-koumuten (`5ec6f24`), open-kagaku (`71ea328`) and world-lab (`69460af`), and pushed.
+- `cargo test --workspace` on WSL: 58, 43, 23 and 34 pass with no failures. world-lab has no tests, so only the build was checked.
+- Four repositories now show 0 alerts. open-kagaku's lockfile has rustls 0.23.47 and no jsonwebtoken, but 5 alerts are still listed (presumably awaiting a rescan, unverified).
+- VPS: the RS-Ops clone was updated. RS-Red and open-kagaku have uncommitted changes and were left alone. No production swap. Live TLS connections are unverified.
+
+**再開メッセージ / Resume message**: 前の続きです。`F:\runo\PORTING.md` の末尾を読み、open-kagaku の通知の再確認、残りのリポジトリの脆弱性通知、pl2pl と変換系の未確認項目を、2026-12-03 21:00 まで確認なしで進めてください。実測してから完了、秘密は書かない、新しい REST は作らない、返答は日本語のみ。 / Continuing: read the end of `F:\runo\PORTING.md`, then recheck open-kagaku's alerts, fix alerts in the remaining repositories and work through the unverified pl2pl and converter items until 2026-12-03 21:00 without asking. Verify before claiming done, no secrets, no new REST, reply in Japanese.
