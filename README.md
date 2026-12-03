@@ -1867,3 +1867,7 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 ## 2026-12-03 open-runo: 旧 REST 経路の削除 / Old REST routes removed
 **日本語**: open-runo の旧 `/api/...` 経路を削除しました(`/api/events` と WebSocket は残る)。CLI と画面は Connect へ移行し、画面は実ブラウザで主要な操作を確認(SCIM の削除操作は未確認)。仕様は `GET /openapi.json`。ルーター試験166件ほか成功。VPS では open-runo は動かしていないため、本番の入れ替えはありません。未了: GitHub の脆弱性通知53件。
 **English**: Removed the old `/api/...` routes from open-runo (`/api/events` and the WebSockets remain). The CLI and web UI now use Connect; the main UI actions were exercised in a real browser (SCIM delete not tried). Description at `GET /openapi.json`. Router tests (166) and others pass. open-runo is not run on the VPS, so no production swap. Open: 53 vulnerability alerts on GitHub.
+
+## 2026-12-03 open-runo: 脆弱な依存の更新 / Vulnerable dependency updates
+**日本語**: open-runo `860435d`(未使用の surrealdb を削除、jsonwebtoken 更新)と `d7b14aa`(sqlx 0.9・libsqlite3-sys 0.40)。試験393件成功。`cargo audit` の残りは chrono(RUSTSEC-2026-0543、修正版なし)と rustls-pemfile(保守終了)の2件。**未確認**: 実サーバーの PostgreSQL・MySQL・aruaru-db との往復試験(該当テストは無視設定)。デスクトップ常駐アプリの glib の指摘は未対応。本番の入れ替えはしていません。
+**English**: open-runo `860435d` (removed unused surrealdb, updated jsonwebtoken) and `d7b14aa` (sqlx 0.9, libsqlite3-sys 0.40). 393 tests pass. `cargo audit` now reports only chrono (RUSTSEC-2026-0543, no fix) and rustls-pemfile (unmaintained). **Unverified**: round trips against real PostgreSQL, MySQL and aruaru-db servers (those tests are ignored). The glib alert in the desktop tray app is not addressed. No production swap.
