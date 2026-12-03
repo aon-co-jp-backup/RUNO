@@ -1863,3 +1863,7 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 **日本語**: open-runo `d8db732` で版なしの `POST /open_runo.admin.Admin/<Method>`(34メソッド)を追加し、`docs/CONNECT_API.md` を整備。router・gateway の試験は成功。2RPoRea `d378f83` で版番号の除去の不具合を修正(129件成功)。**未了**: open-runo の CLI・画面の移行と旧 REST の削除、GitHub が示す脆弱性通知53件。本番の入れ替えはしていません。
 
 **English**: open-runo `d8db732` adds the versionless `POST /open_runo.admin.Admin/<Method>` (34 methods) with `docs/CONNECT_API.md`; router and gateway tests pass. 2RPoRea `d378f83` fixes version-segment removal (129 tests pass). **Open**: move the open-runo CLI and web UI, delete the old REST routes, and the 53 vulnerability alerts GitHub reports. No production swap.
+
+## 2026-12-03 open-runo: 旧 REST 経路の削除 / Old REST routes removed
+**日本語**: open-runo の旧 `/api/...` 経路を削除しました(`/api/events` と WebSocket は残る)。CLI と画面は Connect へ移行し、画面は実ブラウザで主要な操作を確認(SCIM の削除操作は未確認)。仕様は `GET /openapi.json`。ルーター試験166件ほか成功。VPS では open-runo は動かしていないため、本番の入れ替えはありません。未了: GitHub の脆弱性通知53件。
+**English**: Removed the old `/api/...` routes from open-runo (`/api/events` and the WebSockets remain). The CLI and web UI now use Connect; the main UI actions were exercised in a real browser (SCIM delete not tried). Description at `GET /openapi.json`. Router tests (166) and others pass. open-runo is not run on the VPS, so no production swap. Open: 53 vulnerability alerts on GitHub.
