@@ -2061,3 +2061,9 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 **日本語**: WSL(Ubuntu-24.04)に ffmpeg 6.1.1 を入れて `src-tauri/binaries` に置くとビルドできます。Windows 形式のパスを Linux で解析する処理を直し、`cargo test` は152件成功。**未了**: 依存の監査で脆弱性2件が残っています。依存を一括更新すると `ort` の部分がビルドできなくなるため、個別の更新が必要です。
 
 **English**: On WSL (Ubuntu-24.04), installing ffmpeg 6.1.1 and placing it in `src-tauri/binaries` lets the app build. Fixed parsing of Windows-style paths on Linux; `cargo test` passes 152 tests. **Open**: the audit still reports 2 vulnerabilities; a blanket dependency update breaks the `ort` code, so targeted updates are needed.
+
+## 2026-12-03 2RPoRea: REST 全廃の移行計画の出力 / REST-to-Connect migration plan output
+
+**日本語**: `2rporea convert` は、見つけた REST 経路(Express・Nest・Laravel)を1つずつ RPC(`POST /app.Api/<名前>`)に対応づけた `CONNECT_PLAN.md` と `api.proto` を出力します。版の区切り(`v1` など)は名前に入れません。`protoc` 3.21 で構文を確認、`pytest` は129件成功。**未了**: これは設計図で、サーバーやクライアントのコードは書き換えません。生成される PHP・Perl のサーバーは元の URL のままです。クエリ・本文・応答の項目は手で足す必要があります。
+
+**English**: `2rporea convert` now writes `CONNECT_PLAN.md` and `api.proto`, mapping each REST route found (Express, Nest, Laravel) to one RPC (`POST /app.Api/<Name>`). Version segments such as `v1` are left out of names. Syntax checked with `protoc` 3.21; 129 `pytest` pass. **Open**: this is a design aid; no server or client code is rewritten, and generated PHP/Perl servers still keep the original URLs. Query, body and response fields must be added by hand.
