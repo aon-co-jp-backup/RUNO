@@ -2089,3 +2089,7 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 ## 2026-12-03 open-media: 残りの脆弱性通知の対応 / Remaining alerts
 **日本語**: `5e7be70` で serde_with を 3.25 に更新(Linux 試験152件成功、Windows `cargo check` 成功)。ビルドしていない保管用の旧インストーラーは `Cargo.toml` を `.archived` に改名し `Cargo.lock` を削除して、古い `zip` の通知の対象から外しました(コード自体は直していません。git で戻せます)。
 **English**: `5e7be70` updates serde_with to 3.25 (152 tests pass on Linux, `cargo check` passes on Windows). The archived, never-built installer had its `Cargo.toml` renamed to `.archived` and its `Cargo.lock` removed, taking the old `zip` out of alert scope (the code itself is not fixed; recoverable from git).
+
+## 2026-12-03 aruaru-db Go コネクタ: 重大な脆弱性通知の対応 / Go connector critical alerts
+**日本語**: `ea6784c` で pgx を 5.13.0、golang.org/x 系を最新にしました(x/crypto は依存から外れました)。必要な Go は 1.21 から **1.26** に上がります。`go vet` と単体試験は成功。**未確認**: 実サーバーとの往復試験(`ARUARU_DB_TEST_DSN` 未設定のため飛ばされています)。
+**English**: `ea6784c` moves pgx to 5.13.0 and updates the golang.org/x modules (x/crypto is no longer a dependency). The required Go version rises from 1.21 to **1.26**. `go vet` and unit tests pass. **Unverified**: the live round trip against a server (skipped because `ARUARU_DB_TEST_DSN` is not set).
