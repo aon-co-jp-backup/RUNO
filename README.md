@@ -1899,3 +1899,7 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 ## 2026-12-03 maid-cafe-vsc: 依存の脆弱性修正 / dependency fixes
 **日本語**: maid-cafe-vsc で zip を 9.9.0 に(重大・高の通知の対象外の版)、npm の glob と minimatch を修正版に固定(`4be9de7`)。Rust の試験2件、`npm test` 22件、mocha の簡単な動作確認が成功。`npm audit` は0件。**未確認**: VS Code 内の通し試験(`test:vscode`)。拡張の公開はしていません。
 **English**: In maid-cafe-vsc, zip is now 9.9.0 (outside the critical/high ranges) and npm glob and minimatch are pinned to patched releases (`4be9de7`). 2 Rust tests, 22 `npm test` tests and a small mocha smoke check pass; `npm audit` reports 0. **Unverified**: the in-editor run (`test:vscode`). The extension was not published.
+
+## 2026-12-03 sftp-git: 依存の脆弱性修正 / dependency fix
+**日本語**: sftp-git の VS Code 拡張で brace-expansion を修正版に更新(`99f3528`)。`npm run compile` 成功、`npm audit` 0件。**未確認**: 拡張の実行試験。maid-cafe-vsc・maid-cafe-tokyo は push 済みの lock が修正版であることを確認しましたが、GitHub の通知一覧にはまだ残っています。
+**English**: Updated brace-expansion to a patched release in the sftp-git VS Code extension (`99f3528`). `npm run compile` passes; `npm audit` reports 0. **Unverified**: running the extension. The pushed locks of maid-cafe-vsc and maid-cafe-tokyo were checked to hold patched versions, but GitHub still lists their alerts.
