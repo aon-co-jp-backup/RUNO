@@ -7297,3 +7297,7 @@ English: `strip`/`lstrip`/`rstrip` now also remove U+001C..U+001F as Python does
 ## 2026-12-03 sftp-git: 依存の脆弱性修正 / dependency fix
 **日本語**: sftp-git の VS Code 拡張で brace-expansion を修正版に更新(`99f3528`)。`npm run compile` 成功、`npm audit` 0件。**未確認**: 拡張の実行試験。maid-cafe-vsc・maid-cafe-tokyo は push 済みの lock が修正版であることを確認しましたが、GitHub の通知一覧にはまだ残っています。
 **English**: Updated brace-expansion to a patched release in the sftp-git VS Code extension (`99f3528`). `npm run compile` passes; `npm audit` reports 0. **Unverified**: running the extension. The pushed locks of maid-cafe-vsc and maid-cafe-tokyo were checked to hold patched versions, but GitHub still lists their alerts.
+
+## 2026-12-03 aruaru.pro: rustls の更新 / rustls update
+**日本語**: aruaru.pro の rustls を 0.23.47 に更新(`c9c54f9`)。`cargo test` 48件成功(Windows)。別系統の rustls 0.21.12 は依存に残っています。**未確認**: 実際の TLS 通信と本番の入れ替え。
+**English**: Updated rustls to 0.23.47 in aruaru.pro (`c9c54f9`). `cargo test` passes 48 tests (Windows). An older rustls 0.21.12 is still pulled in by another dependency. **Unverified**: a live TLS connection; no production swap.
