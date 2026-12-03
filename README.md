@@ -1944,3 +1944,5 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 
 **Resume message (paste as is on another account)**
 Continuing from before. Read "2026-12-03 aruaru-db: 残りの修正の完了" at the end of `F:\runo\PORTING.md`. The loop was stopped on 2026-12-03. Open: (1) recheck the aruaru-db alerts, (2) the alerts in other repositories (open-aruaru, open-kagaku, world-lab, open-koumuten, RS-Red, RS-Ops and others), (3) the unverified items above. Work clones were temporary, so clone again from GitHub. Verify before claiming done, never write secrets, no new REST, reply in Japanese only.
+
+**追記 / Update (2026-12-03)**: 再走査後の aruaru-db の通知は `glib` の1件だけです(`thrift`・`lru` の解消を確認)。再開時の残り (1) は完了です。 / After the rescan, only the `glib` alert remains on aruaru-db (`thrift` and `lru` confirmed closed), so open item (1) is done.
