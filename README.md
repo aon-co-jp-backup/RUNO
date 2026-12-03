@@ -1911,3 +1911,7 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 ## 2026-12-03 webeditor-sftp: 依存の脆弱性修正 / dependency fixes
 **日本語**: webeditor-sftp で russh 0.65.4・cookie 0.18.3 に更新し、npm の通知対象も修正版に(`94d2d98`)。core の試験18件、`cargo check --workspace`、画面の `npm run build`、拡張の compile が成功。`npm audit` は2か所とも0件。**未確認**: 実サーバーへの SFTP 接続、画面と拡張の実行。lru と glib の通知は残ります。
 **English**: webeditor-sftp now uses russh 0.65.4 and cookie 0.18.3, with patched npm dependencies (`94d2d98`). 18 core tests, `cargo check --workspace`, the web `npm run build` and the extension compile pass; both `npm audit` runs report 0. **Unverified**: a real SFTP server connection and running the UI or extension. The lru and glib alerts remain.
+
+## 2026-12-03 poem-runo: 脆弱な依存の更新 / vulnerable dependency updates
+**日本語**: poem-runo で未使用の surrealdb を削除し、sqlx 0.9(libsqlite3-sys 0.40)・jsonwebtoken 10・vite 6.4.4 などへ更新(`09ef386`)。WSL の `cargo test --workspace` は176件成功、画面のビルド成功。`cargo audit` の残りは chrono(修正版なし)だけ。**未確認**: 実 DB サーバーとの往復。Windows では aws-lc のビルドに NASM が必要で失敗するため、試験は WSL で行いました。本番の入れ替えはしていません。
+**English**: poem-runo drops the unused surrealdb and moves to sqlx 0.9 (libsqlite3-sys 0.40), jsonwebtoken 10, vite 6.4.4 and other updates (`09ef386`). `cargo test --workspace` passes 176 tests on WSL and the web build succeeds. `cargo audit` only reports chrono (no fix). **Unverified**: round trips against real database servers. On Windows the aws-lc build needs NASM and fails, so tests ran in WSL. No production swap.
