@@ -2101,3 +2101,7 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 ## 2026-12-03 open-english 系: russh の更新 / russh update in the open-english family
 **日本語**: russh 0.65.4・pageant 0.2.5 へ更新(open-english=6cbd5fb maid-cafe-english=284ffe8)。両方とも `cargo test` は113件成功(Windows)。**未確認**: 実サーバーへの SSH 接続。リリースと本番の入れ替えはしていません。`maid-cafe-tokyo` 内の写しは未対応です。
 **English**: Updated to russh 0.65.4 and pageant 0.2.5 (open-english=6cbd5fb maid-cafe-english=284ffe8). `cargo test` passes 113 tests in both (Windows). **Unverified**: a real SSH connection. No release or production swap. The copy inside `maid-cafe-tokyo` is not done yet.
+
+## 2026-12-03 maid-cafe-tokyo: russh の更新 / russh update
+**日本語**: open-english の写しを持つ maid-cafe-tokyo (english/server) も russh 0.65.4・pageant 0.2.5 に更新(`0081fd7`)。`cargo test` は113件成功、2件は対象外(Windows)。**未確認**: 実際の SSH 接続。本番バイナリは入れ替えていません。
+**English**: maid-cafe-tokyo (english/server), which carries a copy of open-english, is also on russh 0.65.4 and pageant 0.2.5 (`0081fd7`). `cargo test`: 113 passed, 2 ignored (Windows). **Unverified**: a real SSH connection. No production binary was swapped.
