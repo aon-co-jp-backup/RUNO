@@ -2067,3 +2067,9 @@ Measured: about 2.5 min until listening; an 8-token `Generate` returns 200 in 3.
 **日本語**: `2rporea convert` は、見つけた REST 経路(Express・Nest・Laravel)を1つずつ RPC(`POST /app.Api/<名前>`)に対応づけた `CONNECT_PLAN.md` と `api.proto` を出力します。版の区切り(`v1` など)は名前に入れません。`protoc` 3.21 で構文を確認、`pytest` は129件成功。**未了**: これは設計図で、サーバーやクライアントのコードは書き換えません。生成される PHP・Perl のサーバーは元の URL のままです。クエリ・本文・応答の項目は手で足す必要があります。
 
 **English**: `2rporea convert` now writes `CONNECT_PLAN.md` and `api.proto`, mapping each REST route found (Express, Nest, Laravel) to one RPC (`POST /app.Api/<Name>`). Version segments such as `v1` are left out of names. Syntax checked with `protoc` 3.21; 129 `pytest` pass. **Open**: this is a design aid; no server or client code is rewritten, and generated PHP/Perl servers still keep the original URLs. Query, body and response fields must be added by hand.
+
+## 2026-12-03 open-runo: Connect 入口の追加 / Connect entrance added
+
+**日本語**: open-runo `d8db732` で版なしの `POST /open_runo.admin.Admin/<Method>`(34メソッド)を追加し、`docs/CONNECT_API.md` を整備。router・gateway の試験は成功。2RPoRea `d378f83` で版番号の除去の不具合を修正(129件成功)。**未了**: open-runo の CLI・画面の移行と旧 REST の削除、GitHub が示す脆弱性通知53件。本番の入れ替えはしていません。
+
+**English**: open-runo `d8db732` adds the versionless `POST /open_runo.admin.Admin/<Method>` (34 methods) with `docs/CONNECT_API.md`; router and gateway tests pass. 2RPoRea `d378f83` fixes version-segment removal (129 tests pass). **Open**: move the open-runo CLI and web UI, delete the old REST routes, and the 53 vulnerability alerts GitHub reports. No production swap.
