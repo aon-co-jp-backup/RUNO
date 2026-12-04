@@ -9729,3 +9729,25 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 **引っ越し可能な再開メッセージ / Portable resume message**
 - 日本語: 前の続きです。`github.com/aon-co-jp/pl2pl` と `runo` を clone し、`runo/PORTING.md` の末尾を読んでください。次は pl2pl の同梱 `cobol_to` と元の `COBOL_to` の差の確認、RFastAPI・RMojo・RPoRea・Reaxt・RPoem の CI と生成物の安全確認です。期限は 2026-12-05 12:55。pl2pl 関連最優先、実測してから完了(push 後は CI も確認)、秘密は書かない、新しい REST は作らない、日英で README・CLAUDE・PORTING・POLICY を読んで更新して commit・push・VPS 反映、返答は日本語のみ。php-cli・Sinatra・Mojolicious の導入は許可があるまで行わない。
 - English: Continuing. Clone `aon-co-jp/pl2pl` and `runo` and read the end of `runo/PORTING.md`. Next: compare the bundled `cobol_to` with the original `COBOL_to`, and check CI and output safety for RFastAPI, RMojo, RPoRea, Reaxt and RPoem. Deadline 2026-12-05 12:55. pl2pl first, verify before claiming done (check CI after pushing), no secrets, no new REST, read and update the four docs in Japanese and English, commit, push and update the VPS, reply in Japanese. Do not install php-cli, Sinatra or Mojolicious until permitted.
+
+## 2026-12-04 version-control 通知の対応と改善、2FastAPI の修正 / Version-control notice, its improvement, and a 2FastAPI fix
+
+**日本語**
+- 依存更新を push: RPoem `ad6bc6e`(lopdf 0.48・tray-icon 0.28)、open-cosmo `109160e`(tray-icon 0.28)、aruaru-IME `cba8e15`(lopdf 0.48)、open-media `e820a9d`(lopdf 0.48、試験159件)。VPS のクローンも反映。`audiocafe-tokyo-rust` の VPS クローンは fast-forward(再起動なし)。
+- 保留: aruaru-IME の windows 0.101(COM の実装に Send+Sync が必須、作り直しと実機試験が要る)。
+- **触っていない**: VPS の `/root/repository/aruaru.tokyo` は未コミットの変更(削除19ほか)があるため。本番が使うのは別の `/root/aruaru.tokyo`。open-media には中程度の Dependabot 通知が1件残る。
+- version-control `805bd4a`: 保留(`holds.toml`、理由と期限)と、急ぎでない通知を7日に1回にまとめる `digest_days`。VPS の実行ファイルを入れ替え(旧版 `version-control.before-holds-20261204`)、dry-run で保留の表示を確認。次の定期実行で、たまっている分が1回送られ、以後は週1回。
+- 2FastAPI `dd6c5e7`: 改名の取りこぼしで読み込みに失敗していたのを修正(試験71件)。`F:\2FastAPI` には同じ改名の未コミット変更が残っているので、そこで `git pull` する前に中身を確認する。
+- pl2pl `44e8388`・`Java_to` `c6d5830`: Java 変換の出力の安全対策と RPoem 経路の修正。
+
+**English**
+- Dependency updates pushed: RPoem `ad6bc6e` (lopdf 0.48, tray-icon 0.28), open-cosmo `109160e`, aruaru-IME `cba8e15`, open-media `e820a9d` (159 tests); VPS clones updated; the `audiocafe-tokyo-rust` VPS clone was fast-forwarded (no restart).
+- On hold: windows 0.101 in aruaru-IME (COM implementations now need Send+Sync; needs a redesign and real-device tests).
+- **Not touched**: `/root/repository/aruaru.tokyo` on the VPS has uncommitted changes (19 deletions and more); production uses `/root/aruaru.tokyo`. One moderate Dependabot alert remains on open-media.
+- version-control `805bd4a`: holds (`holds.toml` with reason and date) and `digest_days` (non-urgent notices once in seven days). VPS binary swapped (old one kept as `version-control.before-holds-20261204`); a dry run shows the hold. The next scheduled run sends the backlog once, then weekly.
+- 2FastAPI `dd6c5e7`: fixed the import failure left by the rename (71 tests). `F:\2FastAPI` still holds the same rename uncommitted; check it before `git pull` there.
+- pl2pl `44e8388` and `Java_to` `c6d5830`: safer Java conversion output and RPoem route fixes.
+
+**引っ越し可能な再開メッセージ / Portable resume message**
+- 日本語: 前の続きです。`github.com/aon-co-jp/pl2pl` と `runo` を clone し、`runo/PORTING.md` の末尾を読んでください。最初に pl2pl・2FastAPI・2RFastAPI の CI を確認。次は pl2pl の同梱 `cobol_to` と元の `COBOL_to` の差、RFastAPI・RMojo・RPoRea・Reaxt の生成物の安全確認。期限は 2026-12-05 12:55。pl2pl 関連最優先、実測してから完了、秘密は書かない、新しい REST は作らない、日英で README・CLAUDE・PORTING・POLICY を読んで更新して commit・push・VPS 反映、返答は日本語のみ。php-cli・Sinatra・Mojolicious の導入は許可があるまで行わない。
+- English: Continuing. Clone `aon-co-jp/pl2pl` and `runo` and read the end of `runo/PORTING.md`. First check CI of pl2pl, 2FastAPI and 2RFastAPI. Next: compare the bundled `cobol_to` with `COBOL_to`, and check output safety for RFastAPI, RMojo, RPoRea and Reaxt. Deadline 2026-12-05 12:55. pl2pl first, verify before claiming done, no secrets, no new REST, read and update the four docs in Japanese and English, commit, push and update the VPS, reply in Japanese. Do not install php-cli, Sinatra or Mojolicious until permitted.
