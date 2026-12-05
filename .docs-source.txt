@@ -1,3 +1,3 @@
 source: aon-co-jp/RUNO
-commit: 5d1c60bf7f7aa233d58212cbc74a9f69717ac3df
-updated: 2026-12-05T05:50:44Z
+commit: 856498a3c5d85ab7ae976d02c26e93fd12188868
+updated: 2026-12-05T06:30:27Z
