@@ -2860,3 +2860,23 @@ Continuing from before. Read "2026-12-03 aruaru-db: 残りの修正の完了" at
 **引っ越し可能な再開メッセージ / Portable resume message**
 - 日本語: 前の続きです。`github.com/aon-co-jp/pl2pl` と `runo` を clone し、`runo/PORTING.md` の末尾を読んでください。次は `sprintf` の `%ld`・`%f`・幅指定と、PHP の実行確認(php-cli の導入許可が必要)です。pl2pl 最優先、確認不要、実測してから完了、秘密は書かない、新しい REST は作らない、毎回日英で README・CLAUDE・PORTING・POLICY を更新して commit・push・VPS 反映、返答は日本語のみ。期限は 2026-12-04 07:00。
 - English: Continuing. Clone `aon-co-jp/pl2pl` and `runo` and read the end of `runo/PORTING.md`. Next: `%ld`, `%f` and widths in `sprintf`, and running PHP (needs permission to install php-cli). pl2pl first, no confirmation needed, verify before claiming done, no secrets, no new REST, update the four docs in Japanese and English, commit, push and update the VPS each time, reply in Japanese. Deadline 2026-12-04 07:00.
+
+## 2026-12-05 Windows インストーラーの総点検 / Windows installer sweep
+
+**日本語**:
+- 追加済み(最新リリースに x64 の `.exe`、一時フォルダーでインストールとアンインストールを確認): RS-Ops・RS-Guard・RS-EC・RS-Blog・RPoem・RS-Red・open-raid-z・runo.tokyo・open-cosmo・rs-kokoro-ja・open-cuda・open-cpu・open-fudousan・runo-scanner・sample-harrier・sample-maid・sample-mario。RS-Blog は旧版→新版の置き換え(登録は1件、データ保持)も確認。
+- make-disk v0.1.32 に `make-disk_0.1.32_x64-setup.exe` を追加(実機インストールは未確認)。
+- 今後のタグから `.exe` のみ(`.msi` 廃止): open-media・open-bar。
+- アンインストールで `{app}` ごと消していた指定を、空の場合だけ削除に変更(13スクリプト)。
+- 未完: 管理者権限が要る open-web-server・open-easy-web・open-gitea・aruaru-db の `.exe` は既存リリースに未添付(open-web-server・open-easy-web は CI も未対応)。rs-link-fusion は以前からのビルド失敗。open-web-server は AppId の違う `.iss` が2つ。
+- もともと同じ AppId で上書き更新(設定の確認のみ、実機試験なし): 2FastAPI・COBOL_to・Java_to・RMojo・pl2pl・aruaru-IME・aruaru-llm・open-english・open-backup・pdf-r2l-rs・maid-cafe-se(NSIS)。
+- 未対応: 改名の旧版削除(make-disk → open-media、旧 pdf-r2l-win 系 → pdf-r2l-rs)、リリースの無い Tauri 製品(webeditor-sftp・open-raid-z-installer・aruaru-db の管理画面)、紹介ページと README のダウンロード表の書き換え。
+
+**English**:
+- Added (x64 `.exe` on the latest release; install and uninstall verified in a temporary folder): RS-Ops, RS-Guard, RS-EC, RS-Blog, RPoem, RS-Red, open-raid-z, runo.tokyo, open-cosmo, rs-kokoro-ja, open-cuda, open-cpu, open-fudousan, runo-scanner, sample-harrier, sample-maid, sample-mario. For RS-Blog an old-to-new upgrade was also verified (one registry entry, data kept).
+- make-disk v0.1.32 now has `make-disk_0.1.32_x64-setup.exe` (not install-tested on a machine).
+- `.exe` only from the next tag (`.msi` dropped): open-media, open-bar.
+- Uninstall no longer wipes `{app}`; the folder is removed only when empty (13 scripts).
+- Open: the administrator-level `.exe` files of open-web-server, open-easy-web, open-gitea and aruaru-db are not attached to releases (open-web-server and open-easy-web have no CI step either); rs-link-fusion fails to build as before; open-web-server has two `.iss` files with different AppIds.
+- Already upgrade in place through a stable AppId (settings checked only, no machine test): 2FastAPI, COBOL_to, Java_to, RMojo, pl2pl, aruaru-IME, aruaru-llm, open-english, open-backup, pdf-r2l-rs, maid-cafe-se (NSIS).
+- Not done: removing old products after a rename (make-disk to open-media, the old pdf-r2l-win family to pdf-r2l-rs), Tauri products without releases (webeditor-sftp, open-raid-z-installer, the aruaru-db admin app), and rewriting intro pages and README download tables.
