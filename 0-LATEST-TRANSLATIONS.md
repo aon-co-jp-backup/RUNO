@@ -65,18 +65,18 @@ Japanese and English are always the newest. Other languages are not translated e
 
 ## PORTING.md
 
-- 日本語 / ja: 2026-12-06 (latest)
-- English / en: 2026-12-01 (older than 2026-12-06)
-- 简体中文 / zh-Hans: 2026-11-24 (older than 2026-12-06)
-- 繁體中文 / zh-Hant: 2026-11-24 (older than 2026-12-06)
-- 한국어 / ko: 2026-11-24 (older than 2026-12-06)
-- Deutsch / de: 2026-11-24 (older than 2026-12-06)
-- Français / fr: 2026-11-24 (older than 2026-12-06)
-- Español / es: 2026-11-24 (older than 2026-12-06)
-- Português / pt: 2026-11-24 (older than 2026-12-06)
-- Русский / ru: 2026-11-24 (older than 2026-12-06)
-- العربية / ar: 2026-11-24 (older than 2026-12-06)
-- فارسی / fa: 2026-11-24 (older than 2026-12-06)
+- 日本語 / ja: 2026-12-07 (latest)
+- English / en: 2026-12-01 (older than 2026-12-07)
+- 简体中文 / zh-Hans: 2026-11-24 (older than 2026-12-07)
+- 繁體中文 / zh-Hant: 2026-11-24 (older than 2026-12-07)
+- 한국어 / ko: 2026-11-24 (older than 2026-12-07)
+- Deutsch / de: 2026-11-24 (older than 2026-12-07)
+- Français / fr: 2026-11-24 (older than 2026-12-07)
+- Español / es: 2026-11-24 (older than 2026-12-07)
+- Português / pt: 2026-11-24 (older than 2026-12-07)
+- Русский / ru: 2026-11-24 (older than 2026-12-07)
+- العربية / ar: 2026-11-24 (older than 2026-12-07)
+- فارسی / fa: 2026-11-24 (older than 2026-12-07)
 
 ## README.md
 
