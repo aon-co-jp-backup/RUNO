@@ -2880,3 +2880,22 @@ Continuing from before. Read "2026-12-03 aruaru-db: 残りの修正の完了" at
 - Open: the administrator-level `.exe` files of open-web-server, open-easy-web, open-gitea and aruaru-db are not attached to releases (open-web-server and open-easy-web have no CI step either); rs-link-fusion fails to build as before; open-web-server has two `.iss` files with different AppIds.
 - Already upgrade in place through a stable AppId (settings checked only, no machine test): 2FastAPI, COBOL_to, Java_to, RMojo, pl2pl, aruaru-IME, aruaru-llm, open-english, open-backup, pdf-r2l-rs, maid-cafe-se (NSIS).
 - Not done: removing old products after a rename (make-disk to open-media, the old pdf-r2l-win family to pdf-r2l-rs), Tauri products without releases (webeditor-sftp, open-raid-z-installer, the aruaru-db admin app), and rewriting intro pages and README download tables.
+
+
+## 2026-12-07 方針: REST は開発で使わない・利用者には勧めないが禁止もしない(pl2pl ほか変換系) / REST policy for the converters
+
+**日本語**(ユーザー指示)
+- 対象: pl2pl・COBOL_to・RFastAPI・RPoRea・RKintone(RACCESS)などの相互変換系。
+- **私たちの開発では REST API を使わない**(原則。新規は Connect / Versionless のみ)。
+- **利用者にも REST は勧めない**。ただし **pl2pl の利用者が REST を使うことは禁止ではなく、使えない仕様でもない**。生成物や変換結果で利用者が REST を選べる余地を残し、使う場合は自己責任の注意(本文の上限・待ち受け 127.0.0.1・認証)を添える。
+- 未了: 生成物の REST 選択肢の明示、RKintone・RACCESS の変換の拡充。実測してから完了と書く。
+
+**English** (user instruction)
+- Scope: the converters (pl2pl, COBOL_to, RFastAPI, RPoRea, RKintone/RACCESS and similar).
+- **We do not use REST APIs in our own development** (as a rule; new work is Connect / Versionless only).
+- **We do not recommend REST to users either**, but **pl2pl users are not forbidden from using REST, and it is not unsupported**. Keep room in generated output for users to choose REST, with notes (body limits, bind to 127.0.0.1, authentication).
+- Open: making the REST option explicit in generated output, and widening RKintone/RACCESS conversion. Verify before saying done.
+
+**引っ越し可能な再開メッセージ / Portable resume message**
+- 日本語: 前の続きです。`aon-co-jp/pl2pl`・`RKintone`・`RFastAPI`・`RPoRea`・`COBOL_to`・`runo` を clone し、`runo/PORTING.md` の末尾を読んでください。相互変換を進めます。REST は開発で使わず利用者にも勧めませんが、pl2pl 利用者が使うことは禁止しません。確認不要、実測してから完了、秘密は書かない、毎回日英で README・CLAUDE・PORTING・POLICY を更新して commit・push・VPS 反映、返答は日本語のみ。
+- English: Continuing. Clone `aon-co-jp/pl2pl`, `RKintone`, `RFastAPI`, `RPoRea`, `COBOL_to` and `runo`; read the end of `runo/PORTING.md`. Continue the cross-conversions. REST is not used in development and not recommended to users, but pl2pl users may use it. No confirmation needed, verify before claiming done, no secrets, update the four docs in Japanese and English each time, commit, push and update the VPS, reply in Japanese.
