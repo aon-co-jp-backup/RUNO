@@ -13245,3 +13245,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態、js2rust の `a.value++`、Go のポインター・スライスのフィールド。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables, js2rust a.value++, Go pointer and slice fields.
 
+
+## 2026-12-09 js2rust: setter への ++ / --
+
+**日本語**: `a.value++`・`a.value--`・`--a.value`・`++a.value` を `a.set_value(a.value() + 1.0);`(`- 1.0`)に変換。以前は TODO になりレポートが3項目出ていた。実測: RNode.js の出力と一致(`22|82`)、レポート0項目、試験214件成功(回帰試験を拡張)。制限: 行全体の文だけ。式の中の `a.value++` は JS の「古い値を返す」意味を再現しない(未対応)。
+
+**English**: js2rust converts `a.value++`, `a.value--`, `--a.value` and `++a.value` on setters to `a.set_value(a.value() + 1.0);` (`- 1.0`). They used to stay as TODOs with three report items. Verified against RNode.js (`22|82`), zero report items, 214 tests pass (regression test extended). Limits: whole-line statements only; `a.value++` inside an expression (which yields the old value in JS) is unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態、Go のポインター・スライスのフィールド、js2rust の static フィールド。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables, Go pointer and slice fields, js2rust static fields.
+
