@@ -13062,3 +13062,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の .Keys/.Values、基底型変数による多態(trait 化)、Go の複数行 sort.Slice と %v の構造体。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# .Keys/.Values, polymorphism via base-typed variables (traits), multi-line Go sort.Slice and %v of structs.
 
+
+## 2026-12-09 cs2rust: Dictionary の .Keys/.Values と文字列の .Length
+
+**日本語**: C# の `foreach (var k in dict.Keys)`・`dict.Values` を `keys().cloned()`・`values().cloned()` に変換。あわせて、型が分からない変数の `.Length`(ループ変数など)が Rust のフィールド参照のまま残りビルド不可だった不具合を、`(x.len() as i32)` にして修正。実測: `dotnet run` と出力一致(`10 2`)、試験209件成功。制限: 反復順は C# と異なる、`.Length` はバイト数(非 ASCII は C# の UTF-16 と異なる)。
+
+**English**: cs2rust converts `foreach (var k in dict.Keys)` / `dict.Values` to `keys().cloned()` / `values().cloned()`. Also fixed `.Length` on variables of unknown type (such as loop variables), which stayed as a field access and did not build; it is now `(x.len() as i32)`. Verified against `dotnet run` (`10 2`); 209 tests pass. Limits: iteration order differs from C#, and `.Length` counts bytes (differs from C# UTF-16 for non-ASCII text).
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態(trait 化)、Go の複数行 sort.Slice と %v の構造体、js2rust の slice(a, -b)。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables (traits), multi-line Go sort.Slice and %v of structs, js2rust slice(a, -b).
+
