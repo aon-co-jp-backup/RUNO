@@ -13098,3 +13098,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の文字列連結を返すメソッド・配列フィールド・extends、C# の基底型変数による多態、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust methods returning string concatenation, array fields, extends; C# polymorphism via base-typed variables; multi-line Go sort.Slice.
 
+
+## 2026-12-09 js2rust: 文字列を返す関数・メソッド
+
+**日本語**: JavaScript の関数・クラスのメソッドで `return "Hello, " + name + "!";` のように文字列の連結や文字列リテラルを返す場合を、戻り値の型 `String` と `format!` に変換(以前は `return` が TODO で、戻り値は `f64` のまま型が合わずビルド不可)。実測: RNode.js の出力と一致(`Hello, Ann!|Ann!!`)、試験210件成功。制限: テンプレート文字列(バッククォート)を返す `return`、文字列と数値が混ざる分岐は未対応。
+
+**English**: js2rust converts functions and class methods that return a string concatenation or literal (`return "Hello, " + name + "!";`) to return type `String` with `format!`; before, the `return` was a TODO and the `f64` return type did not match, so it did not build. Verified against RNode.js (`Hello, Ann!|Ann!!`); 210 tests pass. Unsupported: `return` of template literals (backticks) and branches mixing strings and numbers.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust のテンプレート文字列を返す return・配列フィールド・extends、C# の基底型変数による多態、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust returning template literals, array fields, extends; C# polymorphism via base-typed variables; multi-line Go sort.Slice.
+
