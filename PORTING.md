@@ -12909,3 +12909,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の strings.Split/Join/Fields と map range、C# 継承(virtual/override)、js2rust の find/split/splice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go Split/Join/Fields and map range, C# inheritance, js2rust find/split/splice.
 
+
+## 2026-12-09 go2rust: strings.Fields/Split/Join と range
+
+**日本語**: Go の `strings.Fields`・`Split`・`Join` を Rust に変換し、`for _, w := range strings.Split(..)` のように呼び出しを直接 range できるようにした。実測: `go run` と出力一致(`3|x|y|z|a-b-c`)、試験208件成功。未対応: map の range、`strings.SplitN`、`Join` の対象が文字列以外のスライスの場合。
+
+**English**: go2rust converts `strings.Fields`, `Split` and `Join` and allows ranging directly over such a call (`for _, w := range strings.Split(..)`). Verified against `go run` (`3|x|y|z|a-b-c`); 208 tests pass. Unsupported: map range, `strings.SplitN` and `Join` over non-string slices.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の map range(順序固定のため sort が要る)、C# 継承(virtual/override)、js2rust の find/split/splice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go map range, C# inheritance, js2rust find/split/splice.
+
