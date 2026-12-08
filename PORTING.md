@@ -13290,3 +13290,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態、Go のポインターのフィールド、js2rust の `#private` フィールド。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables, Go pointer fields, js2rust #private fields.
 
+
+## 2026-12-09 js2rust: #private フィールド
+
+**日本語**: クラスの `#n = 1;`・`this.#n` を `priv_n` という名前のフィールドとして変換する(`#label = "k";` のような文字列の private も同様)。以前は `#` を解釈できず変換に失敗していた。実測: RNode.js の出力と一致(`5`)、試験218件成功(回帰試験1件追加)。制限: `#private` のメソッド(`#helper() {}`)と `#x in obj` は未対応。クラス外の `#` を含む文字列は、行頭が `#名前` または `this.#名前` の形のときだけ書き換える。
+
+**English**: js2rust converts class `#n = 1;` and `this.#n` into a field named `priv_n` (string privates such as `#label = "k";` too). Before, `#` was not understood and conversion failed. Verified against RNode.js (`5`); 218 tests pass (one regression test added). Limits: `#private` methods (`#helper() {}`) and `#x in obj` are unsupported. Only line-leading `#name` and `this.#name` are rewritten, so `#` inside strings is left alone.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態、Go のポインターのフィールド、js2rust の `#private` メソッド。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables, Go pointer fields, js2rust #private methods.
+
