@@ -13017,3 +13017,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態(trait 化)、Go の複数行 sort.Slice、js2rust の splice 差し込み形。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables (traits), multi-line Go sort.Slice, js2rust splice insertion.
 
+
+## 2026-12-09 js2rust: splice(差し込み・置換)
+
+**日本語**: JavaScript の `配列.splice(開始, 個数, 要素...)`(要素を差し込む・置き換える形)を Rust の `splice` に変換。個数を 0 にすれば差し込み。実測: RNode.js の出力と一致(`6 9 8 2|5 7 8`)、試験209件成功。制限: 負の開始位置、戻り値(削除した要素)を使う形は未対応。
+
+**English**: js2rust converts `array.splice(start, count, items...)` (insertion and replacement) to Rust's `splice`; count 0 inserts. Verified against RNode.js (`6 9 8 2|5 7 8`); 209 tests pass. Unsupported: negative start and using the removed elements returned.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態(trait 化)、Go の複数行 sort.Slice、js2rust の負の位置。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables (traits), multi-line Go sort.Slice, js2rust negative positions.
+
