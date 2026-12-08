@@ -13200,3 +13200,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の setter、C# の基底型変数による多態、Go の %v の構造体表示。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust setters, C# polymorphism via base-typed variables, Go %v of structs.
 
+
+## 2026-12-09 go2rust: 構造体の表示(Println / %v)
+
+**日本語**: Go の構造体ごとに、`fmt.Println(p)` や `%v` と同じ `{bob 30 1.5}` の形で表示する `Display` を生成する(構造体のスライスは `[{ann 25 2} {cy 41 0.25}]`)。以前は構造体を `Println` するとビルドできなかった。実測: `go run` と出力一致(`{bob 30 1.5}|[{ann 25 2} {cy 41 0.25}]|{bob 30 1.5} and 2`)、試験212件成功。制限: `%+v`(フィールド名つき)、ネストした構造体のポインター、フィールドが配列・map の構造体は未対応(フィールド型が `Display` を持たないとビルドエラー)。
+
+**English**: go2rust generates a `Display` impl for every Go struct that prints the same `{bob 30 1.5}` form as `fmt.Println(p)` and `%v` (slices of structs print as `[{ann 25 2} {cy 41 0.25}]`). Printing a struct used to fail to build. Verified against `go run` (`{bob 30 1.5}|[{ann 25 2} {cy 41 0.25}]|{bob 30 1.5} and 2`); 212 tests pass. Limits: `%+v` (with field names), pointers to nested structs, and structs with array or map fields (a field type without `Display` fails to build).
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の setter、C# の基底型変数による多態、Go の %+v と配列フィールドを持つ構造体の表示。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust setters, C# polymorphism via base-typed variables, Go %+v and printing structs with array fields.
+
