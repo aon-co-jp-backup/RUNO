@@ -13173,3 +13173,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は pl2pl の変換系(js2rust の配列フィールド・setter、C# の基底型変数による多態、Go の複数行 sort.Slice)。serde_json の残りは未コミット変更のあるクローンだけ(所有者の整理待ち)。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: pl2pl converters next; remaining serde_json work is only in dirty clones awaiting the owner.
 
+
+## 2026-12-09 go2rust: 複数行の sort.Slice
+
+**日本語**: Go の `sort.Slice(xs, func(i, j int) bool { .. })` で関数本体が複数行(`if` と `return` を含む)の形を変換。比較用の閉包 `less(i, j)` を作り、添字の並びを `sort_by` で並べ替えてから `xs` を作り直す(比較の中の `xs[i]`・`xs[j]` は元のスライスをそのまま読む)。実測: `go run` と出力一致(`bob 30|cy 30|ann 25`)、試験211件成功。制限: 同順位の並びは Go(不安定)と Rust(安定)で異なることがある。比較関数の中で `xs` を書き換える形は未対応。
+
+**English**: go2rust converts the multi-line form of `sort.Slice(xs, func(i, j int) bool { .. })` (bodies with `if` and `return`). It builds a `less(i, j)` closure, sorts an index permutation with `sort_by` and rebuilds `xs` (`xs[i]`/`xs[j]` inside the comparison read the original slice). Verified against `go run` (`bob 30|cy 30|ann 25`); 211 tests pass. Limits: ties may order differently from Go (unstable) because Rust's sort is stable, and writing to `xs` inside the comparison is unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の配列フィールド・setter、C# の基底型変数による多態、Go の %v の構造体表示。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust array fields and setters, C# polymorphism, Go %v of structs.
+
