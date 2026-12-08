@@ -13053,3 +13053,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態(trait 化)、Go の複数行 sort.Slice と %v の構造体、js2rust の slice(a, -b)。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables (traits), multi-line Go sort.Slice and %v of structs, js2rust slice(a, -b).
 
+
+## 2026-12-09 cs2rust: Dictionary の foreach(Key/Value)
+
+**日本語**: C# の `foreach (var kv in dict)` と `kv.Key`・`kv.Value` を変換(以前は `dict.iter().copied()` のままでビルド不可)。タプルに複製して回し、`.Key`→`.0`、`.Value`→`.1` にする。実測: `dotnet run` と出力一致(`8 2 True 6`)、試験209件成功。制限: 反復の順序は C# の挿入順と異なる(HashMap のため。合計など順序に頼らない処理だけ一致)、`KeyValuePair` 型の明示や `.Keys`/`.Values` の列挙は未対応。
+
+**English**: cs2rust converts C# `foreach (var kv in dict)` with `kv.Key`/`kv.Value` (it used to leave `dict.iter().copied()` and not build): entries are cloned into tuples and `.Key`/`.Value` become `.0`/`.1`. Verified against `dotnet run` (`8 2 True 6`); 209 tests pass. Limits: iteration order differs from C#'s insertion order (HashMap; order-independent code like sums matches), and explicit `KeyValuePair` types and `.Keys`/`.Values` enumeration are unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の .Keys/.Values、基底型変数による多態(trait 化)、Go の複数行 sort.Slice と %v の構造体。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# .Keys/.Values, polymorphism via base-typed variables (traits), multi-line Go sort.Slice and %v of structs.
+
