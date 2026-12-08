@@ -13326,3 +13326,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の `List<IShape>`(`Vec<Box<dyn IShape>>`)、Go のポインターのフィールド、js2rust のジェネレーター・async。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# `List<IShape>` (`Vec<Box<dyn IShape>>`), Go pointer fields, js2rust generators and async; use net10.0 for dotnet checks.
 
+
+## 2026-12-09 go2rust: 関数を引数に渡す・関数リテラル
+
+**日本語**: Go の `f func(int) int` 引数を `f: impl Fn(i64) -> i64` に、`double := func(x int) int { return x * 2 }` を `let double = |x: i64| -> i64 { x * 2 };` に変換する。あわせて、float64 の引数を持つ関数への整数リテラルの引数(`scale(5, half)`)と、float64 のクロージャの本体の整数リテラル(`v / 2`)を小数にする(Go の型なし定数の挙動)。以前は `func` を含む行が対応外になり、波括弧が崩れてビルドできなかった。実測: `go run` と出力一致(`12|3.5`)、試験222件成功(回帰試験1件追加)。制限: 1行で `return` だけのクロージャ、引数と戻り値が基本型のものだけ。複数行のクロージャ、外の変数を書き換えるクロージャ、スライスを返す関数、`defer` は未対応。
+
+**English**: go2rust turns Go `f func(int) int` parameters into `f: impl Fn(i64) -> i64` and `double := func(x int) int { return x * 2 }` into `let double = |x: i64| -> i64 { x * 2 };`. It also makes integer literals float where Go's untyped constants would: arguments to float64 parameters (`scale(5, half)`) and literals in float64 closure bodies (`v / 2`). Before, lines containing `func` were unsupported and broke the braces, so the output did not build. Verified against `go run` (`12|3.5`); 222 tests pass (one regression test added). Limits: only one-line closures consisting of a single `return` with basic-type parameters and results. Multi-line closures, closures that modify outer variables, functions returning slices, and `defer` are unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の `defer`、複数行のクロージャ、スライスを返す関数、C# の `List<IShape>`、js2rust のジェネレーター・async。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go `defer`, multi-line closures, functions returning slices, C# `List<IShape>`, js2rust generators and async; use net10.0 for dotnet checks.
+
