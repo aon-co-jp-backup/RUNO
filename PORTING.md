@@ -13008,3 +13008,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態と base.Method()、Go の複数行 sort.Slice、js2rust の splice 差し込み形。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables and base.Method(), multi-line Go sort.Slice, js2rust splice insertion.
 
+
+## 2026-12-09 cs2rust: base.Method() とフィールドのないクラス
+
+**日本語**: C# の `base.Speak()`(オーバーライドの中から基底の実装を呼ぶ)に対応。基底のメソッドを `base_Speak` の名前で派生側に残し、`base.Speak(` をそれへ置き換える。あわせて、フィールドもコンストラクターもないクラスに `new` が作られずビルドできなかった不具合を修正。実測: `dotnet run` と出力一致(`...Woof`)、試験209件成功。制限: 基底型の変数を通した多態は未対応のまま。
+
+**English**: cs2rust supports C# `base.Speak()` (calling the base implementation from an override): the base method is kept in the derived class as `base_Speak` and `base.Speak(` is rewritten to it. Also fixed classes with neither fields nor a constructor, which got no `new` and did not build. Verified against `dotnet run` (`...Woof`); 209 tests pass. Polymorphism through a base-typed variable is still unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態(trait 化)、Go の複数行 sort.Slice、js2rust の splice 差し込み形。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables (traits), multi-line Go sort.Slice, js2rust splice insertion.
+
