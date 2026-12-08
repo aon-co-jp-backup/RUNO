@@ -12936,3 +12936,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の map range、C# 継承(virtual/override)、js2rust の find/splice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go map range, C# inheritance, js2rust find/splice.
 
+
+## 2026-12-09 go2rust: map の range
+
+**日本語**: Go の `for k, v := range m`(`_` を含む形も)を、HashMap の反復に変換(以前は TODO)。Go の map の反復順は不定なので、順序に頼らない処理(合計・存在確認など)だけが一致する。実測: `go run` と出力一致(`has b|12 3`)、試験208件成功(旧試験は「変換される」に更新)。順序に頼る処理は、キーを並べ替えてから回す書き方に直す必要がある。
+
+**English**: go2rust converts `for k, v := range m` (including `_` forms) to a HashMap iteration (it used to be a TODO). Go's map iteration order is unspecified, so only order-independent code (sums, lookups) matches. Verified against `go run` (`has b|12 3`); 208 tests pass (the old test now expects conversion). Order-dependent code must sort the keys first.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# 継承(virtual/override)、js2rust の find/splice、Go の sort.Strings と map 順序対応。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# inheritance, js2rust find/splice, Go sort.Strings and ordered map iteration.
+
