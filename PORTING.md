@@ -13308,3 +13308,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態、Go のポインターのフィールド、js2rust のジェネレーター・async。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables, Go pointer fields, js2rust generators and async.
 
+
+## 2026-12-09 cs2rust: double メソッドの整数 return と基底型の変数
+
+**日本語**: C# の `Shape a = new Sq(3);` のように基底型で宣言した変数は、`new` の型(`Sq`)で `let mut a = Sq::new(3.0);` になり、継承の「平坦化」により `a.Area()` は実際の型のメソッドが呼ばれる(静的に決まる多態)ことを確認。実バグだった `double Area() { return 0; }` の `return 0;` を `return 0.0;` に直した(以前は型エラー)。実測: `dotnet run`(net10.0)と出力一致(`9|10`)、試験220件成功(回帰試験1件追加)。制限: 変数の型が実行時に変わる場合(`Shape a = cond ? new Sq(1) : new Rect(1, 2);`)や、基底型のリスト・引数に入れた多態は未対応(トレイトオブジェクト化が必要)。
+
+**English**: In C#, a variable declared with a base type, as in `Shape a = new Sq(3);`, becomes `let mut a = Sq::new(3.0);` using the type of the `new` expression; with inheritance flattening, `a.Area()` calls the real type's method (statically resolved polymorphism). Fixed a real bug: `return 0;` in a `double` method is now `return 0.0;` (it was a type error). Verified against `dotnet run` (net10.0), `9|10`; 220 tests pass (one regression test added). Limits: variables whose type changes at run time (`Shape a = cond ? new Sq(1) : new Rect(1, 2);`) and polymorphism through lists or parameters of the base type are unsupported (would need trait objects).
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型のリスト・引数による多態(トレイトオブジェクト)、Go のポインターのフィールド、js2rust のジェネレーター・async。dotnet の検証は `<TargetFramework>net10.0</TargetFramework>`。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism through base-typed lists and parameters (trait objects), Go pointer fields, js2rust generators and async; use net10.0 for dotnet checks.
+
