@@ -13152,3 +13152,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の setter と配列フィールド、C# の基底型変数による多態、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust setters and array fields; C# polymorphism via base-typed variables; multi-line Go sort.Slice.
 
+
+## 2026-12-09 serde_json 1.0.157 への更新(手元の最新・変更なしのクローン)/ serde_json 1.0.157 rollout
+
+**日本語**: RUSTSEC-2026-0649/0650 の修正版 serde_json 1.0.157 へ、手元で `origin` と同期済み・未コミット変更なしのクローンの `Cargo.lock` を更新し、`cargo test --locked` が全件成功してから push した。更新済み: rsa-rs・open-upstream-watch・RS-Red・RS-Ops・Reaxt・RNode.js・realdata.pro・pdf-r2l-rs・aruaru-tokyo(pl2pl は元から 1.0.157、`cargo audit` の脆弱性 0)。open-cg-cad は `Cargo.lock` を git で管理していないため変更なし。webeditor-sftp はテストが長く未完了。**未更新(触らない)**: `origin` より遅れているクローン(e-gov 19・runo-scanner 14・open-backup 10・open-fudousan 15 遅れ)と、未コミット変更のあるクローン(aruaru-llm 系・open-bar・open-easy-web ほか)。これらは `git pull` せず、所有者の整理を待つ。VPS の本番バイナリは入れ替えていない。
+
+**English**: Updated `Cargo.lock` to serde_json 1.0.157 (fix for RUSTSEC-2026-0649/0650) in local clones that are in sync with `origin` and have no uncommitted changes, pushing only after `cargo test --locked` passed fully. Updated: rsa-rs, open-upstream-watch, RS-Red, RS-Ops, Reaxt, RNode.js, realdata.pro, pdf-r2l-rs and aruaru-tokyo (pl2pl was already on 1.0.157; `cargo audit` shows no vulnerabilities). open-cg-cad does not track `Cargo.lock`, so nothing changed. webeditor-sftp's tests take long and have not finished. **Not updated (left alone)**: clones behind `origin` (e-gov 19, runo-scanner 14, open-backup 10, open-fudousan 15) and clones with uncommitted changes (the aruaru-llm family, open-bar, open-easy-web and others); no `git pull` there, waiting for the owner. No production binaries on the VPS were swapped.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は(1)遅れているクローンの扱いの相談(e-gov・runo-scanner・open-backup・open-fudousan は pull せず、新規 clone で serde_json を更新)、(2)webeditor-sftp のテスト完了後の更新、(3)pl2pl の変換系の続き(js2rust の配列フィールド・setter、C# の基底型変数による多態、Go の複数行 sort.Slice)。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: (1) lagging clones (do not pull; update serde_json in fresh clones), (2) webeditor-sftp after its tests finish, (3) pl2pl converters (js2rust array fields and setters, C# polymorphism, multi-line Go sort.Slice).
+
