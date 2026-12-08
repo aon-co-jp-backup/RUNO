@@ -13107,3 +13107,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust のテンプレート文字列を返す return・配列フィールド・extends、C# の基底型変数による多態、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust returning template literals, array fields, extends; C# polymorphism via base-typed variables; multi-line Go sort.Slice.
 
+
+## 2026-12-09 js2rust: テンプレート文字列を返す return と文字列引数の推定
+
+**日本語**: JavaScript の `return 名前: ${name} ` のようなテンプレート文字列を返す関数・メソッドを `format!` と戻り値 `String` に変換。あわせて、最初の呼び出しで文字列リテラルを渡す引数を `&str` にする(以前は `f64` でビルド不可)。実測: RNode.js の出力と一致(`cart has 8 items|box of width 3`)、試験210件成功。制限: 型の推定は最初の呼び出しだけ(別の呼び出しで型が違うと合わない)、文字列を返さない分岐との混在は未対応。
+
+**English**: js2rust converts functions and methods that return a template literal to `format!` with return type `String`. Parameters that receive a string literal in the first call are now `&str` (they were `f64` and did not build). Verified against RNode.js (`cart has 8 items|box of width 3`); 210 tests pass. Limits: types are inferred from the first call only, and branches mixing string and non-string returns are unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の配列フィールドと extends、C# の基底型変数による多態、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust array fields and extends; C# polymorphism via base-typed variables; multi-line Go sort.Slice.
+
