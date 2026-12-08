@@ -12927,3 +12927,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の split/文字列配列と for-of、Go の map range、C# 継承。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust split, string arrays and for-of; Go map range; C# inheritance.
 
+
+## 2026-12-09 js2rust: split(文字列の配列)
+
+**日本語**: JavaScript の `const parts = s.split(",")` を `Vec<&str>` にし、`parts.length`・`parts.join(..)`・`for (const p of parts)` を使えるようにした。実測: RNode.js の出力と一致(`3 a-b-c|a|b|c`)、試験208件成功。制限: 区切りは文字列リテラル1つだけ(空文字や正規表現は未対応)、`split` の結果に `push` などで数値を足す使い方は未確認。
+
+**English**: js2rust turns `const parts = s.split(",")` into a `Vec<&str>` and supports `parts.length`, `parts.join(..)` and `for (const p of parts)`. Verified against RNode.js (`3 a-b-c|a|b|c`); 208 tests pass. Limits: only a single string-literal separator (no empty string or regex); mixing numbers into the result with `push` is unverified.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の map range、C# 継承(virtual/override)、js2rust の find/splice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go map range, C# inheritance, js2rust find/splice.
+
