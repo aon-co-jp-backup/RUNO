@@ -13281,3 +13281,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態、Go のポインターのフィールド、js2rust のインスタンスフィールド宣言(`name = 0;`)。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables, Go pointer fields, js2rust instance field declarations.
 
+
+## 2026-12-09 js2rust: インスタンスフィールドの宣言
+
+**日本語**: クラス本体の `count = 0;`(コンストラクターの外のフィールド宣言)を、コンストラクターの先頭の `this.count = 0;` に移してから変換する(コンストラクターが無ければ作る。`static` は対象外)。以前は報告に出るだけで、フィールドが落ちていた。実測: RNode.js の出力と一致(`4 4`)、試験217件成功(回帰試験1件追加)。制限: 波括弧を含む初期値(オブジェクト・関数)、`#private` フィールドは未対応。
+
+**English**: js2rust moves field declarations in a class body (`count = 0;` outside the constructor) to the start of the constructor as `this.count = 0;` before converting (creating a constructor when none exists; `static` is left alone). Before, they were only reported and the fields were lost. Verified against RNode.js (`4 4`); 217 tests pass (one regression test added). Limits: initialisers containing braces (objects, functions) and `#private` fields are unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態、Go のポインターのフィールド、js2rust の `#private` フィールド。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables, Go pointer fields, js2rust #private fields.
+
