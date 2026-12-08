@@ -5,7 +5,7 @@
 ## やること(リポジトリごと。調査 → 確認 → 開発 → TEST → DEBUG)
 1. **現状の調査**: 担当リポジトリの GitHub の既定ブランチを新しく clone して(手元の `F:\<repo>` に未コミット変更や特定ブランチがあれば直接触らない)、REST 風ルートを実際にコードから洗い出し、一覧表にする(メソッド・パス・認証・呼び出し元=同リポジトリの画面/CLI、他リポジトリ、スクリプト、インストーラー、文書、`F:\` 配下の兄弟、VPSの systemd/タイマー/cron)。`version-control` の巡回は VPS の古い clone を数えているので数が古いことがある。数え直す。
 2. **分類**(各ルートについて理由つきで):
-   - **移す**: 自分たちの API → Connect の単純呼び出し(`POST /<パッケージ>.<Service>/<Method>`、`content-type: application/json`、読み書きは RS-JSON(`from_str_secure`/`parse_secure` の上限つき、書き出しは `rust_json::fast`))、サービス間は gRPC / gRPC-web。ブラウザの WASM に `prost`/`sonic-rs` は入れない。
+   - **移す**: 自分たちの API → Connect の単純呼び出し(`POST /<パッケージ>.<Service>/<Method>`、`content-type: application/json`、読み書きは RJSON(`from_str_secure`/`parse_secure` の上限つき、書き出しは `rjson::fast`))、サービス間は gRPC / gRPC-web。ブラウザの WASM に `prost`/`sonic-rs` は入れない。
    - **例外(移さず台帳に載せる)**: 相手の規格が形を決めるもの。ACME、OAuth/OIDC コールバック、第三者の Webhook、ヘルスチェック、静的ファイル、OTLP、そして **他の製品/標準との互換を目的とした API**(OpenAI 互換の `/v1/chat/completions` など、Gitea/Redmine/S3/WebDAV/Git smart HTTP の互換、PostgreSQL/MySQL 互換など)。例外は `F:\version-control\exceptions.toml` の形式に合わせて、理由・規格のURLつきで報告(台帳への追加は version-control のセッションに頼むか、PR 的に別コミットで)。
    - **ブラウザが直接開くGET(メール確認リンク等)**: 「リンク先は画面、確定は Connect の POST」に変える(トークンは URL のフラグメントに載せ、GET では副作用を起こさない)。
 3. **開発**: 移すものを Connect に実装(認証・上限・エラー形式 `{"code","message"}` は open-easy-web の `connect.rs` に合わせる)。**呼び出し元をすべて同時に直す**(画面、CLI、他リポジトリのクライアント、スクリプト、インストーラー、文書)。外から使われていて直せない呼び出し元がある場合は、勝手に壊さず、期限つきの互換を残して(理由・期限を明記)、報告に書く。移し終えた旧 REST の経路は削除する。

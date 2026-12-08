@@ -40,7 +40,7 @@
 - RS-GraphQL: README.md, CLAUDE.md, PORTING.md
 - RS-Guard: README.md, CLAUDE.md
 - RHTML: README.md, CLAUDE.md
-- RS-JSON: README.md, CLAUDE.md, PORTING.md
+- RJSON: README.md, CLAUDE.md, PORTING.md
 - RJavaScript: README.md, CLAUDE.md
 - RNode.js: README.md
 - RS-Ops: README.md, CLAUDE.md
@@ -50,7 +50,7 @@
 - RS-Sync: README.md, CLAUDE.md, PORTING.md
 - RTypeScript: README.md, CLAUDE.md
 - RUNO: README.md, CLAUDE.md, PORTING.md
-- Rust-JSON: README.md, CLAUDE.md, PORTING.md
+- RJSON: README.md, CLAUDE.md, PORTING.md
 - ai-ime-runo: README.md
 - aon: README.md, CLAUDE.md, PORTING.md
 - aon-co-jp: README.md, CLAUDE.md
