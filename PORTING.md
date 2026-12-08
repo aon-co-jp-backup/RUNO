@@ -13089,3 +13089,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の extends(継承)・getter/setter・真偽値/配列フィールド、C# の基底型変数による多態、Go の複数行 sort.Slice と %v の構造体。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust extends, getters/setters, boolean and array fields; C# polymorphism via base-typed variables; multi-line Go sort.Slice and %v of structs.
 
+
+## 2026-12-09 js2rust: クラスの真偽値フィールドとフィールドを返すメソッド
+
+**日本語**: JavaScript のクラスで、`this.done = false` のように `true`/`false` で初期化したフィールドを `bool` にし、`return this.フィールド;` だけを返すメソッドの戻り値の型をそのフィールドの型(`bool`/`String`)にした。実測: RNode.js の出力と一致(`false|true 1`)、試験210件成功。制限: 文字列の連結を返すメソッド(`this.title + "!"`)、配列・オブジェクトのフィールド、`extends` は未対応。
+
+**English**: In js2rust classes, fields initialised with `true`/`false` (`this.done = false`) are now `bool`, and a method that only returns `this.field;` takes that field's type (`bool`/`String`). Verified against RNode.js (`false|true 1`); 210 tests pass. Unsupported: methods returning string concatenation (`this.title + "!"`), array and object fields, and `extends`.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の文字列連結を返すメソッド・配列フィールド・extends、C# の基底型変数による多態、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust methods returning string concatenation, array fields, extends; C# polymorphism via base-typed variables; multi-line Go sort.Slice.
+
