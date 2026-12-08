@@ -13164,3 +13164,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **追記 / Update**: webeditor-sftp も `cargo test --locked` 全件成功(6グループ)を確認して serde_json 1.0.157 を push した(`51b2c5d`)。上の「テスト未完了」は解消。 / webeditor-sftp also passed `cargo test --locked` (6 groups) and its serde_json 1.0.157 update is pushed; the 'tests unfinished' note above is resolved.
 
+
+## 2026-12-09 serde_json 1.0.157: 遅れていたクローンを新規 clone で更新 / lagging clones updated via fresh clones
+
+**日本語**: `origin` より遅れていて `git pull` できない手元クローン(open-backup・runo-scanner・open-fudousan)は、`F:\_work_fresh\fx-<名前>` に新規 clone して `cargo update -p serde_json`(1.0.157)→ `cargo test --locked` 全件成功 → push した(open-backup `e919b3a`・runo-scanner `5cb4271`・open-fudousan `7a39070`)。e-gov は `Cargo.lock` を git で管理していないため変更なし。手元の遅れたクローンは元のまま(次に使うときに所有者が整理)。**残り**: 未コミット変更のあるクローン(aruaru-llm 系・open-bar・open-easy-web など)は触らない。
+
+**English**: For local clones that are behind `origin` and cannot be pulled (open-backup, runo-scanner, open-fudousan), I cloned fresh into `F:\_work_fresh\fx-<name>`, ran `cargo update -p serde_json` (1.0.157), then `cargo test --locked` (all pass) and pushed (open-backup `e919b3a`, runo-scanner `5cb4271`, open-fudousan `7a39070`). e-gov does not track `Cargo.lock`, so nothing changed. The lagging local clones were left as they are. **Left**: clones with uncommitted changes (aruaru-llm family, open-bar, open-easy-web and others) stay untouched.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は pl2pl の変換系(js2rust の配列フィールド・setter、C# の基底型変数による多態、Go の複数行 sort.Slice)。serde_json の残りは未コミット変更のあるクローンだけ(所有者の整理待ち)。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: pl2pl converters next; remaining serde_json work is only in dirty clones awaiting the owner.
+
