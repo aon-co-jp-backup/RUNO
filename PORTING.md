@@ -13071,3 +13071,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態(trait 化)、Go の複数行 sort.Slice と %v の構造体、js2rust の slice(a, -b)。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables (traits), multi-line Go sort.Slice and %v of structs, js2rust slice(a, -b).
 
+
+## 2026-12-09 js2rust: 文字列の slice(a, -b)
+
+**日本語**: JavaScript の `s.slice(1, -1)`(終わりを末尾から数える形)を `get(1..len.saturating_sub(1))` に変換。実測: RNode.js の出力と一致(`ello Worl Hello World`)、試験209件成功。制限: 開始位置・終了位置が変数の場合、開始が負の2引数形は未対応。
+
+**English**: js2rust converts string `s.slice(1, -1)` (end counted from the back) to `get(1..len.saturating_sub(1))`. Verified against RNode.js (`ello Worl Hello World`); 209 tests pass. Unsupported: start or end held in variables, and the two-argument form with a negative start.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態(trait 化)、Go の複数行 sort.Slice と %v の構造体。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables (traits), multi-line Go sort.Slice and %v of structs.
+
