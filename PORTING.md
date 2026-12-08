@@ -12999,3 +12999,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の多態(基底型の変数・trait 化)と base.Method()、Go の複数行 sort.Slice、js2rust の splice 差し込み形。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables and base.Method(), multi-line Go sort.Slice, js2rust splice insertion.
 
+
+## 2026-12-09 cs2rust: クラス内の自分のメソッド呼び出し
+
+**日本語**: C# のクラスのメソッドから同じクラスのメソッドを `Area()` のように呼ぶ書き方が、Rust で `self.Area()` にならずビルドできなかった不具合を修正。継承で派生側がオーバーライドしたメソッドを基底由来のメソッドが呼ぶ場合も、派生側が呼ばれる(平らにしているため)。実測: `dotnet run` と出力一致(`12|area=12`)、試験209件成功。制限: 基底型の変数を通した多態は未対応のまま。
+
+**English**: Fixed cs2rust so a class method calling another method of the same class as `Area()` becomes `self.Area()` instead of invalid Rust. With inheritance, an inherited method calling an overridden one reaches the derived version (the classes are flattened). Verified against `dotnet run` (`12|area=12`); 209 tests pass. Polymorphism through a base-typed variable is still unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態と base.Method()、Go の複数行 sort.Slice、js2rust の splice 差し込み形。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables and base.Method(), multi-line Go sort.Slice, js2rust splice insertion.
+
