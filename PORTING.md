@@ -12873,3 +12873,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 **お引越し可能な再開メッセージ / Portable resume message**
 - 日本語: 前の続きです。`aon-co-jp/pl2pl` と `runo` を clone し、`runo/PORTING.md` 末尾と pl2pl の README・CLAUDE・POLICY を読んでください(毎回4文書を読み書き、VPS へ ff 反映、この再開メッセージを更新)。次は Go の `strings.Split`・`Join`・`Fields`、map の range、C# のクラスの継承(virtual/override)、js2rust の find・split・splice。実測してから完了、秘密は書かない、新RESTなし、`.tmp-*` は add しない、Python 経由の編集は `cargo build` で確認(`\u` や `\'` が壊れるので、Rust の文字列を含む編集は Write ツールで作った .py に raw 文字列で書く。heredoc に `\n` を書かない)、同じ構文の古い経路を grep で探して一本化、Go の実行は PowerShell から `wsl -d Ubuntu-24.04 -- /usr/bin/go run`、返答は日本語のみ。巡回は 2026-12-09 18:00 JST まで(`date` の表示が JST)、以降は何もせず CronDelete。
 - English: Continuing. Clone `aon-co-jp/pl2pl` and `runo`; read the end of `runo/PORTING.md` and pl2pl's README, CLAUDE and POLICY (read and write all four each time, fast-forward the VPS, refresh this message). Next: Go `strings.Split`, `Join` and `Fields`, range over maps, C# class inheritance (virtual/override), js2rust find, split and splice. Verify before done, no secrets, no new REST, never add `.tmp-*`, confirm Python-assisted edits with `cargo build` (escapes such as `\u` and `\'` get corrupted, so write edits containing Rust strings in a .py made with the Write tool, using raw strings; never put `\n` in a heredoc), grep for old handlers of the same syntax and merge them, run Go from PowerShell via `wsl -d Ubuntu-24.04 -- /usr/bin/go run`, reply in Japanese. Patrols last until 2026-12-09 18:00 JST (`date` prints JST), then do nothing and CronDelete.
+
+## 2026-12-09 cs2rust: LINQ と Sort/Reverse
+
+**日本語**: C# の `Sum` `Count(条件)` `Max` `Min` `Any` `All` `Where` `Select` を Rust のイテレーターに、`Sort()` `Reverse()` を `sort_by` `reverse` に変換。実測: 見本 o.cs の出力が `dotnet run` と一致、試験208件成功。制限: 複雑な LINQ(GroupBy・OrderBy・Join)は未対応。
+
+**English**: cs2rust converts C# `Sum`, `Count(pred)`, `Max`, `Min`, `Any`, `All`, `Where`, `Select` into Rust iterators and `Sort()`/`Reverse()` into `sort_by`/`reverse`. Verified: the sample o.cs output matches `dotnet run`; 208 tests pass. Limits: GroupBy, OrderBy and Join are unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。F:\runo\PORTING.md 末尾を読み、次は Go の strings.Split/Join/Fields・map range、C# 継承(virtual/override)、js2rust の find/split/splice を進めてください。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: read the end of PORTING.md; next Go strings.Split/Join/Fields and map range, C# inheritance, js2rust find/split/splice.
+
