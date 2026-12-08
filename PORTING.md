@@ -12692,3 +12692,8 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 **引っ越し可能な再開メッセージ / Portable resume message**
 - 日本語: 前の続きです。`F:\runo\PORTING.md` 末尾「serde_json の脆弱性通知」を読み、手元クローン(未コミット変更なし)から順に serde_json を 1.0.157 以上へ更新して `cargo test`・push し、その後 RS-JSON の serde_json 依存除去と各リポジトリの移行を進めてください。未コミット変更・遅れたクローンは触らない。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
 - English: Continuing. Read "serde_json の脆弱性通知" at the end of `F:\runo\PORTING.md`; bump serde_json to 1.0.157+ in clean local clones first (test, push), then remove RS-JSON's serde_json dependency and migrate repositories. Leave dirty or lagging clones alone. Verify before done, no secrets, no new REST, reply in Japanese.
+
+## 2026-12-08 serde_json 更新の開始と Rust 化方針 / serde_json bump started and Rust-first plan
+**日本語**: RS-JSON を serde_json 1.0.157 に更新(試験58件成功、push済み)。ユーザー追加指示: 全リポジトリの JSON を RS-JSON 化し、頻繁な版上げを減らすため、必要なら1から Rust・Rust+RPoem・Rust+RPoRea で作り直す(調査・新規開発も実施)。次: 他のクリーンなクローンを順に 1.0.157 へ、RS-JSON の `full` から serde_json を外す設計、Rust 化候補は RUSTIFY-INVENTORY.md の優先順で。未コミット変更・遅れたクローンは触らない。
+**English**: RS-JSON now uses serde_json 1.0.157 (58 tests pass, pushed). New direction: move every repo's JSON to RS-JSON and, to cut version churn, rebuild in Rust / Rust+RPoem / Rust+RPoRea where needed (research and new development included). Next: bump other clean clones, design removal of serde_json from RS-JSON `full`, and follow RUSTIFY-INVENTORY.md priorities. Leave dirty or lagging clones alone.
+**再開メッセージ / Resume**: 上を読み、クリーンなクローンから順に 1.0.157 へ更新→cargo test→push。実測してから完了、秘密なし、新RESTなし。
