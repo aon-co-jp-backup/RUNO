@@ -13161,3 +13161,6 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は(1)遅れているクローンの扱いの相談(e-gov・runo-scanner・open-backup・open-fudousan は pull せず、新規 clone で serde_json を更新)、(2)webeditor-sftp のテスト完了後の更新、(3)pl2pl の変換系の続き(js2rust の配列フィールド・setter、C# の基底型変数による多態、Go の複数行 sort.Slice)。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: (1) lagging clones (do not pull; update serde_json in fresh clones), (2) webeditor-sftp after its tests finish, (3) pl2pl converters (js2rust array fields and setters, C# polymorphism, multi-line Go sort.Slice).
 
+
+**追記 / Update**: webeditor-sftp も `cargo test --locked` 全件成功(6グループ)を確認して serde_json 1.0.157 を push した(`51b2c5d`)。上の「テスト未完了」は解消。 / webeditor-sftp also passed `cargo test --locked` (6 groups) and its serde_json 1.0.157 update is pushed; the 'tests unfinished' note above is resolved.
+
