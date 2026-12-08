@@ -13218,3 +13218,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態、Go の %+v と配列フィールドを持つ構造体の表示、js2rust の `+=` による setter 呼び出し。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables, Go %+v and structs with array fields, js2rust compound-assignment setters.
 
+
+## 2026-12-09 go2rust: %+v(フィールド名つきの構造体表示)
+
+**日本語**: Go の `%+v` を `{:#}` に変換し、構造体の `Display` が代替表示のときだけ `{Name:bob Age:30 W:1.5}` の形で出す(通常は `{bob 30 1.5}`)。実測: `go run` と出力一致(`{Name:bob Age:30 W:1.5}|{bob 30 1.5}|7|{bob 30 1.5}`)、試験213件成功。制限: 構造体のスライスの `%+v`、ネストした構造体、`%#v` は未対応。
+
+**English**: go2rust maps Go's `%+v` to `{:#}`; the struct `Display` prints `{Name:bob Age:30 W:1.5}` only in alternate mode (plain mode stays `{bob 30 1.5}`). Verified against `go run` (`{Name:bob Age:30 W:1.5}|{bob 30 1.5}|7|{bob 30 1.5}`); 213 tests pass. Limits: `%+v` of slices of structs, nested structs and `%#v` are unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態、js2rust の `+=` による setter 呼び出し、Go のネストした構造体の表示。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables, js2rust compound-assignment setters, Go nested struct printing.
+
