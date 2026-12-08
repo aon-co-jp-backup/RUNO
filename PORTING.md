@@ -13134,3 +13134,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の配列フィールドと getter/setter、C# の基底型変数による多態、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust array fields and getters/setters; C# polymorphism via base-typed variables; multi-line Go sort.Slice.
 
+
+## 2026-12-09 js2rust: getter
+
+**日本語**: JavaScript のクラスの `get area() { .. }` をメソッドにし、`obj.area`(括弧なしの参照)を `obj.area()` に書き換える(クラスの中の `this.area` も同様)。実測: RNode.js の出力と一致(`6|24 4`)、試験211件成功。制限: setter(`set x(v)`)、`static`、配列フィールドは未対応。getter と同じ名前のフィールドがあると誤って書き換える。
+
+**English**: js2rust turns class `get area() { .. }` into a method and rewrites `obj.area` (no parentheses) to `obj.area()`, including `this.area` inside the class. Verified against RNode.js (`6|24 4`); 211 tests pass. Unsupported: setters (`set x(v)`), `static` and array fields. A field with the same name as a getter is rewritten by mistake.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の setter・static・配列フィールド、C# の基底型変数による多態、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust setters, static and array fields; C# polymorphism via base-typed variables; multi-line Go sort.Slice.
+
