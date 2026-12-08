@@ -13125,3 +13125,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の super.method()・配列フィールド・getter/setter、C# の基底型変数による多態、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust super.method(), array fields, getters/setters; C# polymorphism via base-typed variables; multi-line Go sort.Slice.
 
+
+## 2026-12-09 js2rust: super.method()
+
+**日本語**: JavaScript の `super.area()`(オーバーライドの中から基底の実装を呼ぶ)に対応。基底のメソッドを `base_area` の名前で派生側に残し、`super.area(` を `self.base_area(` に置き換える。実測: RNode.js の出力と一致(`18`)、試験211件成功。制限: 基底型の変数を通した多態、`static`・getter/setter、配列フィールドは未対応。
+
+**English**: js2rust supports `super.area()` (calling the base implementation from an override): the base method is kept in the derived class as `base_area` and `super.area(` becomes `self.base_area(`. Verified against RNode.js (`18`); 211 tests pass. Unsupported: polymorphism through base-typed variables, `static`, getters/setters and array fields.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の配列フィールドと getter/setter、C# の基底型変数による多態、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust array fields and getters/setters; C# polymorphism via base-typed variables; multi-line Go sort.Slice.
+
