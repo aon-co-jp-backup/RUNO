@@ -1304,7 +1304,7 @@ perform that.**
    `rs-link-fusion`の`Cargo.lock`)には触れず、`CLAUDE.md`のみを個別に
    commit・push済み。
 7. **未実施(次回以降の課題)**: 他の全リポジトリ(`RS-Guard`・
-   `RS-JSON`・`RS-SmartTCP`・`aruaru-db`・`audiocafe-tokyo-rust`・
+   `RJSON`・`RS-SmartTCP`・`aruaru-db`・`audiocafe-tokyo-rust`・
    `open-gitea`・`open-web-server`・`rs-sync`・`open-raid-z`等)の
    CLAUDE.md内にも`/root/`への言及はあるが、いずれも日付付きの過去の
    作業記録(HANDOFFエントリ)であり「現状」を宣言する文ではないと
@@ -2087,9 +2087,9 @@ and the 3 repos created after 10/8 (`cnf-diamond-fiber-battery`, `open-backup`, 
 **The only open item is checking Billing of `aon-co-jp`** (then verify the differential design with `gh workflow run backup.yml`).
 
 ## JSON処理の使用方針: `parse_secure_sonic`(速い型+安全)と`sonic-rs`は使える所では全て使う(2026-10-14、ユーザー指示)
-正本は[`RS-JSON`](https://github.com/aon-co-jp/RS-JSON)(`README.md`・`PORTING.md`)。
+正本は[`RJSON`](https://github.com/aon-co-jp/RJSON)(`README.md`・`PORTING.md`)。
 
-**方針**: JSONを読む所は、使える所では**全て** `rust-json`(RS-JSON)の `parse_secure_sonic`(`fast`機能、結果は`sonic_rs::Value`)を使う。
+**方針**: JSONを読む所は、使える所では**全て** `rjson`(RJSON)の `parse_secure_sonic`(`fast`機能、結果は`sonic_rs::Value`)を使う。
 `sonic-rs` を直接使える所(型付き構造体への読み込みなど)も同様。使えない所は `parse_secure`(結果は`serde_json::Value`)を使う。
 外部から来る信頼できない入力(HTTP本文・ネットワーク越しのファイル・アップロード)は、**必ずサイズ・深さ・重複キーの上限つき**で読む。
 
@@ -2100,17 +2100,17 @@ and the 3 repos created after 10/8 (`cnf-diamond-fiber-battery`, `open-backup`, 
 - ✅ 読み取り中心で、JSONを大きく・頻繁に読む所(キャッシュJSON、設定、APIの応答、ログ、インデックス)。
 - ✅ 外部からの入力の入口(速さより防御が目的。`parse_secure`でも可)。
 - ⚠️ `serde_json::Value`を関数間で受け渡している既存コードは、型を`sonic_rs::Value`に直す書き換えが要る(`JsonValueTrait`/`JsonContainerTrait`のメソッド)。書き換えずに`serde_json::Value`へ読むと速くならない。
-- ❌ WASM(`rust_json::light`、依存ゼロ)、PHP/JavaScript側のJSON処理(Rustの部品は使えない)。
+- ❌ WASM(`rjson::light`、依存ゼロ)、PHP/JavaScript側のJSON処理(Rustの部品は使えない)。
 - 注意: 依存先の`sonic-rs`は内部で`unsafe`を使う(自前コードに`unsafe`は無い)。小さなJSON(数KB)では体感差が出ない。速度目的の書き換えは、実測で効く所から。
 
-**導入**: `Cargo.toml`に `rust-json = { path = "../RS-JSON", features = ["fast"] }`。使用例は`RS-JSON/README.md`。
+**導入**: `Cargo.toml`に `rjson = { path = "../RJSON", features = ["fast"] }`。使用例は`RJSON/README.md`。
 
 **このリポジトリでの適用状況**: 未適用(方針のみ)。コードの切り替えは、JSONを大きく・頻繁に読む所から実測して順に行う。
 
 ## JSON handling policy: use `parse_secure_sonic` (fast type + secure) and `sonic-rs` everywhere they can be used (2026-10-14, user instruction)
-The source of truth is [`RS-JSON`](https://github.com/aon-co-jp/RS-JSON) (`README.md`, `PORTING.md`).
+The source of truth is [`RJSON`](https://github.com/aon-co-jp/RJSON) (`README.md`, `PORTING.md`).
 
-**Policy**: wherever JSON is read, use `parse_secure_sonic` from `rust-json` (RS-JSON, the `fast` feature; the result is `sonic_rs::Value`) **everywhere it can be used**.
+**Policy**: wherever JSON is read, use `parse_secure_sonic` from `rjson` (RJSON, the `fast` feature; the result is `sonic_rs::Value`) **everywhere it can be used**.
 Use `sonic-rs` directly where possible too (e.g. reading into typed structs). Where it cannot be used, use `parse_secure` (result: `serde_json::Value`).
 Untrusted input from outside (HTTP bodies, files over the network, uploads) **must always be read with size / depth / duplicate-key limits**.
 
@@ -2121,10 +2121,10 @@ Reading into `serde_json::Value` gives almost no speed-up even with SIMD (188 ms
 - ✅ Read-heavy code that parses large or frequent JSON (cache JSON, config, API responses, logs, indexes).
 - ✅ Entrances for outside input (the goal there is defence rather than speed; `parse_secure` is fine).
 - ⚠️ Existing code that passes `serde_json::Value` between functions needs its type changed to `sonic_rs::Value` (methods from `JsonValueTrait` / `JsonContainerTrait`). Reading into `serde_json::Value` without that change is not faster.
-- ❌ WASM (`rust_json::light`, zero dependencies) and the JSON handling on the PHP / JavaScript side (Rust components cannot be used there).
+- ❌ WASM (`rjson::light`, zero dependencies) and the JSON handling on the PHP / JavaScript side (Rust components cannot be used there).
 - Note: the `sonic-rs` dependency uses `unsafe` internally (our own code has none). For small JSON (a few KB) the difference is not noticeable; do speed-motivated rewrites where measurements show a benefit.
 
-**Adoption**: in `Cargo.toml`, `rust-json = { path = "../RS-JSON", features = ["fast"] }`. Example in `RS-JSON/README.md`.
+**Adoption**: in `Cargo.toml`, `rjson = { path = "../RJSON", features = ["fast"] }`. Example in `RJSON/README.md`.
 
 **Status in this repository**: Not yet applied (policy only). Code will be switched over place by place, starting where measurements show large or frequent JSON reads.
 
@@ -2144,18 +2144,18 @@ Reading into `serde_json::Value` gives almost no speed-up even with SIMD (188 ms
 - **AI学習コメント**: OpenAIは使わず`aruaru-llm`経由(Gemini/Groq/Mistral等の無料枠)。AIが書いた価格欄は24件中23件が誤りだったため、実取得価格に訂正し、`aruaru-llm`の知識ストアに学習→GitHub(`open-english/data/knowledge`)へ自動バックアップ(復元テスト合格)。「無料」表記474件も検証。
 - **サイトへの掲載**: `audiocafe.tokyo/aruaru`・`aruaru.tokyo`にオンライン学習サイト5件、AI駆動開発の研究記事、AI学習リンク(120技術・612件)。
 - **PHPコードのGit化**: `aon-co-jp/audiocafe-tokyo`(ハイフン)へ3方向マージで保存、`deploy/vps/`にsystemd・nginx、引越し手順は同リポジトリのPORTING「VPS お引越し手順」。
-- **`aruaru-llm`**: 知識検索の日本語対応、外部取り込みを`parse_secure`で。**`RS-JSON`**: `parse_secure`/`parse_secure_sonic`(実測: `serde_json`200ms・安全版217ms・**`parse_secure_sonic`83ms**)。**`open-easy-web`**: ロリポップ向け時間指定オートクロール+設定画面+後追い実行。
+- **`aruaru-llm`**: 知識検索の日本語対応、外部取り込みを`parse_secure`で。**`RJSON`**: `parse_secure`/`parse_secure_sonic`(実測: `serde_json`200ms・安全版217ms・**`parse_secure_sonic`83ms**)。**`open-easy-web`**: ロリポップ向け時間指定オートクロール+設定画面+後追い実行。
 
 ### 未完了・要判断(優先順)
 1. **`open-web-server`がVPSに未pushの独自コミット2件(certbot webroot修正・ストリーミング対応)+未コミット16件を持つ**。GitHubに無い本物の作業。**早めにpush**(履歴を触らない、`git pull --rebase`などは慎重に)。
-2. **JSON処理の実コード切り替えは未実施**(`sonic-rs`は2026-10-15に新設した`RS-JSON`の姉妹リポジトリ=評価記録と方針、コードは`RS-JSON`)(方針は16リポジトリに記載済み)。効果が見込めるのは`audiocafe-tokyo-rust`の`fetch_cache`(ページ表示のたびに約200KBのJSONを読み直す)。`serde_json::Value`を`sonic_rs::Value`に直す書き換えが必要。小さなJSONでは差が出ない。
+2. **JSON処理の実コード切り替えは未実施**(`sonic-rs`は2026-10-15に新設した`RJSON`の姉妹リポジトリ=評価記録と方針、コードは`RJSON`)(方針は16リポジトリに記載済み)。効果が見込めるのは`audiocafe-tokyo-rust`の`fetch_cache`(ページ表示のたびに約200KBのJSONを読み直す)。`serde_json::Value`を`sonic_rs::Value`に直す書き換えが必要。小さなJSONでは差が出ない。
 3. **`maid-cafe-se`は上流(push先)未設定**のためpushしていない。
 4. **新品VPSでの引越し通し試験は未実施**(手順書・`install-units.sh`は未検証)。
 5. 本番`audiocafe.tokyo`のPHPは、`audiocafe-tokyo`リポジトリより古い部分がある(例: `rakuten-mobile`の言語切替)。リポジトリを本番に入れる前に差分を確認。
 
 ### 注意(過去の事故・落とし穴)
 - GitHub上の`aruaru-llm`・`audiocafe-tokyo-rust`は**履歴が書き直されている**(内容は同じでハッシュが違う)。手元とVPSは揃え済み、旧履歴は`backup-before-rewrite-20261014`/`vps-before-rewrite-20261014`ブランチ。誰が書き直したかは不明。強制pushしない。
-- `aruaru-llm`は`../RS-JSON`を相対パスで参照する。VPSでビルドする前に`RS-JSON`を最新にする。
+- `aruaru-llm`は`../RJSON`を相対パスで参照する。VPSでビルドする前に`RJSON`を最新にする。
 - 知識検索(`aruaru-llm`)は日本語バイグラム対応済みだが、知識は公開リポジトリに保存されるため、公開してよい内容だけを入れる。
 - 禁止事項に注意: パスワードでのログイン、秘密の値の表示、強制push、確認なしの削除。
 
@@ -2175,18 +2175,18 @@ The next Claude should first read the top of each repository's `CLAUDE.md` and t
 - **AI learning comments**: OpenAI is not used; they go through `aruaru-llm` (Gemini/Groq/Mistral free tiers). 23 of 24 AI-written prices were wrong, so they are corrected to the crawled prices, taught to the `aruaru-llm` knowledge store and automatically backed up to GitHub (`open-english/data/knowledge`; restore test passed). 474 "free" claims were also verified.
 - **On the sites**: `audiocafe.tokyo/aruaru` and `aruaru.tokyo` show five online-learning sites, the AI-driven-development research article and the AI learning links (120 technologies, 612 links).
 - **PHP code under Git**: saved to `aon-co-jp/audiocafe-tokyo` (hyphen) by a three-way merge; systemd and nginx files in `deploy/vps/`; the migration procedure is in that repository's PORTING ("VPS migration guide").
-- **`aruaru-llm`**: Japanese knowledge search, outside imports read with `parse_secure`. **`RS-JSON`**: `parse_secure` / `parse_secure_sonic` (measured: `serde_json` 200 ms, secure 217 ms, **`parse_secure_sonic` 83 ms**). **`open-easy-web`**: timed auto-crawl for Lolipop + settings screen + catch-up runs.
+- **`aruaru-llm`**: Japanese knowledge search, outside imports read with `parse_secure`. **`RJSON`**: `parse_secure` / `parse_secure_sonic` (measured: `serde_json` 200 ms, secure 217 ms, **`parse_secure_sonic` 83 ms**). **`open-easy-web`**: timed auto-crawl for Lolipop + settings screen + catch-up runs.
 
 ### Not done / needs a decision (in priority order)
 1. **`open-web-server` has two un-pushed commits on the VPS (certbot webroot fix, streaming support) plus 16 uncommitted files.** Real work that is not on GitHub. **Push it soon** (do not touch the history; be careful with `git pull --rebase` etc.).
-2. **The actual JSON code switch-over has not been done** (`sonic-rs`, created 2026-10-15, is the sister repository of `RS-JSON`: evaluation notes and policy; the code is in `RS-JSON`) (the policy is written in 16 repositories). The best candidate is `fetch_cache` in `audiocafe-tokyo-rust` (re-parses ~200 KB of JSON on every page view). It needs `serde_json::Value` rewritten to `sonic_rs::Value`. Small JSON shows no difference.
+2. **The actual JSON code switch-over has not been done** (`sonic-rs`, created 2026-10-15, is the sister repository of `RJSON`: evaluation notes and policy; the code is in `RJSON`) (the policy is written in 16 repositories). The best candidate is `fetch_cache` in `audiocafe-tokyo-rust` (re-parses ~200 KB of JSON on every page view). It needs `serde_json::Value` rewritten to `sonic_rs::Value`. Small JSON shows no difference.
 3. **`maid-cafe-se` has no upstream (push target)**, so it was not pushed.
 4. **No end-to-end migration test on a fresh VPS yet** (the runbook and `install-units.sh` are untested).
 5. The PHP on production `audiocafe.tokyo` is older than the `audiocafe-tokyo` repository in places (e.g. the `rakuten-mobile` language switcher). Review the diff before deploying the repo to production.
 
 ### Pitfalls (past incidents)
 - On GitHub, `aruaru-llm` and `audiocafe-tokyo-rust` have **rewritten history** (same content, different hashes). Local copies and the VPS are aligned; the old history is kept in the `backup-before-rewrite-20261014` / `vps-before-rewrite-20261014` branches. Who rewrote it is unknown. Do not force-push.
-- `aruaru-llm` references `../RS-JSON` by relative path. Update `RS-JSON` before building on the VPS.
+- `aruaru-llm` references `../RJSON` by relative path. Update `RJSON` before building on the VPS.
 - Knowledge search in `aruaru-llm` handles Japanese (bigrams), but knowledge is stored in a public repository, so only put publishable content in it.
 - Mind the prohibitions: logging in with passwords, printing secret values, force-pushing, deleting without confirmation.
 
@@ -2215,7 +2215,7 @@ The next Claude should first read the top of each repository's `CLAUDE.md` and t
 2. **ファイルの内容(`CLAUDE.md`・README・ソース)にある本人の名前・メールの取り除き**(現在のファイルと履歴の両方): 未実施(1の判断待ち)。`scrub-history.sh`が、履歴の全コミットの内容を文字列置換する(第三者の私人の名前、本人のメール、本人の名前)。実施前に、`open-english`だけは、作者の答えのコードを書き戻す最後のコミットが要る。
 3. **`open-english`の作者の答え**(`web/app.js`と`mobile/android/app/src/main/assets/webroot/app.js`の同一コピー、`creatorIntroductionText`): 名前だけにする(未実施)。パズルの紹介文・運営者の説明の名前は削除。
 4. **VPSの写しの整列**(`/root/repository/*`・`/root/easy-web.tokyo/*`): 未実施。2の後に1回でまとめて行う(`F:\_anon\vps-sync.sh report`で状況を見て、`apply`は内容が同一のものだけ)。VPSには、GitHubに無い本物の作業がある(`open-web-server`など)。**`git pull`はしない**(古い履歴が戻る)。
-5. 手元に、他のセッションの未push作業があり、触っていない: `RS-JSON`(7コミット)、`open-raid-z`。
+5. 手元に、他のセッションの未push作業があり、触っていない: `RJSON`(7コミット)、`open-raid-z`。
 6. **GitHub上の旧コミットは、コミットIDを知っていれば閲覧できる場合がある**(キャッシュ・フォーク)。完全に消すには、GitHubサポートに、キャッシュされたビューとフォークの削除を依頼する。
 
 ### 注意(落とし穴)
@@ -2246,7 +2246,7 @@ The next Claude should first read the top of each repository's `CLAUDE.md` and t
 2. **Removing the user's name/e-mail from file contents (`CLAUDE.md`, READMEs, sources)** (current files and history): not done (waiting for decision 1). `scrub-history.sh` string-replaces the content of every commit (private third-party names, the user's e-mail, the user's name). Before running it, `open-english` needs a final commit that restores the author-answer code.
 3. **`open-english`'s author answer** (`web/app.js` and its identical copy `mobile/android/app/src/main/assets/webroot/app.js`, `creatorIntroductionText`): reduce to the name only (not done). Remove the name from puzzle intros and the operator statement.
 4. **Aligning the VPS clones** (`/root/repository/*`, `/root/easy-web.tokyo/*`): not done. Do it once after step 2 (`F:\_anon\vps-sync.sh report` to look, `apply` only resets clones whose content is identical). The VPS holds real work that is not on GitHub (e.g. `open-web-server`). **Do not `git pull`** (the old history would come back).
-5. Other sessions' un-pushed local work was left untouched: `RS-JSON` (7 commits), `open-raid-z`.
+5. Other sessions' un-pushed local work was left untouched: `RJSON` (7 commits), `open-raid-z`.
 6. **Old commits on GitHub may still be viewable by commit ID** (caches, forks). To remove them completely, ask GitHub Support to purge cached views and forks.
 
 ### Pitfalls
@@ -2258,14 +2258,14 @@ The next Claude should first read the top of each repository's `CLAUDE.md` and t
 
 **日本語**: `easy-web.tokyo`はnginx→`open-easy-web`サーバー(ポート8080)で、**各リポジトリの`webpage/index.html`を`/<リポジトリ名>/`として配信**する(例: `/root/easy-web.tokyo/open-backup/webpage/index.html`)。
 VPSの`/root/easy-web.tokyo/<名前>`に`git clone`し、`webpage/index.html`があれば紹介される。`/ime`は専用の配信で、ダウンロードはGitHubリリースのURLへ誘導する。
-2026-10-16時点の紹介済み: `open-english`・`open-backup`・`rs-sync`・`open-web-server`・`/ime`(aruaru-IME)。VPSにフォルダはあるが`webpage/`が無く404: `open-cuda`・`open-directx`・`open-raid-z`・`open-kagaku`・`open-cg-cad`・`open-cpu`・`RPoem`・`RS-Guard`・`RS-JSON`・`RS-SmartTCP`・`aruaru-jobs`。
+2026-10-16時点の紹介済み: `open-english`・`open-backup`・`rs-sync`・`open-web-server`・`/ime`(aruaru-IME)。VPSにフォルダはあるが`webpage/`が無く404: `open-cuda`・`open-directx`・`open-raid-z`・`open-kagaku`・`open-cg-cad`・`open-cpu`・`RPoem`・`RS-Guard`・`RJSON`・`RS-SmartTCP`・`aruaru-jobs`。
 **配布物(GitHubリリース)を持つ公開リポジトリのうち未紹介**: `open-media`(v0.1.10)・`open-bar`(v0.1.0)・`make-disk`(v0.1.32)・`open-cuda`(v0.4.1)・`open-raid-z`(v0.1.0)・`open-cpu`(v0.1.0)・`RPoem`(v0.1.0)・`pdf-r2l-rs`(v1.3.0)・`maid-cafe-se`(v0.5.3)。`RS-Guard`(v0.1.0)は`runo.tokyo/RS-Guard`で別途紹介済み。
 公開ページはOTP不要(ダウンロードはGitHubのリリースURL)。管理画面だけを本人限定にする場合は`open-easy-web`の既存のメールOTP(`auth.rs`/`totp.rs`)を使う。`/demo`は実際に動かせるもの(`open-english`など)だけに付ける。
 `open-github-backup`(非公開、インフラ用)は紹介ページを作らない。
 
 **English**: `easy-web.tokyo` is nginx → the `open-easy-web` server (port 8080), which **serves each repository's `webpage/index.html` at `/<repository name>/`** (e.g. `/root/easy-web.tokyo/open-backup/webpage/index.html`).
 Clone the repo to `/root/easy-web.tokyo/<name>` on the VPS and it is introduced if `webpage/index.html` exists. `/ime` has its own handler and points downloads at GitHub release URLs.
-Already introduced as of 2026-10-16: `open-english`, `open-backup`, `rs-sync`, `open-web-server`, `/ime` (aruaru-IME). Folders exist on the VPS but return 404 for lack of `webpage/`: `open-cuda`, `open-directx`, `open-raid-z`, `open-kagaku`, `open-cg-cad`, `open-cpu`, `RPoem`, `RS-Guard`, `RS-JSON`, `RS-SmartTCP`, `aruaru-jobs`.
+Already introduced as of 2026-10-16: `open-english`, `open-backup`, `rs-sync`, `open-web-server`, `/ime` (aruaru-IME). Folders exist on the VPS but return 404 for lack of `webpage/`: `open-cuda`, `open-directx`, `open-raid-z`, `open-kagaku`, `open-cg-cad`, `open-cpu`, `RPoem`, `RS-Guard`, `RJSON`, `RS-SmartTCP`, `aruaru-jobs`.
 **Public repos with GitHub releases that are not yet introduced**: `open-media` (v0.1.10), `open-bar` (v0.1.0), `make-disk` (v0.1.32), `open-cuda` (v0.4.1), `open-raid-z` (v0.1.0), `open-cpu` (v0.1.0), `RPoem` (v0.1.0), `pdf-r2l-rs` (v1.3.0), `maid-cafe-se` (v0.5.3). `RS-Guard` (v0.1.0) is already introduced separately at `runo.tokyo/RS-Guard`.
 Public pages need no OTP (downloads go to GitHub release URLs). To restrict only an admin console to the owner, use the existing email OTP of `open-easy-web` (`auth.rs` / `totp.rs`). Add `/demo` only for things that can really run (e.g. `open-english`).
 `open-github-backup` (private, infrastructure) gets no intro page.
@@ -2299,7 +2299,7 @@ RPoem now forwards to external subgraphs over HTTP (`RPoem` `babc658`). The VPS 
 ### 日本語
 - **REST は全廃する。新しい API は REST で作らない。** ブラウザや `curl` から呼ぶ API は **Connect の単純呼び出し**(`POST /<パッケージ>.<Service>/<Method>`、`content-type: application/json`、本文は JSON)、サービス間は **gRPC / gRPC-web**(RPoem の管理API `open_runo.admin.v1.Admin` と同じ流儀)。ストリーミングは、必要になってから。
 - **既存の REST は、触るときに順に移す。** 移したら旧 REST の経路は消す。移行が終わるまで残るが、**新規には追加しない**。
-- **JSON は RS-JSON に統一**する(読み込みは `from_str_secure` / `parse_secure` でサイズ・深さ・重複キーの上限つき、書き出しは `rust_json::fast`)。ブラウザの WASM に `prost` は入れない(サイズが増えるため)。
+- **JSON は RJSON に統一**する(読み込みは `from_str_secure` / `parse_secure` でサイズ・深さ・重複キーの上限つき、書き出しは `rjson::fast`)。ブラウザの WASM に `prost` は入れない(サイズが増えるため)。
 - **例外(自分たちの API ではなく、相手の規格が決めているもの)**: ACME、OAuth/OIDC のコールバック、第三者(GitHub など)からの Webhook、ヘルスチェック、静的ファイル配信、OTLP など。これらは規格どおりの HTTP を受ける。
 - 参考実装: `RPoem`(`open_runo.admin.v1.Admin`)、`open-easy-web`(`server/src/connect.rs`、`proto/open_easy_web/admin/v1/admin.proto`)。
 - ※ このリポジトリのコードが既に方針どおりかどうかは、各リポジトリの現状による。この節は方針の記録であり、コードの変更を意味しない。
@@ -2307,7 +2307,7 @@ RPoem now forwards to external subgraphs over HTTP (`RPoem` `babc658`). The VPS 
 ### English
 - **REST is being abolished. New APIs are not built as REST.** APIs called from browsers or `curl` use **Connect unary calls** (`POST /<package>.<Service>/<Method>`, `content-type: application/json`, JSON body); service-to-service calls use **gRPC / gRPC-web** (the same style as RPoem's admin API `open_runo.admin.v1.Admin`). Streaming only when it is actually needed.
 - **Existing REST endpoints are migrated one by one, when they are touched.** The old REST route is removed once migrated. Until migration is finished they remain, but **no new ones are added**.
-- **JSON is unified on RS-JSON**: reading with `from_str_secure` / `parse_secure` (size, depth and duplicate-key limits), writing with `rust_json::fast`. `prost` is not put into browser WASM (it would grow the binary).
+- **JSON is unified on RJSON**: reading with `from_str_secure` / `parse_secure` (size, depth and duplicate-key limits), writing with `rjson::fast`. `prost` is not put into browser WASM (it would grow the binary).
 - **Exceptions (shapes dictated by someone else's standard, not our own API)**: ACME, OAuth/OIDC callbacks, webhooks from third parties (e.g. GitHub), health checks, static file serving, OTLP, and so on. These accept plain HTTP as the standard requires.
 - Reference implementations: `RPoem` (`open_runo.admin.v1.Admin`) and `open-easy-web` (`server/src/connect.rs`, `proto/open_easy_web/admin/v1/admin.proto`).
 - Note: whether the code in a given repository already follows this policy depends on that repository. This section records the policy; it does not mean the code has been changed.
@@ -2315,7 +2315,7 @@ RPoem now forwards to external subgraphs over HTTP (`RPoem` `babc658`). The VPS 
 ### Deutsch (KI-Übersetzung, redaktionell überarbeitet; noch nicht von Muttersprachlern geprüft)
 - **REST wird vollständig abgeschafft; neue APIs entstehen nicht mehr als REST.** APIs, die aus dem Browser oder per `curl` aufgerufen werden, verwenden **unäre Connect-Aufrufe** (`POST /<Paket>.<Service>/<Methode>`, `content-type: application/json`, JSON-Body). Zwischen Diensten kommen **gRPC bzw. gRPC-web** zum Einsatz, im selben Stil wie die Admin-API von RPoem (`open_runo.admin.v1.Admin`). Streaming wird erst ergänzt, wenn es tatsächlich gebraucht wird.
 - **Bestehende REST-Endpunkte werden schrittweise umgestellt, und zwar immer dann, wenn man ohnehin an ihnen arbeitet.** Sobald ein Endpunkt umgestellt ist, wird die alte REST-Route entfernt. Bis zum Abschluss der Migration bleiben die übrigen bestehen, es werden aber **keine neuen mehr hinzugefügt**.
-- **JSON wird einheitlich über RS-JSON verarbeitet**: Gelesen wird mit `from_str_secure` bzw. `parse_secure` (mit Obergrenzen für Größe, Verschachtelungstiefe und doppelte Schlüssel), geschrieben mit `rust_json::fast`. `prost` wird nicht in das Browser-WASM aufgenommen, da es die Datei vergrößern würde.
+- **JSON wird einheitlich über RJSON verarbeitet**: Gelesen wird mit `from_str_secure` bzw. `parse_secure` (mit Obergrenzen für Größe, Verschachtelungstiefe und doppelte Schlüssel), geschrieben mit `rjson::fast`. `prost` wird nicht in das Browser-WASM aufgenommen, da es die Datei vergrößern würde.
 - **Ausnahmen (Schnittstellen, deren Form ein fremder Standard vorgibt und die nicht zu unserer eigenen API gehören)**: ACME, OAuth/OIDC-Callbacks, Webhooks von Drittanbietern (z. B. GitHub), Health-Checks, die Auslieferung statischer Dateien, OTLP und Ähnliches. Diese nehmen, wie vom jeweiligen Standard verlangt, gewöhnliches HTTP entgegen.
 - Referenzimplementierungen: `RPoem` (`open_runo.admin.v1.Admin`) und `open-easy-web` (`server/src/connect.rs`, `proto/open_easy_web/admin/v1/admin.proto`).
 - Hinweis: Ob der Code eines einzelnen Repositorys diese Richtlinie bereits erfüllt, hängt vom jeweiligen Repository ab. Dieser Abschnitt dokumentiert lediglich die Richtlinie; er besagt nicht, dass der Code schon angepasst wurde.
@@ -2323,7 +2323,7 @@ RPoem now forwards to external subgraphs over HTTP (`RPoem` `babc658`). The VPS 
 ### Русский (перевод выполнен с помощью ИИ и отредактирован; носителями языка пока не проверен)
 - **От REST мы полностью отказываемся; новые API больше не создаются в стиле REST.** API, к которым обращаются из браузера или через `curl`, используют **унарные вызовы Connect** (`POST /<пакет>.<Service>/<Method>`, `content-type: application/json`, тело запроса — JSON). Для взаимодействия между сервисами применяются **gRPC и gRPC-web** — в том же стиле, что и административный API RPoem (`open_runo.admin.v1.Admin`). Потоковая передача данных добавляется лишь тогда, когда в ней действительно возникает необходимость.
 - **Существующие REST-эндпоинты переводятся поэтапно — по мере того, как с ними приходится работать.** После перевода старый REST-маршрут удаляется. Пока миграция не завершена, оставшиеся эндпоинты сохраняются, но **новые не добавляются**.
-- **Работа с JSON унифицирована на основе RS-JSON**: чтение — через `from_str_secure` или `parse_secure` (с ограничениями на размер, глубину вложенности и повторяющиеся ключи), запись — через `rust_json::fast`. `prost` в браузерный WASM не включается, поскольку это увеличило бы размер файла.
+- **Работа с JSON унифицирована на основе RJSON**: чтение — через `from_str_secure` или `parse_secure` (с ограничениями на размер, глубину вложенности и повторяющиеся ключи), запись — через `rjson::fast`. `prost` в браузерный WASM не включается, поскольку это увеличило бы размер файла.
 - **Исключения (интерфейсы, форму которых определяет чужой стандарт, а не наш собственный API)**: ACME, обратные вызовы OAuth/OIDC, вебхуки сторонних сервисов (например, GitHub), проверки работоспособности, раздача статических файлов, OTLP и тому подобное. Такие интерфейсы принимают обычный HTTP, как того требует соответствующий стандарт.
 - Эталонные реализации: `RPoem` (`open_runo.admin.v1.Admin`) и `open-easy-web` (`server/src/connect.rs`, `proto/open_easy_web/admin/v1/admin.proto`).
 - Примечание: соответствует ли код конкретного репозитория этой политике, зависит от самого репозитория. Данный раздел лишь фиксирует политику и не означает, что код уже изменён.
@@ -2342,7 +2342,7 @@ RPoem now forwards to external subgraphs over HTTP (`RPoem` `babc658`). The VPS 
 | GraphQL | 欲しい項目を問い合わせる形式 | 一部だけ(**問い合わせ(読み取り)専用**) |
 | WASM | Rust をブラウザの中で動かす仕組み | いいえ(画面を作る技術) |
 
-- **ブラウザの画面や `curl` から呼ぶ API は Connect**(POST、JSON を RS-JSON で読み書き)。ブラウザの WASM は素の gRPC を話せず、Connect なら `fetch` のままで、`prost` を足さずに済む(画面のサイズも増えない)。
+- **ブラウザの画面や `curl` から呼ぶ API は Connect**(POST、JSON を RJSON で読み書き)。ブラウザの WASM は素の gRPC を話せず、Connect なら `fetch` のままで、`prost` を足さずに済む(画面のサイズも増えない)。
 - **サービス同士の通信(サーバー間、重い処理、ストリーミング)は gRPC。** 多くは Connect で足りるので、ストリーミングが必要になった所だけ gRPC に上げる。
 - **GraphQL は、まとめて問い合わせたいときの読み取り専用。** 書き込み(操作)には使わない。
 - **WASM は画面を作る技術として、そのまま使う。** 画面から呼ぶ API が Connect になっただけ。
@@ -2361,7 +2361,7 @@ RPoem now forwards to external subgraphs over HTTP (`RPoem` `babc658`). The VPS 
 | GraphQL | A query language: ask for exactly the fields you want | Partly (**read-only queries**) |
 | WASM | Runs Rust inside the browser | No (a UI technology) |
 
-- **APIs called from browser screens or `curl` use Connect** (POST, JSON read and written with RS-JSON). Browser WASM cannot speak plain gRPC; with Connect it stays a `fetch`, and `prost` is not needed (the binary does not grow).
+- **APIs called from browser screens or `curl` use Connect** (POST, JSON read and written with RJSON). Browser WASM cannot speak plain gRPC; with Connect it stays a `fetch`, and `prost` is not needed (the binary does not grow).
 - **Service-to-service calls (server to server, heavy work, streaming) use gRPC.** Connect is enough in most places; move a call to gRPC only where streaming is actually needed.
 - **GraphQL is read-only**, for queries that gather several pieces of data. It is not used for writes (operations).
 - **WASM stays as the way to build the UI.** The API it calls simply became Connect.
@@ -2380,7 +2380,7 @@ RPoem now forwards to external subgraphs over HTTP (`RPoem` `babc658`). The VPS 
 | GraphQL | Abfragesprache, mit der man genau die benötigten Felder anfordert | teilweise (**nur für lesende Abfragen**) |
 | WASM | Führt Rust-Code direkt im Browser aus | nein (Technik für die Oberfläche) |
 
-- **APIs, die von Browseroberflächen oder per `curl` aufgerufen werden, verwenden Connect** (POST; JSON wird mit RS-JSON gelesen und geschrieben). WASM im Browser kann kein reines gRPC sprechen. Mit Connect bleibt es bei einem gewöhnlichen `fetch`, und `prost` ist nicht nötig – die WASM-Datei wird dadurch nicht größer.
+- **APIs, die von Browseroberflächen oder per `curl` aufgerufen werden, verwenden Connect** (POST; JSON wird mit RJSON gelesen und geschrieben). WASM im Browser kann kein reines gRPC sprechen. Mit Connect bleibt es bei einem gewöhnlichen `fetch`, und `prost` ist nicht nötig – die WASM-Datei wird dadurch nicht größer.
 - **Für die Kommunikation zwischen Diensten (Server zu Server, rechenintensive Aufgaben, Streaming) wird gRPC eingesetzt.** In den meisten Fällen reicht Connect aus; auf gRPC wird nur dort umgestellt, wo Streaming tatsächlich gebraucht wird.
 - **GraphQL dient ausschließlich lesenden Abfragen**, wenn mehrere Informationen gebündelt abgefragt werden sollen. Für Schreibzugriffe (Operationen) wird es nicht verwendet.
 - **WASM bleibt die Technik für die Oberfläche.** Geändert hat sich lediglich, dass die aufgerufene API nun auf Connect beruht.
@@ -2399,7 +2399,7 @@ RPoem now forwards to external subgraphs over HTTP (`RPoem` `babc658`). The VPS 
 | GraphQL | Язык запросов: клиент запрашивает ровно те поля, которые ему нужны | частично (**только запросы на чтение**) |
 | WASM | Позволяет выполнять код на Rust прямо в браузере | нет (технология для интерфейса) |
 
-- **API, которые вызываются из браузерных интерфейсов или через `curl`, строятся на Connect** (POST; JSON читается и записывается через RS-JSON). Браузерный WASM не умеет работать с «чистым» gRPC. С Connect достаточно обычного `fetch`, а `prost` не требуется — размер WASM-файла не увеличивается.
+- **API, которые вызываются из браузерных интерфейсов или через `curl`, строятся на Connect** (POST; JSON читается и записывается через RJSON). Браузерный WASM не умеет работать с «чистым» gRPC. С Connect достаточно обычного `fetch`, а `prost` не требуется — размер WASM-файла не увеличивается.
 - **Для обмена между сервисами (сервер — сервер, ресурсоёмкие задачи, потоковая передача) применяется gRPC.** В большинстве случаев достаточно Connect; на gRPC переходят только там, где потоковая передача действительно необходима.
 - **GraphQL используется только для чтения**, когда нужно получить сразу несколько связанных данных. Для записи (операций) он не применяется.
 - **WASM по-прежнему остаётся технологией для интерфейса.** Изменилось лишь то, что вызываемый им API теперь построен на Connect.
@@ -2464,7 +2464,7 @@ RPoem now forwards to external subgraphs over HTTP (`RPoem` `babc658`). The VPS 
 - `2FastAPI-VSC`(`F:\2FastAPI-VSC`、v0.1.0、新規): VS Code拡張。CLIを呼び、スキャン→選択→保存先→作成確認(英日)→変換。テスト6件+実CLI(WSL)通し確認、CI成功、.vsix同梱。VS Code画面の実操作は未確認。
 - `RMojo`(`F:\RMojo`、v0.3.0): Windows x64インストーラー・Android実機・Android TVエミュレーターで確認済み。Windows ARM64(Snapdragon)のネイティブビルドとインストーラー(`RMojo-Setup-arm64.exe`)をCIで追加(実機は未確認)。
 - **Windows ARM64(Snapdragon)**: 14リポジトリの`release.yml`に非ブロッキングの`build-windows-arm64`(`windows-11-arm`)を追加。CIで成功: RS-Blog/RS-EC/RS-Red/RS-Guard/RS-Ops/RS-Sync/open-cpu/open-cuda/open-cosmo/RPoem/open-gitea。
-- 元からのCI不具合を修正: open-gitea・RPoemは兄弟リポジトリ(`../RS-JSON`等)がCIに無く失敗していた→cloneする手順を追加。open-easy-webはYAMLの名前のコロンで読み込めなかった→引用符で修正。
+- 元からのCI不具合を修正: open-gitea・RPoemは兄弟リポジトリ(`../RJSON`等)がCIに無く失敗していた→cloneする手順を追加。open-easy-webはYAMLの名前のコロンで読み込めなかった→引用符で修正。
 
 **未了**
 1. ARM64ジョブが失敗: open-raid-z・open-easy-web・open-web-server(x64/Linuxも同時に失敗=元からの兄弟依存等の疑い。ログ確認から)。
@@ -2485,7 +2485,7 @@ RPoem now forwards to external subgraphs over HTTP (`RPoem` `babc658`). The VPS 
 - `2FastAPI-VSC` (`F:\2FastAPI-VSC`, v0.1.0, new): VS Code extension driving the CLI (scan → choose → destination → create? → convert). 6 tests + a real-CLI run via WSL, CI green, .vsix attached. Real interaction inside VS Code is not verified.
 - `RMojo` (`F:\RMojo`, v0.3.0): verified on the Windows x64 installer, a real Android phone and the Android TV emulator. Native Windows ARM64 (Snapdragon) build + installer (`RMojo-Setup-arm64.exe`) added in CI (no real device yet).
 - **Windows ARM64 (Snapdragon)**: a non-blocking `build-windows-arm64` job (`windows-11-arm`) was added to 14 repositories' `release.yml`. Green in CI: RS-Blog, RS-EC, RS-Red, RS-Guard, RS-Ops, RS-Sync, open-cpu, open-cuda, open-cosmo, RPoem, open-gitea.
-- Pre-existing CI bugs fixed: open-gitea and RPoem failed because sibling repos (`../RS-JSON` etc.) are absent in CI (now cloned); open-easy-web's workflow was unparsable (colon in a name, now quoted).
+- Pre-existing CI bugs fixed: open-gitea and RPoem failed because sibling repos (`../RJSON` etc.) are absent in CI (now cloned); open-easy-web's workflow was unparsable (colon in a name, now quoted).
 
 **Open**
 1. ARM64 job red: open-raid-z, open-easy-web, open-web-server (x64/Linux fail too, so probably pre-existing sibling-dependency problems; read `gh run view --log-failed`).
@@ -2639,7 +2639,7 @@ RPoem now forwards to external subgraphs over HTTP (`RPoem` `babc658`). The VPS 
 **未了 / 注意**
 1. **open-giteaの`/`が404**(`/index.html`は200)。画面は`/ui`配下で配信される仕様(`src/main.rs`の`.nest("/ui", StaticFilesEndpoint…)`)で、それ以外は最後のルート`/*path`(git smart HTTP)に落ちる。公開`https://easy-web.tokyo/open-gitea/`も404。反映前から同じか未確認(旧バイナリは上記バックアップにある)。直すなら「前面から`/ui/`へ転送」か「アプリ側で`/`を`/ui/`へ」を決めてから、コード変更→再反映。`/ui/`が白画面でないかのブラウザ確認も未実施。
 2. open-redmine・open-giteaとも、**ログイン後の通し操作は未実施**(認証つきの画面操作)。
-3. open-giteaのWSLビルドは、兄弟リポジトリ(RS-JSON・RPoem・open-web-server・RS-SmartTCP・open-raid-z)が`../`に無いと失敗する。`F:\`から`~/dep/`へコピーして揃える。WSLの`~/dep/`にビルド作業ディレクトリが残っている(削除可)。
+3. open-giteaのWSLビルドは、兄弟リポジトリ(RJSON・RPoem・open-web-server・RS-SmartTCP・open-raid-z)が`../`に無いと失敗する。`F:\`から`~/dep/`へコピーして揃える。WSLの`~/dep/`にビルド作業ディレクトリが残っている(削除可)。
 4. ローカルのsshトンネル(`-L 18100:localhost:8100`)が残っている可能性。VPSには影響しない。
 
 **注意**: VPSでビルドしない(3.6GB)。`git pull`せず、秘密を出さない。Git Bashは`/mnt/...`を書き換える(`MSYS_NO_PATHCONV=1 wsl -d Ubuntu -- bash スクリプト`)。
@@ -2658,7 +2658,7 @@ RPoem now forwards to external subgraphs over HTTP (`RPoem` `babc658`). The VPS 
 **Open / cautions**
 1. **open-gitea returns 404 for `/`** (`/index.html` is 200). By the current code the UI is served under `/ui` (`.nest("/ui", StaticFilesEndpoint…)` in `src/main.rs`); everything else falls to the last route `/*path` (git smart HTTP). The public `https://easy-web.tokyo/open-gitea/` is also 404. Whether it was the same before the deploy is unverified (the old binary is in the backup above). To fix: decide between forwarding to `/ui/` from the front or redirecting `/` to `/ui/` in the app, then change the code and redeploy. A browser check that `/ui/` is not a white screen has not been done.
 2. For both open-redmine and open-gitea, **authenticated end-to-end flows were not exercised**.
-3. The open-gitea WSL build fails unless the sibling repos (RS-JSON, RPoem, open-web-server, RS-SmartTCP, open-raid-z) exist next to it; copy them from `F:\` into `~/dep/`. A build working directory is left in WSL `~/dep/` (safe to delete).
+3. The open-gitea WSL build fails unless the sibling repos (RJSON, RPoem, open-web-server, RS-SmartTCP, open-raid-z) exist next to it; copy them from `F:\` into `~/dep/`. A build working directory is left in WSL `~/dep/` (safe to delete).
 4. A local ssh tunnel (`-L 18100:localhost:8100`) may still be running; it does not affect the VPS.
 
 **Pitfalls**: never build on the VPS (3.6 GB), never `git pull`, never print secrets; Git Bash rewrites `/mnt/...` (use `MSYS_NO_PATHCONV=1 wsl -d Ubuntu -- bash script`).
@@ -2707,7 +2707,7 @@ Device: moto g53y (`ZY22J7RFND`, adb at `C:\Users\noruk\AppData\Local\Android\Sd
 **日本語**: aruaru-db と open-cosmo は自前RESTが0本(例外のみ残存)。aruaru-db は公開`/graphql`から管理Mutationを撤去(内部`AruaruSchema`=Connect用、公開`PublicSchema`=管理Mutationなし)し、Connect 32メソッドで同等機能を維持、旧REST残骸約540行を削除。コミット: aruaru-db `777b9d5`・`5ed818a`・`3b4a0f7`・`0faaaf2`、open-cosmo `9d4f1c2`・`31416cb`・`7fa4241`(open-cosmoの例外・理由は`POLICY.md`、`openapi.rs`は`/mcp`が使うため残す)。本番(VPS)は`aruaru-server`と`realdata-aruaru-db`を反映済み(WSLビルド・glibc 2.39以下・バックアップ・入れ替え・自動ロールバック付き)。open-cosmoはVPSで非稼働のため反映対象外。
 **確認済み**: 本番の管理画面`https://easy-web.tokyo/aruaru-db/`は白画面でなく描画、`Demo`/`Status`がConnect(`/…Admin/…`)で200、旧REST呼び出し0、`Rebalance`をトークンなしで401(仕様)。Tauri管理画面(`aruaru-db/admin`)はビルド・起動し、WebViewに`localhost:1420`(vite dev)のUIが描画されることを確認(`#root`にUI、`main.tsx`読み込みエラーなし)。
 **未了**: (1)`aruaru-admin`アプリ本体(Web管理画面)は`tsc`型検査まで・ブラウザでの操作確認と本番反映は未実施(本番に出ているのは`web/`のデモUI)。(2)Rebalance成功側など本番での書き込み操作は管理トークンを入れる必要があり未実施。(3)aruaru-db `admin.rs`の未使用警告(`engine/registry/backups`フィールド・`replicator`メソッド)。(4)open-cosmoの`docs/*.md`に旧`/api/...`の記述が残る(注記つき)。(5)VPSのaruaru-db cloneは`849f082`のまま(未コミット変更1件・`git pull`しない)。
-**落とし穴**: 手元の`F:\runo\repository\*`は履歴が書き換わっているため`git pull`/`merge`しない(新規cloneか`F:\_work\aruaru-db`を使う)。WSLビルドは兄弟`RS-JSON`が同階層に要る(`F:\_work\RS-JSON`)。VPSでビルドしない(RAM 3.6GB)。Tauriの`cargo build`(dev)はdevUrl(1420)を見るので、事前に`npm run dev`でviteを起動する(組み込みなら`npx tauri build --debug --no-bundle`)。管理トークンを画面・ログ・コミットに出さない。
+**落とし穴**: 手元の`F:\runo\repository\*`は履歴が書き換わっているため`git pull`/`merge`しない(新規cloneか`F:\_work\aruaru-db`を使う)。WSLビルドは兄弟`RJSON`が同階層に要る(`F:\_work\RJSON`)。VPSでビルドしない(RAM 3.6GB)。Tauriの`cargo build`(dev)はdevUrl(1420)を見るので、事前に`npm run dev`でviteを起動する(組み込みなら`npx tauri build --debug --no-bundle`)。管理トークンを画面・ログ・コミットに出さない。
 **再開するリポジトリ**: `aon-co-jp/aruaru-db`(作業用`F:\_work\aruaru-db`)、`aon-co-jp/open-cosmo`、`F:\runo`(索引)。
 **貼り付け用の再開用メッセージ**:
 > `F:\runo\PORTING.md` 末尾「2026-11-15 別アカウントでの再開用メモ(aruaru-db / open-cosmo …)」を読み、未了(aruaru-admin本体のブラウザ確認と反映、`admin.rs`の未使用警告、open-cosmoのdocs整理)から再開してください。リポジトリは aruaru-db(新規clone)と open-cosmo。新規RESTは作らずConnectのみ。`git pull`禁止(履歴書き換え済み)、VPSでビルドしない、秘密(管理トークン等)は出さない。チャットは日本語のみ。
@@ -2715,7 +2715,7 @@ Device: moto g53y (`ZY22J7RFND`, adb at `C:\Users\noruk\AppData\Local\Android\Sd
 **English**: aruaru-db and open-cosmo now have 0 own REST routes (exceptions only). aruaru-db removed admin mutations from the public `/graphql` (internal `AruaruSchema` serves Connect; public `PublicSchema` has no admin mutations), kept parity through 32 Connect methods, and deleted ~540 lines of dead REST code. Commits: aruaru-db `777b9d5`, `5ed818a`, `3b4a0f7`, `0faaaf2`; open-cosmo `9d4f1c2`, `31416cb`, `7fa4241` (exceptions and reasons in open-cosmo `POLICY.md`; `openapi.rs` is kept because `/mcp` uses it). Production: `aruaru-server` and `realdata-aruaru-db` deployed (WSL build, glibc <= 2.39, backup, swap, auto-rollback). open-cosmo is not running on the VPS, so nothing to deploy.
 **Verified**: the production admin UI `https://easy-web.tokyo/aruaru-db/` renders (no white screen), `Demo`/`Status` return 200 over Connect (`/…Admin/…`), no old REST calls, `Rebalance` without a token returns 401 (by design). The Tauri admin (`aruaru-db/admin`) builds, starts, and its WebView renders the UI from `localhost:1420` (vite dev; UI in `#root`, no `main.tsx` load error).
 **Open**: (1) the `aruaru-admin` app itself (web admin) was only type-checked with `tsc`; no browser test or deployment (production serves the `web/` demo UI). (2) Production write paths such as a successful `Rebalance` were not exercised (needs the admin token). (3) Unused-code warnings in aruaru-db `admin.rs` (`engine/registry/backups` fields, `replicator` method). (4) open-cosmo `docs/*.md` still contain old `/api/...` text (with notices). (5) The VPS aruaru-db clone is still at `849f082` (1 uncommitted change; do not `git pull`).
-**Pitfalls**: local `F:\runo\repository\*` clones have rewritten history, so never `git pull`/merge there (use a fresh clone or `F:\_work\aruaru-db`). WSL builds need the sibling `RS-JSON` (`F:\_work\RS-JSON`). Never build on the VPS (3.6 GB RAM). Tauri dev `cargo build` points at devUrl (1420), so start vite with `npm run dev` first (or embed with `npx tauri build --debug --no-bundle`). Never print the admin token.
+**Pitfalls**: local `F:\runo\repository\*` clones have rewritten history, so never `git pull`/merge there (use a fresh clone or `F:\_work\aruaru-db`). WSL builds need the sibling `RJSON` (`F:\_work\RJSON`). Never build on the VPS (3.6 GB RAM). Tauri dev `cargo build` points at devUrl (1420), so start vite with `npm run dev` first (or embed with `npx tauri build --debug --no-bundle`). Never print the admin token.
 **Repositories to resume**: `aon-co-jp/aruaru-db` (working copy `F:\_work\aruaru-db`), `aon-co-jp/open-cosmo`, `F:\runo` (index).
 **Paste-ready resume message**:
 > Read "2026-11-15 別アカウントでの再開用メモ(aruaru-db / open-cosmo …)" at the end of `F:\runo\PORTING.md` and resume from the open items (browser test and deployment of the aruaru-admin app, the `admin.rs` unused warnings, open-cosmo docs cleanup). Repositories: aruaru-db (fresh clone) and open-cosmo. No new REST (Connect only). No `git pull` (history was rewritten), no builds on the VPS, never print secrets (admin token etc.). Chat in Japanese only.
@@ -2732,7 +2732,7 @@ Device: moto g53y (`ZY22J7RFND`, adb at `C:\Users\noruk\AppData\Local\Android\Sd
 **未了・要確認**
 1. (解決済み。2026-11-26時点で0.2.30) VPSの`downloads/VERSION`は最新タグと一致。
 2. Android実機の通し試験(別セッション`rest-android`担当)、open-easy-webのAndroidアプリは0.1.0のまま。
-3. VPS `/root/aruaru-db`の`Cargo.lock`に未コミット差分(`rust-json`2行、ビルド由来)。コミットせず整理。
+3. VPS `/root/aruaru-db`の`Cargo.lock`に未コミット差分(`rjson`2行、ビルド由来)。コミットせず整理。
 4. 古いTSF DLL(v0.2.23以前)のクライアントは旧経路が404で変換不可になる。影響の兆候は未確認。
 5. open-gitea/open-redmineの紹介ページ置き場所、open-giteaの`/`が404の件(前節参照)。
 **落とし穴**: 認証層が先に動くため、未認証の`/admin/*`は存在しないパスでも401(404は管理トークン付きでのみ見える)。VPSの古いcloneを信用しない(originを確認)。トークンはSSH標準入力で渡し画面に出さない。VPS上の`cargo build --locked`はlock不一致で失敗しうる。
@@ -2748,7 +2748,7 @@ Device: moto g53y (`ZY22J7RFND`, adb at `C:\Users\noruk\AppData\Local\Android\Sd
 **Open / to verify**
 1. (Resolved; 0.2.30 as of 2026-11-26) VPS `downloads/VERSION` matches the latest tag.
 2. End-to-end Android device test (owned by the `rest-android` session); the open-easy-web Android app is still 0.1.0.
-3. Uncommitted `Cargo.lock` diff in VPS `/root/aruaru-db` (2 `rust-json` lines from the build): do not commit, clean up.
+3. Uncommitted `Cargo.lock` diff in VPS `/root/aruaru-db` (2 `rjson` lines from the build): do not commit, clean up.
 4. Old TSF DLL clients (v0.2.23 or earlier) now get 404 and cannot convert; no sign of real impact found.
 5. Intro page placement for open-gitea/open-redmine, and open-gitea `/` returning 404 (see the previous section).
 **Pitfalls**: the auth layer runs first, so unauthenticated `/admin/*` returns 401 even for nonexistent paths (404 is only visible with the admin token). Do not trust stale VPS clones (check origin). Pass tokens via SSH stdin, never print them. `cargo build --locked` on the VPS can fail on a lock mismatch.
@@ -2792,14 +2792,14 @@ Device: moto g53y (`ZY22J7RFND`, adb at `C:\Users\noruk\AppData\Local\Android\Sd
 ### 日本語
 **到達点(すべてpush済み、本番(VPS)は未反映)**:
 - **ストリーミング(RPoem、`1570371`・`34cb595`)**: server-streaming は `open-runo-connect-{core,server,client}`(旧称 gRPC-web-Connect。`F:\gRPC-web-Connect` は手元にもGitHubにも無い)に既にあり、不足分を追加。`Reply::TryStream`(途中の`Err`を各方式の終端フレームで返す)、`StreamLimits`(既定100万件/1時間、`handle_with`で変更)、切断で資源解放、実TCPの`connect+json` `WatchEvents`試験。実gatewayへ`curl -N`で確認(認証なし=終端エラー、鍵あり=ストリーム、ストリーム専用メソッドを単項で呼ぶと400)。`grpcurl`は未使用(素のgRPCは実HTTP/2試験で確認)。VPSはRPoem gateway稼働の有無・再ビルド要否の確認から。文書は`RPoem/docs/connect-hybrid.md`末尾。`API-POLICY.md`のストリーミング節は別セッションが日英で追記済み(独語・露語は未追記)。
-- **backup-to-discord-by-github(`9066b60`)**: 旧`/api/*` 6本を `POST /bdg.admin.v1.Admin/{ListJobs,GetJob,ListTargets,ListBackups,StartBackup,StartPrune}` へ(RS-JSON上限つき、重複キー400、エラーは`{code,message}`、旧REST文書も廃止)。`/healthz`とGitHub Webhookは例外。統合テスト5件成功。その後の本番反映は別セッションの記録を確認すること。
+- **backup-to-discord-by-github(`9066b60`)**: 旧`/api/*` 6本を `POST /bdg.admin.v1.Admin/{ListJobs,GetJob,ListTargets,ListBackups,StartBackup,StartPrune}` へ(RJSON上限つき、重複キー400、エラーは`{code,message}`、旧REST文書も廃止)。`/healthz`とGitHub Webhookは例外。統合テスト5件成功。その後の本番反映は別セッションの記録を確認すること。
 - **open-cg-cad(`68aa70e`)**: 旧`/v1/*` 12本を `POST /open_cg_cad.v1.Cad/<Method>`(Generate・GenerateDxf・UploadDrawing・ListDrawings・GetDrawing・AnalyzeDrawing・RedesignDrawing・MergeDrawings・GithubRead・GithubCommit・VpsRead・VpsWrite)へ。GETだった図面取得・VPS読み込みは本文`{id}`・`{path}`に。画面`index.html`も更新、`api_docs.rs`(REST文書)は削除。`curl`で旧経路404・重複キー400・未存在404を確認。**未確認**: `Generate`の正常系200(建物種別は小文字`house`等)、ブラウザ操作、VPS反映、画面の共有ログイン表示が呼ぶ open-english の `GET v1/auth/session` がConnect化後も通るか。
 - **e-gov(`6301a9b`)**: 掲示板の`POST /board/post`(フォーム→303)を `POST /e_gov.v1.Board/AddPost`(JSON、16KiB上限)へ。ページのフォームは`fetch`化(JS無効では投稿不可)。`curl`で正常200/不明カテゴリ・重複キー・20KB超400/旧経路404、ページ出力を確認。**未確認**: ブラウザ目視、VPS反映。`/webhook/line`・`/healthz`は例外。
 - **自前APIが0本(すべて例外、記録のみ)**: aon.tokyo(`d760c3d`)・karu-tokyo(`7b2e348`)・audiocafe-tokyo-rust(`7a7f7c6`)・runo.tokyo(`8631850`)。
-- **方針の遵守チェック**: 手元チェックアウトの粗い一覧(REST風ルート数と`serde_json`だけで読む箇所)を作った(作業用メモ、リポジトリ外)。正確な数は`version-control`の巡回結果を使う。RS-JSON未使用の候補: RS-Guard・open-fudousan・open-mqa-dsd・pdf-r2l系・rs-kokoro-ja・rsa-rs・runo-scanner(未対応、コード変更なし)。
+- **方針の遵守チェック**: 手元チェックアウトの粗い一覧(REST風ルート数と`serde_json`だけで読む箇所)を作った(作業用メモ、リポジトリ外)。正確な数は`version-control`の巡回結果を使う。RJSON未使用の候補: RS-Guard・open-fudousan・open-mqa-dsd・pdf-r2l系・rs-kokoro-ja・rsa-rs・runo-scanner(未対応、コード変更なし)。
 
 **未了**: (1)上記の本番反映と通し確認(bdg・open-cg-cad・e-gov・RPoemストリーミング)。(2)GitHubに`atr-sonic`・`open-easy-web-app`が見つからない(非公開か別名か要確認)。(3)open-cg-cad の open-english 認証セッション呼び出しの修正要否。(4)`API-POLICY.md`の独語・露語(ストリーミング節)。(5)ほかの担当(open-cosmo・aruaru-db・RPoem・gitea/redmine)の状況は別の再開メモを参照。
-**落とし穴**: 各リポジトリの更新は`git fetch`+`git merge --ff-only`で追従し、`git pull`しない(履歴を書き換えたリポジトリがある)。e-gov・karu-tokyo・audiocafe-tokyo-rust の作業用cloneは一時フォルダ(消えている)なので新規cloneする。Windowsでcargoは`%USERPROFILE%\.cargo\bin`をPATHへ。RS-JSONは兄弟パス`../RS-JSON`(open-cg-cad・bdgはpath依存)。PowerShell 5.1で日本語を書かない(PythonかEdit)。秘密は画面・コミットに出さない。
+**落とし穴**: 各リポジトリの更新は`git fetch`+`git merge --ff-only`で追従し、`git pull`しない(履歴を書き換えたリポジトリがある)。e-gov・karu-tokyo・audiocafe-tokyo-rust の作業用cloneは一時フォルダ(消えている)なので新規cloneする。Windowsでcargoは`%USERPROFILE%\.cargo\bin`をPATHへ。RJSONは兄弟パス`../RJSON`(open-cg-cad・bdgはpath依存)。PowerShell 5.1で日本語を書かない(PythonかEdit)。秘密は画面・コミットに出さない。
 
 **そのまま貼り付ける再開用メッセージ**:
 > `F:\runo\PORTING.md` 末尾の「2026-11-15 別アカウントでの再開用メモ(REST全廃の仕上げ: ストリーミング・bdg・open-cg-cad・e-gov)」を読み、未了から再開してください。リポジトリ: `RPoem`(ストリーミング、VPS反映の要否)・`backup-to-discord-by-github`・`open-cg-cad`(`Generate`正常系・ブラウザ・open-english認証呼び出し)・`e-gov`(新規clone、ブラウザ確認)・`runo`(本リポジトリ、索引のみ)。新しいRESTは作らない(Connectのみ)、`git pull`しない(`git fetch`+`--ff-only`)、VPSでビルドしない(WSLでビルド→scp→バックアップ→入れ替え→確認)、秘密を出さない、チャットは日本語のみ。
@@ -2807,14 +2807,14 @@ Device: moto g53y (`ZY22J7RFND`, adb at `C:\Users\noruk\AppData\Local\Android\Sd
 ### English
 **Where things stand (all pushed; production VPS not updated)**:
 - **Streaming (RPoem, `1570371`, `34cb595`)**: server-streaming already existed in `open-runo-connect-{core,server,client}` (formerly "gRPC-web-Connect"; `F:\gRPC-web-Connect` exists neither locally nor on GitHub). Added `Reply::TryStream` (a mid-stream `Err` ends every protocol with its terminal frame), `StreamLimits` (default 1M messages / 1 h, change via `handle_with`), resource release on disconnect, and a real-TCP `connect+json` `WatchEvents` test. Checked against a running gateway with `curl -N` (no auth = terminal error frame, key = stream, calling a streaming method as unary = 400). `grpcurl` was not used (plain gRPC is covered by the real HTTP/2 test). For the VPS, first check whether the RPoem gateway runs there and whether a rebuild is needed. Docs: end of `RPoem/docs/connect-hybrid.md`. The streaming section of `API-POLICY.md` was added (JA/EN) by another session; German/Russian are missing.
-- **backup-to-discord-by-github (`9066b60`)**: the 6 old `/api/*` routes became `POST /bdg.admin.v1.Admin/{ListJobs,GetJob,ListTargets,ListBackups,StartBackup,StartPrune}` (RS-JSON limits, duplicate keys rejected, errors as `{code,message}`, REST docs removed). `/healthz` and the GitHub webhook are exceptions. 5 integration tests pass. Check other sessions' notes for the later production deploy.
+- **backup-to-discord-by-github (`9066b60`)**: the 6 old `/api/*` routes became `POST /bdg.admin.v1.Admin/{ListJobs,GetJob,ListTargets,ListBackups,StartBackup,StartPrune}` (RJSON limits, duplicate keys rejected, errors as `{code,message}`, REST docs removed). `/healthz` and the GitHub webhook are exceptions. 5 integration tests pass. Check other sessions' notes for the later production deploy.
 - **open-cg-cad (`68aa70e`)**: the 12 old `/v1/*` routes became `POST /open_cg_cad.v1.Cad/<Method>` (Generate, GenerateDxf, UploadDrawing, ListDrawings, GetDrawing, AnalyzeDrawing, RedesignDrawing, MergeDrawings, GithubRead, GithubCommit, VpsRead, VpsWrite). The former GETs now take `{id}` / `{path}` in the body; `index.html` updated; `api_docs.rs` (REST docs) removed. Checked with `curl`: old routes 404, duplicate key 400, missing id 404. **Not verified**: the `Generate` success path (200; building types are lowercase such as `house`), browser use, VPS deploy, and whether the page's shared-login call to open-english `GET v1/auth/session` still works after open-english moved to Connect.
 - **e-gov (`6301a9b`)**: the board's `POST /board/post` (form → 303) became `POST /e_gov.v1.Board/AddPost` (JSON, 16 KiB cap); the form now uses `fetch` (posting needs JS). Checked with `curl` (success 200; unknown category, duplicate key, >20 KB = 400; old route 404; page output). **Not verified**: visual check in a browser, VPS deploy. `/webhook/line` and `/healthz` are exceptions.
 - **No own API (all exceptions; docs only)**: aon.tokyo (`d760c3d`), karu-tokyo (`7b2e348`), audiocafe-tokyo-rust (`7a7f7c6`), runo.tokyo (`8631850`).
-- **Compliance scan**: a rough list from local checkouts (REST-like routes, `serde_json`-only readers) was made (a working note outside the repository). Use the `version-control` scan for exact numbers. Candidates without RS-JSON: RS-Guard, open-fudousan, open-mqa-dsd, pdf-r2l family, rs-kokoro-ja, rsa-rs, runo-scanner (not changed).
+- **Compliance scan**: a rough list from local checkouts (REST-like routes, `serde_json`-only readers) was made (a working note outside the repository). Use the `version-control` scan for exact numbers. Candidates without RJSON: RS-Guard, open-fudousan, open-mqa-dsd, pdf-r2l family, rs-kokoro-ja, rsa-rs, runo-scanner (not changed).
 
 **Open**: (1) deploy and end-to-end checks of the above (bdg, open-cg-cad, e-gov, RPoem streaming). (2) `atr-sonic` and `open-easy-web-app` were not found on GitHub (private or renamed?). (3) whether open-cg-cad's call to open-english's session endpoint needs fixing. (4) German/Russian text for the streaming section of `API-POLICY.md`. (5) For open-cosmo, aruaru-db, RPoem and gitea/redmine see the other resume memos.
-**Pitfalls**: update repos with `git fetch` + `git merge --ff-only`, never `git pull` (some histories were rewritten). The scratch clones of e-gov, karu-tokyo and audiocafe-tokyo-rust were temporary and are gone; clone fresh. On Windows put `%USERPROFILE%\.cargo\bin` on PATH. RS-JSON is a sibling path dependency (`../RS-JSON`) for open-cg-cad and bdg. Do not write Japanese with PowerShell 5.1 (use Python or Edit). Never print secrets.
+**Pitfalls**: update repos with `git fetch` + `git merge --ff-only`, never `git pull` (some histories were rewritten). The scratch clones of e-gov, karu-tokyo and audiocafe-tokyo-rust were temporary and are gone; clone fresh. On Windows put `%USERPROFILE%\.cargo\bin` on PATH. RJSON is a sibling path dependency (`../RJSON`) for open-cg-cad and bdg. Do not write Japanese with PowerShell 5.1 (use Python or Edit). Never print secrets.
 
 **Paste-ready resume message**:
 > Read "2026-11-15 別アカウントでの再開用メモ(REST全廃の仕上げ: ストリーミング・bdg・open-cg-cad・e-gov)" at the end of `F:\runo\PORTING.md` and resume from the open items. Repositories: `RPoem` (streaming; is a VPS update needed?), `backup-to-discord-by-github`, `open-cg-cad` (`Generate` success path, browser, the open-english session call), `e-gov` (fresh clone, browser check) and `runo` (this index repo). Build no new REST (Connect only), never `git pull` (use `git fetch` + `--ff-only`), never build on the VPS (WSL build -> scp -> backup -> swap -> verify), never print secrets, chat in Japanese only.
@@ -2972,7 +2972,7 @@ eleasebundle\msi\`, or run `cargo tauri build` in `src-tauri` if missing) as adm
 
 ## 2026-11-17 version-control通知14件の依存更新・VPS反映 / Dependency updates for the 14 version-control items
 
-**日本語**: (1) 脆弱性: open-gitea `253de21`・open-redmine `13773b7`(h2・quinn-proto・rustls・libz-sys・webpki-roots等、cargo audit 0)、aruaru-llm `d76b692`(古い`Cargo.lock`に未使用の`rust-bert`/`tch`/`zip`/`protobuf`/`zstd-safe`が残っていただけ。再生成で消え、quinn-udp・tokio・rustixを更新、テスト190件成功・audit 0)。(2) メジャー更新: RS-Blog `a8497f5`・RS-EC `a17163c`(rand 0.10・sha2 0.11、`rng()`/`random_range`/`RngExt`、ハッシュは小文字16進のまま)、audiocafe-tokyo-rust `a34b859`(reqwest 0.13は機能名`rustls-tls`→`rustls`、html-escape 0.3)。**見送り**: aruaru-IMEの`windows-core` 0.100(`windows`クレートが0.62.2で追従しておらず、上げると型が二重になる)。(3) VPS: RS-Blog・RS-EC・open-redmine(demo含む)・audiocafe-tokyo-rustを再ビルド・再起動し、各`/healthz`または`/`が200。旧バイナリは`*.before-deps-20261117`(RS-Blog・RS-EC・open-redmine)。audiocafe-tokyo-rustは旧バイナリ無し(戻すなら旧コミットから再ビルド)。RUNO・aruaru-IME・open-cuda・rs-sync・open-redmineは`git pull --ff-only`で追従(再ビルドなし)。**`atr-base`・`atr-sonic`は別リポジトリではなくaudiocafe-tokyo-rustの作業用クローン**(VPSの`/root/repository/`、依存は更新済み、atr-sonicはsonic-rs書き換えの途中ブランチ)。**open-gitea**のVPS側分岐は、VPSの26コミットがすべてoriginと同内容(履歴書き換えの影響)だったため`git reset --mixed origin/main`で履歴だけ揃えた(旧状態は`backup-before-realign-20261117`ブランチ、作業ツリーはそのまま=`static/`をディスクから配信しているため上書きしない)。**未了**: aruaru-llmのVPSクローンは17遅れ・未コミットの`Cargo.lock`とデータあり(pullしていない・再配備なし)、open-giteaのVPS作業ツリーはoriginと差(再ビルド+wasm配備のときに整える)、audiocafe-tokyo-rustのVPS `Cargo.lock`は環境差(`../RS-JSON`)で毎回差が出る。version-controlの走査はロックファイルの古い記載を拾うので、再生成してから判断する。
+**日本語**: (1) 脆弱性: open-gitea `253de21`・open-redmine `13773b7`(h2・quinn-proto・rustls・libz-sys・webpki-roots等、cargo audit 0)、aruaru-llm `d76b692`(古い`Cargo.lock`に未使用の`rust-bert`/`tch`/`zip`/`protobuf`/`zstd-safe`が残っていただけ。再生成で消え、quinn-udp・tokio・rustixを更新、テスト190件成功・audit 0)。(2) メジャー更新: RS-Blog `a8497f5`・RS-EC `a17163c`(rand 0.10・sha2 0.11、`rng()`/`random_range`/`RngExt`、ハッシュは小文字16進のまま)、audiocafe-tokyo-rust `a34b859`(reqwest 0.13は機能名`rustls-tls`→`rustls`、html-escape 0.3)。**見送り**: aruaru-IMEの`windows-core` 0.100(`windows`クレートが0.62.2で追従しておらず、上げると型が二重になる)。(3) VPS: RS-Blog・RS-EC・open-redmine(demo含む)・audiocafe-tokyo-rustを再ビルド・再起動し、各`/healthz`または`/`が200。旧バイナリは`*.before-deps-20261117`(RS-Blog・RS-EC・open-redmine)。audiocafe-tokyo-rustは旧バイナリ無し(戻すなら旧コミットから再ビルド)。RUNO・aruaru-IME・open-cuda・rs-sync・open-redmineは`git pull --ff-only`で追従(再ビルドなし)。**`atr-base`・`atr-sonic`は別リポジトリではなくaudiocafe-tokyo-rustの作業用クローン**(VPSの`/root/repository/`、依存は更新済み、atr-sonicはsonic-rs書き換えの途中ブランチ)。**open-gitea**のVPS側分岐は、VPSの26コミットがすべてoriginと同内容(履歴書き換えの影響)だったため`git reset --mixed origin/main`で履歴だけ揃えた(旧状態は`backup-before-realign-20261117`ブランチ、作業ツリーはそのまま=`static/`をディスクから配信しているため上書きしない)。**未了**: aruaru-llmのVPSクローンは17遅れ・未コミットの`Cargo.lock`とデータあり(pullしていない・再配備なし)、open-giteaのVPS作業ツリーはoriginと差(再ビルド+wasm配備のときに整える)、audiocafe-tokyo-rustのVPS `Cargo.lock`は環境差(`../RJSON`)で毎回差が出る。version-controlの走査はロックファイルの古い記載を拾うので、再生成してから判断する。
 **English**: Vulnerabilities fixed (open-gitea, open-redmine; aruaru-llm's four were stale `Cargo.lock` entries of unused `rust-bert`/`tch`, gone after regeneration). Majors done: rand 0.10 / sha2 0.11 (RS-Blog, RS-EC), reqwest 0.13 (feature `rustls`) / html-escape 0.3 (audiocafe-tokyo-rust). Skipped: `windows-core` 0.100 in aruaru-IME (the `windows` crate is still 0.62.2). VPS: RS-Blog, RS-EC, open-redmine (+demo) and audiocafe-tokyo-rust rebuilt and restarted, all healthy; old binaries kept as `*.before-deps-20261117` except audiocafe-tokyo-rust. `atr-base`/`atr-sonic` are working clones of audiocafe-tokyo-rust, not separate repos. open-gitea's VPS history was realigned (`reset --mixed`, backup branch kept, working tree untouched because `static/` is served from disk). Open: aruaru-llm VPS clone is 17 behind with local changes, open-gitea VPS working tree differs from origin until the next rebuild + wasm deploy.
 
 
@@ -3159,7 +3159,7 @@ eleasebundle\msi\`, or run `cargo tauri build` in `src-tauri` if missing) as adm
 
 **再開するリポジトリ**: `F:\runo`(索引)・`F:\RPoem`・`F:\open-cosmo`・`F:\open-web-server`・`aruaru-db`(手元cloneなし。`git clone https://github.com/aon-co-jp/aruaru-db`)。
 **貼り付け用の再開用メッセージ**:
-> `F:\runo\PORTING.md` 末尾「2026-11-17 別アカウントでの再開用メモ(open-cosmo・RPoem・aruaru-db のREST全廃の仕上げ)」を読み、未了(open-cosmo本体の本番起動の判断、`openapi.rs`の旧記述整理、`Ledger`を動かす環境の`OPEN_RUNO_API_KEY`確認)から再開してください。対象は runo・RPoem・open-cosmo・open-web-server・aruaru-db のみ。REST は新設せず Connect/gRPC(例外=ACME・OAuth・第三者Webhook・ヘルスチェック・静的・OTLP・SCIM)。JSON は RS-JSON。履歴を書き換えたリポジトリでは `git pull` せず `git fetch` で確認、未コミットは触らない。VPSは `ssh conoha`(前面は open-web-server、ビルドは `cargo build -j2` か WSL でビルドして scp)。秘密は `F:\` 直下の txt から読み、画面・コミットに出さない。チャットは日本語のみ。
+> `F:\runo\PORTING.md` 末尾「2026-11-17 別アカウントでの再開用メモ(open-cosmo・RPoem・aruaru-db のREST全廃の仕上げ)」を読み、未了(open-cosmo本体の本番起動の判断、`openapi.rs`の旧記述整理、`Ledger`を動かす環境の`OPEN_RUNO_API_KEY`確認)から再開してください。対象は runo・RPoem・open-cosmo・open-web-server・aruaru-db のみ。REST は新設せず Connect/gRPC(例外=ACME・OAuth・第三者Webhook・ヘルスチェック・静的・OTLP・SCIM)。JSON は RJSON。履歴を書き換えたリポジトリでは `git pull` せず `git fetch` で確認、未コミットは触らない。VPSは `ssh conoha`(前面は open-web-server、ビルドは `cargo build -j2` か WSL でビルドして scp)。秘密は `F:\` 直下の txt から読み、画面・コミットに出さない。チャットは日本語のみ。
 
 ### English
 - **Status**: all three repositories have 0 own REST routes (exceptions only).
@@ -3174,7 +3174,7 @@ eleasebundle\msi\`, or run `cargo tauri build` in `src-tauri` if missing) as adm
 
 **Repositories to resume**: `F:\runo` (index), `F:\RPoem`, `F:\open-cosmo`, `F:\open-web-server`, `aruaru-db` (no local clone: `git clone https://github.com/aon-co-jp/aruaru-db`).
 **Paste-ready resume message**:
-> Read "2026-11-17 別アカウントでの再開用メモ(open-cosmo・RPoem・aruaru-db のREST全廃の仕上げ)" at the end of `F:\runo\PORTING.md` and resume from the open items (whether to run open-cosmo in production, tidying the old descriptions in `openapi.rs`, confirming `OPEN_RUNO_API_KEY` wherever a `Ledger` runs). Scope: runo, RPoem, open-cosmo, open-web-server, aruaru-db only. Add no new REST; use Connect/gRPC (exceptions: ACME, OAuth, third-party webhooks, health checks, static files, OTLP, SCIM). JSON via RS-JSON. In repositories whose history was rewritten never `git pull` (use `git fetch` and check); leave uncommitted changes alone. The VPS is `ssh conoha` (the front server is open-web-server; build with `cargo build -j2` or build in WSL and scp). Read secrets from txt files at the root of `F:\`, never print them or commit them. Chat in Japanese only.
+> Read "2026-11-17 別アカウントでの再開用メモ(open-cosmo・RPoem・aruaru-db のREST全廃の仕上げ)" at the end of `F:\runo\PORTING.md` and resume from the open items (whether to run open-cosmo in production, tidying the old descriptions in `openapi.rs`, confirming `OPEN_RUNO_API_KEY` wherever a `Ledger` runs). Scope: runo, RPoem, open-cosmo, open-web-server, aruaru-db only. Add no new REST; use Connect/gRPC (exceptions: ACME, OAuth, third-party webhooks, health checks, static files, OTLP, SCIM). JSON via RJSON. In repositories whose history was rewritten never `git pull` (use `git fetch` and check); leave uncommitted changes alone. The VPS is `ssh conoha` (the front server is open-web-server; build with `cargo build -j2` or build in WSL and scp). Read secrets from txt files at the root of `F:\`, never print them or commit them. Chat in Japanese only.
 
 ## 2026-11-17 再開用メモ: version-control通知の依存更新と本番ログイン後の確認(RS-Blog・RS-EC・karu.tokyo) / Resume memo: dependency updates and authenticated production checks
 
@@ -3367,13 +3367,13 @@ Of the 18 notified repositories, only **safe clone fast-forwards** were processe
 - **対象リポジトリ**: `F:\runo`(本リポジトリ)・`aruaru-llm`(新規clone)・`version-control`・`aruaru-jobs`・`realdata.pro`・`open-backup`・`e-gov`・`360-speaker`・`open-cg-cad`・`audiocafe-tokyo`・`audiocafe-tokyo-rust`・`maid-cafe-english`。
 - **完了(push済み)**: 上記の呼び出し側を `POST /aruaru_llm.v1.Llm/<Method>` へ移行。aruaru-llm `connect-migration` は main へマージ(`2cb6262`)し本番VPSへ反映(初回は起動待ち不足で自動ロールバック→待ちを120秒に延ばして成功)。aruaru-jobs の自前RESTも `aruaru_jobs.v1.Jobs/Search` へ。version-control の `--pr`/`--push` は実GitHubで往復確認、`gh pr create` に `--repo` を追加。
 - **未了・未確認**: (1) aruaru-llm の Generate が遅い件。VPS(4コア)で16トークンが120秒超。手元WSLでは初回が200秒でタイムアウトしたが、その後の2トークンは464msで完了しており、**遅さは初回/ウォームアップや裏の折りたたみ処理との競合が疑わしく、原因は未特定**。行列積は `open-cpu` のSIMD経路を通っており、KVキャッシュもある(コード確認済み)。要約の `llm_timeout_secs=45` が間に合うかは未確認。(2) VPSのversion-control上での本物の `gh pr create`。(3) aruaru-jobs画面のブラウザ確認。(4) 旧 maid-cafe-english アプリの自己更新。(5) 作業用の `F:\_work\llm-callers`・`F:\_work\chk`・`F:\_work\llm-cm` は未削除(llm-cmは origin より3遅れ・`Cargo.lock`未コミット差分あり、pullする前に確認)。
-- **注意**: WSLはprivate GitHubに届かない(Windowsの`gh`を呼ぶラッパーで回避)。兄弟リポジトリ(RS-JSON・RPoem・open-cpu・open-cuda等)が隣に必要。モデルは `F:\aruaru-llm\models`(リポジトリ外)。
+- **注意**: WSLはprivate GitHubに届かない(Windowsの`gh`を呼ぶラッパーで回避)。兄弟リポジトリ(RJSON・RPoem・open-cpu・open-cuda等)が隣に必要。モデルは `F:\aruaru-llm\models`(リポジトリ外)。
 
 ### English
 - **Repos**: `F:\runo`, `aruaru-llm` (fresh clone), `version-control`, `aruaru-jobs`, `realdata.pro`, `open-backup`, `e-gov`, `360-speaker`, `open-cg-cad`, `audiocafe-tokyo`, `audiocafe-tokyo-rust`, `maid-cafe-english`.
 - **Done (pushed)**: all callers moved to `POST /aruaru_llm.v1.Llm/<Method>`; aruaru-llm `connect-migration` merged to main (`2cb6262`) and deployed to the VPS (first attempt auto-rolled back because the warmup wait was too short; succeeded with a 120 s wait). aruaru-jobs' own REST moved to `aruaru_jobs.v1.Jobs/Search`. version-control `--pr`/`--push` round-tripped against real GitHub; `gh pr create` now passes `--repo`.
 - **Open / unverified**: (1) Slow Generate: on the 4-core VPS 16 tokens took >120 s. Locally in WSL the first call timed out at 200 s, but a later 2-token call finished in 464 ms, so **the slowness looks like first-call/warmup or contention with the background fold; root cause not identified**. The matmul does use open-cpu SIMD and a KV cache exists (code checked). Whether the 45 s `llm_timeout_secs` summary now fits is unverified. (2) A real `gh pr create` from the VPS-side version-control. (3) Browser check of the aruaru-jobs UI. (4) Self-update of old maid-cafe-english apps. (5) Scratch clones `F:\_work\llm-callers`, `F:\_work\chk`, `F:\_work\llm-cm` not deleted (llm-cm is 3 behind origin with an uncommitted `Cargo.lock`; check before pulling).
-- **Pitfalls**: WSL cannot reach private GitHub (use a wrapper calling Windows `gh`). Sibling repos (RS-JSON, RPoem, open-cpu, open-cuda, …) must sit next to the clone. Models live in `F:\aruaru-llm\models` (outside the repo).
+- **Pitfalls**: WSL cannot reach private GitHub (use a wrapper calling Windows `gh`). Sibling repos (RJSON, RPoem, open-cpu, open-cuda, …) must sit next to the clone. Models live in `F:\aruaru-llm\models` (outside the repo).
 
 ### 再開用メッセージ / Resume message
 > aruaru-llm の呼び出し側Connect化の続きです。`F:\runo` の PORTING.md 末尾「2026-11-18 aruaru-llm 呼び出し側…」を読み、(1) Generate が遅い原因(初回/ウォームアップ・裏の折りたたみとの競合)を VPS で2回目以降の所要時間を測って特定、(2) 要約が `llm_timeout_secs=45` に収まるか確認、(3) 未了の確認項目を順に実施してください。llm-cm は pull 前に差分を確認すること。
@@ -3532,15 +3532,15 @@ uno`, `open-cuda`, `aruaru-llm`.
 - Open (in this order): (1) check the auto install on a machine with a different GPU, (2) build and test the installer, (3) check whether open-directx has a standalone release, (4) check on a real Android device, (5) bring the `/demo` pages into each product's own repository (today they exist only on the VPS).
 - Rules: no new REST (Connect only), never print secrets, say "done" only after checking on a real system.
 
-## 2026-11-19 方針: Node.js・REST API を使わない / JSONはRS-JSONだけ(日本語)
-- **やること**: Node.js と REST API をやめます。JSONは `RS-JSON` だけで読み書きし、ほかのJSON部品(`serde_json`・`nlohmann` など)と**二重に使いません**。
+## 2026-11-19 方針: Node.js・REST API を使わない / JSONはRJSONだけ(日本語)
+- **やること**: Node.js と REST API をやめます。JSONは `RJSON` だけで読み書きし、ほかのJSON部品(`serde_json`・`nlohmann` など)と**二重に使いません**。
 - **済んだこと**: `whisper.cpp` の fork(`aon-co-jp/whisper.cpp`)から Node.js アドオン `examples/addon.node` と専用CIを消しました。洗い出しの結果は [`NODEJS-REMAINING-20261119.md`](NODEJS-REMAINING-20261119.md)。
 - **まだのこと**: (1)置き換えられるもの(`open-upstream-watch` の試験、`Reaxt/clients/js`、`2Poem` の例)、(2)JSONの二重使用の洗い出し、(3)Node.jsが必須のもの(VS Code拡張、Tauriの画面ビルド)は、やめてよいか本人の判断待ち、(4)`whisper.cpp` の `examples/server`(REST+nlohmann)。
 - **VPS**: `whisper.cpp` のVPSのクローンは2コミット遅れのまま(未更新)。
 
 
 ### English (simple words, easy to read)
-- **What we do**: We stop using Node.js and REST APIs. We read and write JSON with `RS-JSON` only. We do **not** use two JSON tools at the same time (for example `serde_json` or `nlohmann` together with RS-JSON).
+- **What we do**: We stop using Node.js and REST APIs. We read and write JSON with `RJSON` only. We do **not** use two JSON tools at the same time (for example `serde_json` or `nlohmann` together with RJSON).
 - **What is done**: In our copy of `whisper.cpp` (`aon-co-jp/whisper.cpp`), we deleted the Node.js add-on `examples/addon.node` and the tests that only ran it. The full list is in [`NODEJS-REMAINING-20261119.md`](NODEJS-REMAINING-20261119.md).
 - **What is not done yet**: (1) things we can replace now (the `open-upstream-watch` test, `Reaxt/clients/js`, the `2Poem` example); (2) finding places that use two JSON tools; (3) things that really need Node.js (VS Code extensions, Tauri screen builds) - we wait for the owner to decide; (4) `examples/server` in `whisper.cpp` (REST + nlohmann).
 - **VPS**: the VPS copy of `whisper.cpp` is still 2 commits behind (not updated).
@@ -4165,7 +4165,7 @@ We always build the four **together**. Done: a Reaxt server can join the front d
   - iPhone(iOS): 実機用(`aarch64-apple-ios`)とシミュレーター用(`aarch64-apple-ios-sim`)のビルド。
   - Android(NDK): `aarch64-linux-android`のビルド。
 - つまり、**Macでの動作(Python経由の実呼び出し)とiPhone向けのビルドが、CIで確認できました**。Androidはスマホの実機試験も成功済みです。iPhoneの実機・Macの実機での目視確認は、実機が無いのでできていません。
-- CIがつまずいた理由と直し方: RPoReaは兄弟のリポジトリを相対パスで使うので、CIでも`Reaxt`・`RPoem`・`RS-JSON`・`open-web-server`・`RS-SmartTCP`・`open-raid-z`・`open-cpu`・`open-cuda`・`open-directx`を同じ親フォルダーへ取得します(`working-directory: RPoRea`)。新しい兄弟リポジトリを使うようになったら、`ci.yml`に足してください。
+- CIがつまずいた理由と直し方: RPoReaは兄弟のリポジトリを相対パスで使うので、CIでも`Reaxt`・`RPoem`・`RJSON`・`open-web-server`・`RS-SmartTCP`・`open-raid-z`・`open-cpu`・`open-cuda`・`open-directx`を同じ親フォルダーへ取得します(`working-directory: RPoRea`)。新しい兄弟リポジトリを使うようになったら、`ci.yml`に足してください。
 - **まだ**: クラウドの定期実行(先にGitHubをClaudeにつなぐ)。iPhone・Macの実機での確認。
 
 ### English (natural, plain wording)
@@ -4174,7 +4174,7 @@ We always build the four **together**. Done: a Reaxt server can join the front d
   - iPhone (iOS): builds for devices (`aarch64-apple-ios`) and the simulator (`aarch64-apple-ios-sim`).
   - Android (NDK): a build for `aarch64-linux-android`.
 - So **running on a Mac (a real call through Python) and building for iPhone are now confirmed in CI**. Android also passed the real-phone test. We have not checked by eye on a real iPhone or a real Mac, because we have no such devices.
-- Why CI tripped, and the fix: RPoRea uses sibling repositories through relative paths, so CI also checks out `Reaxt`, `RPoem`, `RS-JSON`, `open-web-server`, `RS-SmartTCP`, `open-raid-z`, `open-cpu`, `open-cuda` and `open-directx` into the same parent folder (`working-directory: RPoRea`). If RPoRea starts using another sibling repository, add it to `ci.yml`.
+- Why CI tripped, and the fix: RPoRea uses sibling repositories through relative paths, so CI also checks out `Reaxt`, `RPoem`, `RJSON`, `open-web-server`, `RS-SmartTCP`, `open-raid-z`, `open-cpu`, `open-cuda` and `open-directx` into the same parent folder (`working-directory: RPoRea`). If RPoRea starts using another sibling repository, add it to `ci.yml`.
 - **Still open**: scheduled cloud runs (first connect GitHub to Claude), and real-device checks on iPhone and Mac.
 
 ## 2026-11-20 追記: 古くなっていた未了2件を閉じた / Two stale open items closed
@@ -4681,7 +4681,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 - 4姉妹: `RPoem`、`open-cosmo`、`Reaxt`、`RPoRea`。姉妹: `RMojo`、`RTypeScript`、`RJavaScript`、`RNode.js`
 - AI・計算: `aruaru-llm`、`open-cuda`、`open-cpu`、`open-directx`、`rs-whisper`
 - 会話・入力: `open-tv-chat`、`open-LiveKit`、`aruaru-IME`
-- 基盤・運用: `open-web-server`、`open-easy-web`、`RS-JSON`、`version-control`、`runo`(この索引)、`2FastAPI`、`RFastAPI`
+- 基盤・運用: `open-web-server`、`open-easy-web`、`RJSON`、`version-control`、`runo`(この索引)、`2FastAPI`、`RFastAPI`
 
 **この日の到達点**: 4姉妹のCIは成功。`open-tv-chat` の翻訳モデルMADLAD-400 3B(q4k、1.65GB、`F:\_work\models\madlad400-3b-mt-q4k`)をダウンロードし、WSL(`~/mt/candle`のquantized-t5例を改造、環境変数`MT_TOKENIZER`)でCPU実行に成功。ja→enは自然(「It's a very nice day today. Can we go for a walk together?」)、en→jaは前半を落とした。速度は約1.4語/秒、1回約37秒(読み込み込み、メモリ約4.8GB)で、**リアルタイムには遅い**。
 **未了(この順)**: (1)`rs-whisper-transcribe`(引数にモデルと音声を渡す。例は `F:\_work\whisper.cpp\samples\jfk.wav`、`ggml-tiny.bin`)で文字起こし→MADLADで翻訳する通し計測、(2)結果を `open-tv-chat` の文書(日本語)へ記録し、古い「ダウンロード許可待ち」の行を直す、(3)Mac・iPhone実機確認(実機なし)、(4)aruaru-IME v0.2.30のexeインストール試験。
@@ -4693,7 +4693,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 - Four sisters: `RPoem`, `open-cosmo`, `Reaxt`, `RPoRea`; related: `RMojo`, `RTypeScript`, `RJavaScript`, `RNode.js`
 - AI/compute: `aruaru-llm`, `open-cuda`, `open-cpu`, `open-directx`, `rs-whisper`
 - Chat/input: `open-tv-chat`, `open-LiveKit`, `aruaru-IME`
-- Infrastructure: `open-web-server`, `open-easy-web`, `RS-JSON`, `version-control`, `runo` (this index), `2FastAPI`, `RFastAPI`
+- Infrastructure: `open-web-server`, `open-easy-web`, `RJSON`, `version-control`, `runo` (this index), `2FastAPI`, `RFastAPI`
 
 **Reached today**: CI of the four sisters is green. For `open-tv-chat`, MADLAD-400 3B (q4k, 1.65 GB, `F:\_work\models\madlad400-3b-mt-q4k`) was downloaded and runs on CPU in WSL (candle's quantized-t5 example, patched with env `MT_TOKENIZER`, in `~/mt/candle`). ja-to-en reads naturally; en-to-ja dropped the first sentence. Speed is about 1.4 tokens/s and about 37 s per call including loading (about 4.8 GB RAM): **too slow for real time**.
 **Open (in order)**: (1) an end-to-end measurement: `rs-whisper-transcribe` (pass model and audio; sample `F:\_work\whisper.cpp\samples\jfk.wav`, `ggml-tiny.bin`) then MADLAD; (2) record the result in `open-tv-chat` docs (Japanese) and fix the stale "waiting for download permission" line; (3) real Mac/iPhone checks (no devices); (4) install test of the aruaru-IME v0.2.30 exe.
@@ -7230,9 +7230,9 @@ English: `strip`/`lstrip`/`rstrip` now also remove U+001C..U+001F as Python does
 
 ## 2026-12-03 監査の自動化と依存修正(第2弾) / Audit automation and dependency fixes, step 2
 
-**日本語**: 主要8リポジトリ(RPoem・open-cosmo・Reaxt・open-web-server・open-easy-web・aruaru-llm・open-runo・RS-JSON)に毎日の `cargo audit` を追加。依存更新は open-runo(試験400件成功)・open-english(111件)・Reaxt(147件、監査の脆弱性0)・aruaru-llm(198件、監査の脆弱性0)を push。**未了**: open-runo は版の指定の変更が要る指摘が残り、open-media は Linux ビルドに同梱 ffmpeg が無いため未確認、open-aruaru はビルドに DB 設定が要り未確認。本番バイナリは入れ替えていません。
+**日本語**: 主要8リポジトリ(RPoem・open-cosmo・Reaxt・open-web-server・open-easy-web・aruaru-llm・open-runo・RJSON)に毎日の `cargo audit` を追加。依存更新は open-runo(試験400件成功)・open-english(111件)・Reaxt(147件、監査の脆弱性0)・aruaru-llm(198件、監査の脆弱性0)を push。**未了**: open-runo は版の指定の変更が要る指摘が残り、open-media は Linux ビルドに同梱 ffmpeg が無いため未確認、open-aruaru はビルドに DB 設定が要り未確認。本番バイナリは入れ替えていません。
 
-**English**: Added a daily `cargo audit` to eight main repositories (RPoem, open-cosmo, Reaxt, open-web-server, open-easy-web, aruaru-llm, open-runo, RS-JSON). Pushed dependency updates for open-runo (400 tests pass), open-english (111), Reaxt (147, no vulnerabilities in audit) and aruaru-llm (198, no vulnerabilities). **Open**: open-runo still has advisories needing manifest changes; open-media is unverified on Linux (bundled ffmpeg missing); open-aruaru needs a database setting to build, unverified. No production binaries were swapped.
+**English**: Added a daily `cargo audit` to eight main repositories (RPoem, open-cosmo, Reaxt, open-web-server, open-easy-web, aruaru-llm, open-runo, RJSON). Pushed dependency updates for open-runo (400 tests pass), open-english (111), Reaxt (147, no vulnerabilities in audit) and aruaru-llm (198, no vulnerabilities). **Open**: open-runo still has advisories needing manifest changes; open-media is unverified on Linux (bundled ffmpeg missing); open-aruaru needs a database setting to build, unverified. No production binaries were swapped.
 
 ## 2026-12-03 2RPoRea: CI の追加と対応範囲 / CI and coverage
 
@@ -12657,43 +12657,43 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **日本語**(調査のみ・コード変更なし・停止時点)
 - 通知: RUSTSEC-2026-0649(RawValue が検証を飛ばす)・RUSTSEC-2026-0650(信頼できない Value の解析でスタック溢れ)。serde_json 1.0.157 以上で修正。ほかに url 2.5.9・cookie 0.18.3・curve25519-dalek 5.1.0・libsqlite3-sys 0.39、メジャー更新(base64 0.23.1・wgpu 31・russh 0.66.1・wasapi 0.28・eframe/egui 0.38・npm 各種)。
-- ユーザー指示: serde_json をやめ、RS-JSON・Rust・Rust+RPoem など高セキュリティ・高速な方式へ全面的に置き換える。
-- 調査結果: 手元の `F:\` の約50クローンの Cargo.lock が 1.0.150/151/154(RS-JSON 自身も 1.0.150、`full` 機能が serde_json に依存)。未コミット変更のあるクローン(RPoem・RPoRea・Reaxt・open-bar など)は触らない。aruaru-llm・aruaru.tokyo・open-gitea は遅れていて pull しない。
-- 段階案: (1) 直ちに `cargo update -p serde_json` 等で 1.0.157 以上へ(各 `cargo test` 後に push)、(2) RS-JSON の `full` から serde_json 依存を外し sonic-rs(`parse_secure_sonic`)と `light` を主にする、(3) 各リポジトリを順に `parse_secure` / sonic-rs へ移行(信頼できない入力は必ず上限つき)。(4) 上げられないものは version-control の `holds.toml` に理由と期限を記録。
+- ユーザー指示: serde_json をやめ、RJSON・Rust・Rust+RPoem など高セキュリティ・高速な方式へ全面的に置き換える。
+- 調査結果: 手元の `F:\` の約50クローンの Cargo.lock が 1.0.150/151/154(RJSON 自身も 1.0.150、`full` 機能が serde_json に依存)。未コミット変更のあるクローン(RPoem・RPoRea・Reaxt・open-bar など)は触らない。aruaru-llm・aruaru.tokyo・open-gitea は遅れていて pull しない。
+- 段階案: (1) 直ちに `cargo update -p serde_json` 等で 1.0.157 以上へ(各 `cargo test` 後に push)、(2) RJSON の `full` から serde_json 依存を外し sonic-rs(`parse_secure_sonic`)と `light` を主にする、(3) 各リポジトリを順に `parse_secure` / sonic-rs へ移行(信頼できない入力は必ず上限つき)。(4) 上げられないものは version-control の `holds.toml` に理由と期限を記録。
 - 未了: 上の (1)〜(4) すべて(着手前に停止)。
 
 **English** (survey only, no code changed, stopped here)
 - Notice: RUSTSEC-2026-0649 and -0650 (serde_json; fixed in 1.0.157+), plus url, cookie, curve25519-dalek, libsqlite3-sys and several major bumps.
-- User direction: move away from serde_json to RS-JSON / Rust / Rust+RPoem-style, higher-security and faster handling.
-- Findings: about 50 local clones under `F:\` lock serde_json 1.0.150/151/154 (RS-JSON itself too; its `full` feature depends on serde_json). Clones with uncommitted changes are left alone; lagging clones (aruaru-llm, aruaru.tokyo, open-gitea) are not pulled.
-- Plan: (1) bump to 1.0.157+ now, testing each; (2) drop serde_json from RS-JSON's `full`, favouring sonic-rs and `light`; (3) migrate repositories in stages with size/depth/duplicate-key limits; (4) record unraisable items in `holds.toml`.
+- User direction: move away from serde_json to RJSON / Rust / Rust+RPoem-style, higher-security and faster handling.
+- Findings: about 50 local clones under `F:\` lock serde_json 1.0.150/151/154 (RJSON itself too; its `full` feature depends on serde_json). Clones with uncommitted changes are left alone; lagging clones (aruaru-llm, aruaru.tokyo, open-gitea) are not pulled.
+- Plan: (1) bump to 1.0.157+ now, testing each; (2) drop serde_json from RJSON's `full`, favouring sonic-rs and `light`; (3) migrate repositories in stages with size/depth/duplicate-key limits; (4) record unraisable items in `holds.toml`.
 - Open: all of the above (stopped before starting).
 
 **引っ越し可能な再開メッセージ / Portable resume message**
-- 日本語: 前の続きです。`F:\runo\PORTING.md` 末尾「serde_json の脆弱性通知」を読み、手元クローン(未コミット変更なし)から順に serde_json を 1.0.157 以上へ更新して `cargo test`・push し、その後 RS-JSON の serde_json 依存除去と各リポジトリの移行を進めてください。未コミット変更・遅れたクローンは触らない。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
-- English: Continuing. Read "serde_json の脆弱性通知" at the end of `F:\runo\PORTING.md`; bump serde_json to 1.0.157+ in clean local clones first (test, push), then remove RS-JSON's serde_json dependency and migrate repositories. Leave dirty or lagging clones alone. Verify before done, no secrets, no new REST, reply in Japanese.
+- 日本語: 前の続きです。`F:\runo\PORTING.md` 末尾「serde_json の脆弱性通知」を読み、手元クローン(未コミット変更なし)から順に serde_json を 1.0.157 以上へ更新して `cargo test`・push し、その後 RJSON の serde_json 依存除去と各リポジトリの移行を進めてください。未コミット変更・遅れたクローンは触らない。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
+- English: Continuing. Read "serde_json の脆弱性通知" at the end of `F:\runo\PORTING.md`; bump serde_json to 1.0.157+ in clean local clones first (test, push), then remove RJSON's serde_json dependency and migrate repositories. Leave dirty or lagging clones alone. Verify before done, no secrets, no new REST, reply in Japanese.
 
 ## 2026-12-07 serde_json の脆弱性通知(31リポジトリ)と JSON 置き換え方針 / serde_json advisories and JSON replacement plan
 
 **日本語**(調査のみ・コード変更なし・停止時点)
 - 通知: RUSTSEC-2026-0649(RawValue が検証を飛ばす)・RUSTSEC-2026-0650(信頼できない Value の解析でスタック溢れ)。serde_json 1.0.157 以上で修正。ほかに url 2.5.9・cookie 0.18.3・curve25519-dalek 5.1.0・libsqlite3-sys 0.39、メジャー更新(base64 0.23.1・wgpu 31・russh 0.66.1・wasapi 0.28・eframe/egui 0.38・npm 各種)。
-- ユーザー指示: serde_json をやめ、RS-JSON・Rust・Rust+RPoem など高セキュリティ・高速な方式へ全面的に置き換える。
-- 調査結果: 手元の `F:\` の約50クローンの Cargo.lock が 1.0.150/151/154(RS-JSON 自身も 1.0.150、`full` 機能が serde_json に依存)。未コミット変更のあるクローン(RPoem・RPoRea・Reaxt・open-bar など)は触らない。aruaru-llm・aruaru.tokyo・open-gitea は遅れていて pull しない。
-- 段階案: (1) 直ちに `cargo update -p serde_json` 等で 1.0.157 以上へ(各 `cargo test` 後に push)、(2) RS-JSON の `full` から serde_json 依存を外し sonic-rs(`parse_secure_sonic`)と `light` を主にする、(3) 各リポジトリを順に `parse_secure` / sonic-rs へ移行(信頼できない入力は必ず上限つき)。(4) 上げられないものは version-control の `holds.toml` に理由と期限を記録。
+- ユーザー指示: serde_json をやめ、RJSON・Rust・Rust+RPoem など高セキュリティ・高速な方式へ全面的に置き換える。
+- 調査結果: 手元の `F:\` の約50クローンの Cargo.lock が 1.0.150/151/154(RJSON 自身も 1.0.150、`full` 機能が serde_json に依存)。未コミット変更のあるクローン(RPoem・RPoRea・Reaxt・open-bar など)は触らない。aruaru-llm・aruaru.tokyo・open-gitea は遅れていて pull しない。
+- 段階案: (1) 直ちに `cargo update -p serde_json` 等で 1.0.157 以上へ(各 `cargo test` 後に push)、(2) RJSON の `full` から serde_json 依存を外し sonic-rs(`parse_secure_sonic`)と `light` を主にする、(3) 各リポジトリを順に `parse_secure` / sonic-rs へ移行(信頼できない入力は必ず上限つき)。(4) 上げられないものは version-control の `holds.toml` に理由と期限を記録。
 - 未了: 上の (1)〜(4) すべて(着手前に停止)。
 
 **English** (survey only, no code changed, stopped here)
 - Notice: RUSTSEC-2026-0649 and -0650 (serde_json; fixed in 1.0.157+), plus url, cookie, curve25519-dalek, libsqlite3-sys and several major bumps.
-- User direction: move away from serde_json to RS-JSON / Rust / Rust+RPoem-style, higher-security and faster handling.
-- Findings: about 50 local clones under `F:\` lock serde_json 1.0.150/151/154 (RS-JSON itself too; its `full` feature depends on serde_json). Clones with uncommitted changes are left alone; lagging clones (aruaru-llm, aruaru.tokyo, open-gitea) are not pulled.
-- Plan: (1) bump to 1.0.157+ now, testing each; (2) drop serde_json from RS-JSON's `full`, favouring sonic-rs and `light`; (3) migrate repositories in stages with size/depth/duplicate-key limits; (4) record unraisable items in `holds.toml`.
+- User direction: move away from serde_json to RJSON / Rust / Rust+RPoem-style, higher-security and faster handling.
+- Findings: about 50 local clones under `F:\` lock serde_json 1.0.150/151/154 (RJSON itself too; its `full` feature depends on serde_json). Clones with uncommitted changes are left alone; lagging clones (aruaru-llm, aruaru.tokyo, open-gitea) are not pulled.
+- Plan: (1) bump to 1.0.157+ now, testing each; (2) drop serde_json from RJSON's `full`, favouring sonic-rs and `light`; (3) migrate repositories in stages with size/depth/duplicate-key limits; (4) record unraisable items in `holds.toml`.
 - Open: all of the above (stopped before starting).
 
 **引っ越し可能な再開メッセージ / Portable resume message**
-- 日本語: 前の続きです。`F:\runo\PORTING.md` 末尾「serde_json の脆弱性通知」を読み、手元クローン(未コミット変更なし)から順に serde_json を 1.0.157 以上へ更新して `cargo test`・push し、その後 RS-JSON の serde_json 依存除去と各リポジトリの移行を進めてください。未コミット変更・遅れたクローンは触らない。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
-- English: Continuing. Read "serde_json の脆弱性通知" at the end of `F:\runo\PORTING.md`; bump serde_json to 1.0.157+ in clean local clones first (test, push), then remove RS-JSON's serde_json dependency and migrate repositories. Leave dirty or lagging clones alone. Verify before done, no secrets, no new REST, reply in Japanese.
+- 日本語: 前の続きです。`F:\runo\PORTING.md` 末尾「serde_json の脆弱性通知」を読み、手元クローン(未コミット変更なし)から順に serde_json を 1.0.157 以上へ更新して `cargo test`・push し、その後 RJSON の serde_json 依存除去と各リポジトリの移行を進めてください。未コミット変更・遅れたクローンは触らない。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
+- English: Continuing. Read "serde_json の脆弱性通知" at the end of `F:\runo\PORTING.md`; bump serde_json to 1.0.157+ in clean local clones first (test, push), then remove RJSON's serde_json dependency and migrate repositories. Leave dirty or lagging clones alone. Verify before done, no secrets, no new REST, reply in Japanese.
 
 ## 2026-12-08 serde_json 更新の開始と Rust 化方針 / serde_json bump started and Rust-first plan
-**日本語**: RS-JSON を serde_json 1.0.157 に更新(試験58件成功、push済み)。ユーザー追加指示: 全リポジトリの JSON を RS-JSON 化し、頻繁な版上げを減らすため、必要なら1から Rust・Rust+RPoem・Rust+RPoRea で作り直す(調査・新規開発も実施)。次: 他のクリーンなクローンを順に 1.0.157 へ、RS-JSON の `full` から serde_json を外す設計、Rust 化候補は RUSTIFY-INVENTORY.md の優先順で。未コミット変更・遅れたクローンは触らない。
-**English**: RS-JSON now uses serde_json 1.0.157 (58 tests pass, pushed). New direction: move every repo's JSON to RS-JSON and, to cut version churn, rebuild in Rust / Rust+RPoem / Rust+RPoRea where needed (research and new development included). Next: bump other clean clones, design removal of serde_json from RS-JSON `full`, and follow RUSTIFY-INVENTORY.md priorities. Leave dirty or lagging clones alone.
+**日本語**: RJSON を serde_json 1.0.157 に更新(試験58件成功、push済み)。ユーザー追加指示: 全リポジトリの JSON を RJSON 化し、頻繁な版上げを減らすため、必要なら1から Rust・Rust+RPoem・Rust+RPoRea で作り直す(調査・新規開発も実施)。次: 他のクリーンなクローンを順に 1.0.157 へ、RJSON の `full` から serde_json を外す設計、Rust 化候補は RUSTIFY-INVENTORY.md の優先順で。未コミット変更・遅れたクローンは触らない。
+**English**: RJSON now uses serde_json 1.0.157 (58 tests pass, pushed). New direction: move every repo's JSON to RJSON and, to cut version churn, rebuild in Rust / Rust+RPoem / Rust+RPoRea where needed (research and new development included). Next: bump other clean clones, design removal of serde_json from RJSON `full`, and follow RUSTIFY-INVENTORY.md priorities. Leave dirty or lagging clones alone.
 **再開メッセージ / Resume**: 上を読み、クリーンなクローンから順に 1.0.157 へ更新→cargo test→push。実測してから完了、秘密なし、新RESTなし。

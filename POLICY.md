@@ -599,7 +599,7 @@ We always build the four **together**. Done: a Reaxt server can join the front d
   - iPhone(iOS): 実機用(`aarch64-apple-ios`)とシミュレーター用(`aarch64-apple-ios-sim`)のビルド。
   - Android(NDK): `aarch64-linux-android`のビルド。
 - つまり、**Macでの動作(Python経由の実呼び出し)とiPhone向けのビルドが、CIで確認できました**。Androidはスマホの実機試験も成功済みです。iPhoneの実機・Macの実機での目視確認は、実機が無いのでできていません。
-- CIがつまずいた理由と直し方: RPoReaは兄弟のリポジトリを相対パスで使うので、CIでも`Reaxt`・`RPoem`・`RS-JSON`・`open-web-server`・`RS-SmartTCP`・`open-raid-z`・`open-cpu`・`open-cuda`・`open-directx`を同じ親フォルダーへ取得します(`working-directory: RPoRea`)。新しい兄弟リポジトリを使うようになったら、`ci.yml`に足してください。
+- CIがつまずいた理由と直し方: RPoReaは兄弟のリポジトリを相対パスで使うので、CIでも`Reaxt`・`RPoem`・`RJSON`・`open-web-server`・`RS-SmartTCP`・`open-raid-z`・`open-cpu`・`open-cuda`・`open-directx`を同じ親フォルダーへ取得します(`working-directory: RPoRea`)。新しい兄弟リポジトリを使うようになったら、`ci.yml`に足してください。
 - **まだ**: クラウドの定期実行(先にGitHubをClaudeにつなぐ)。iPhone・Macの実機での確認。
 
 ### English (natural, plain wording)
@@ -608,7 +608,7 @@ We always build the four **together**. Done: a Reaxt server can join the front d
   - iPhone (iOS): builds for devices (`aarch64-apple-ios`) and the simulator (`aarch64-apple-ios-sim`).
   - Android (NDK): a build for `aarch64-linux-android`.
 - So **running on a Mac (a real call through Python) and building for iPhone are now confirmed in CI**. Android also passed the real-phone test. We have not checked by eye on a real iPhone or a real Mac, because we have no such devices.
-- Why CI tripped, and the fix: RPoRea uses sibling repositories through relative paths, so CI also checks out `Reaxt`, `RPoem`, `RS-JSON`, `open-web-server`, `RS-SmartTCP`, `open-raid-z`, `open-cpu`, `open-cuda` and `open-directx` into the same parent folder (`working-directory: RPoRea`). If RPoRea starts using another sibling repository, add it to `ci.yml`.
+- Why CI tripped, and the fix: RPoRea uses sibling repositories through relative paths, so CI also checks out `Reaxt`, `RPoem`, `RJSON`, `open-web-server`, `RS-SmartTCP`, `open-raid-z`, `open-cpu`, `open-cuda` and `open-directx` into the same parent folder (`working-directory: RPoRea`). If RPoRea starts using another sibling repository, add it to `ci.yml`.
 - **Still open**: scheduled cloud runs (first connect GitHub to Claude), and real-device checks on iPhone and Mac.
 
 
@@ -1026,7 +1026,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 - 4姉妹: `RPoem`、`open-cosmo`、`Reaxt`、`RPoRea`。姉妹: `RMojo`、`RTypeScript`、`RJavaScript`、`RNode.js`
 - AI・計算: `aruaru-llm`、`open-cuda`、`open-cpu`、`open-directx`、`rs-whisper`
 - 会話・入力: `open-tv-chat`、`open-LiveKit`、`aruaru-IME`
-- 基盤・運用: `open-web-server`、`open-easy-web`、`RS-JSON`、`version-control`、`runo`(この索引)、`2FastAPI`、`RFastAPI`
+- 基盤・運用: `open-web-server`、`open-easy-web`、`RJSON`、`version-control`、`runo`(この索引)、`2FastAPI`、`RFastAPI`
 
 **この日の到達点**: 4姉妹のCIは成功。`open-tv-chat` の翻訳モデルMADLAD-400 3B(q4k、1.65GB、`F:\_work\models\madlad400-3b-mt-q4k`)をダウンロードし、WSL(`~/mt/candle`のquantized-t5例を改造、環境変数`MT_TOKENIZER`)でCPU実行に成功。ja→enは自然(「It's a very nice day today. Can we go for a walk together?」)、en→jaは前半を落とした。速度は約1.4語/秒、1回約37秒(読み込み込み、メモリ約4.8GB)で、**リアルタイムには遅い**。
 **未了(この順)**: (1)`rs-whisper-transcribe`(引数にモデルと音声を渡す。例は `F:\_work\whisper.cpp\samples\jfk.wav`、`ggml-tiny.bin`)で文字起こし→MADLADで翻訳する通し計測、(2)結果を `open-tv-chat` の文書(日本語)へ記録し、古い「ダウンロード許可待ち」の行を直す、(3)Mac・iPhone実機確認(実機なし)、(4)aruaru-IME v0.2.30のexeインストール試験。
@@ -1038,7 +1038,7 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 - Four sisters: `RPoem`, `open-cosmo`, `Reaxt`, `RPoRea`; related: `RMojo`, `RTypeScript`, `RJavaScript`, `RNode.js`
 - AI/compute: `aruaru-llm`, `open-cuda`, `open-cpu`, `open-directx`, `rs-whisper`
 - Chat/input: `open-tv-chat`, `open-LiveKit`, `aruaru-IME`
-- Infrastructure: `open-web-server`, `open-easy-web`, `RS-JSON`, `version-control`, `runo` (this index), `2FastAPI`, `RFastAPI`
+- Infrastructure: `open-web-server`, `open-easy-web`, `RJSON`, `version-control`, `runo` (this index), `2FastAPI`, `RFastAPI`
 
 **Reached today**: CI of the four sisters is green. For `open-tv-chat`, MADLAD-400 3B (q4k, 1.65 GB, `F:\_work\models\madlad400-3b-mt-q4k`) was downloaded and runs on CPU in WSL (candle's quantized-t5 example, patched with env `MT_TOKENIZER`, in `~/mt/candle`). ja-to-en reads naturally; en-to-ja dropped the first sentence. Speed is about 1.4 tokens/s and about 37 s per call including loading (about 4.8 GB RAM): **too slow for real time**.
 **Open (in order)**: (1) an end-to-end measurement: `rs-whisper-transcribe` (pass model and audio; sample `F:\_work\whisper.cpp\samples\jfk.wav`, `ggml-tiny.bin`) then MADLAD; (2) record the result in `open-tv-chat` docs (Japanese) and fix the stale "waiting for download permission" line; (3) real Mac/iPhone checks (no devices); (4) install test of the aruaru-IME v0.2.30 exe.
@@ -1304,8 +1304,8 @@ A execução agendada do `docs-latest` (evento `schedule`) teve sucesso às 21:0
 **English**: This repository's APIs are **Versionless**: no `v1` in URLs or package names; evolve by adding only, without breaking compatibility. Only add fields, new fields are optional, ignore unknown fields, rename by adding the new name and deprecating the old (default deadline 6 months or more, remove only after confirming zero use), tolerate unknown enum values, emergency security fixes are the exception. Existing `.v1` names stay for now so callers do not break; a versionless alias is added and `.v1` is retired in stages. Details and sources: the end of [`runo/API-POLICY.md`](https://github.com/aon-co-jp/runo/blob/main/API-POLICY.md). Rollout is step by step.
 
 ## API 方針: REST 全廃・gRPC / Connect へ
-**日本語**: このリポジトリでは **REST API を新規に作らない**。ブラウザ・`curl` から呼ぶ API は **Connect の単純呼び出し**(`POST /<パッケージ>.<Service>/<Method>`、`content-type: application/json`)、サービス間は **gRPC / gRPC-web**。GraphQL は読み取り専用。既存の REST は触るときに移し、移したら旧経路は消す。JSON は RS-JSON(`from_str_secure` / `parse_secure`)で読む。例外は相手の規格が形を決めるもの(ACME、OAuth/OIDC のコールバック、第三者の Webhook、ヘルスチェック、静的ファイル、OTLP)のみ。迷ったら Connect。正本は [`runo/API-POLICY.md`](https://github.com/aon-co-jp/runo/blob/main/API-POLICY.md)。
-**English**: This repository **does not add new REST APIs**. APIs called from browsers or `curl` use **Connect unary calls** (`POST /<package>.<Service>/<Method>`, `content-type: application/json`); service-to-service calls use **gRPC / gRPC-web**. GraphQL is read-only. Existing REST is migrated when touched and the old route is removed. Read JSON with RS-JSON (`from_str_secure` / `parse_secure`). Exceptions are only shapes dictated by someone else's standard (ACME, OAuth/OIDC callbacks, third-party webhooks, health checks, static files, OTLP). When in doubt, use Connect. Source of truth: the link above.
+**日本語**: このリポジトリでは **REST API を新規に作らない**。ブラウザ・`curl` から呼ぶ API は **Connect の単純呼び出し**(`POST /<パッケージ>.<Service>/<Method>`、`content-type: application/json`)、サービス間は **gRPC / gRPC-web**。GraphQL は読み取り専用。既存の REST は触るときに移し、移したら旧経路は消す。JSON は RJSON(`from_str_secure` / `parse_secure`)で読む。例外は相手の規格が形を決めるもの(ACME、OAuth/OIDC のコールバック、第三者の Webhook、ヘルスチェック、静的ファイル、OTLP)のみ。迷ったら Connect。正本は [`runo/API-POLICY.md`](https://github.com/aon-co-jp/runo/blob/main/API-POLICY.md)。
+**English**: This repository **does not add new REST APIs**. APIs called from browsers or `curl` use **Connect unary calls** (`POST /<package>.<Service>/<Method>`, `content-type: application/json`); service-to-service calls use **gRPC / gRPC-web**. GraphQL is read-only. Existing REST is migrated when touched and the old route is removed. Read JSON with RJSON (`from_str_secure` / `parse_secure`). Exceptions are only shapes dictated by someone else's standard (ACME, OAuth/OIDC callbacks, third-party webhooks, health checks, static files, OTLP). When in doubt, use Connect. Source of truth: the link above.
 
 ## 2026-11-29 12:50 VPS不通の状況 / VPS outage status
 **日本語**: VPS(160.251.237.162)は SSH が banner exchange でタイムアウトし、公開サイトも応答しません。ConoHa のコンソールでの確認(再起動)待ちです。1分ごとのジョブがつながり次第、停止中サービスを再開して応答を実測します。pl2pl は 677bb3f(cargo test 72件成功)です。
@@ -2346,18 +2346,18 @@ Continuing from before. Read "2026-12-03 aruaru-db: 残りの修正の完了" at
 
 **日本語**(調査のみ・コード変更なし・停止時点)
 - 通知: RUSTSEC-2026-0649(RawValue が検証を飛ばす)・RUSTSEC-2026-0650(信頼できない Value の解析でスタック溢れ)。serde_json 1.0.157 以上で修正。ほかに url 2.5.9・cookie 0.18.3・curve25519-dalek 5.1.0・libsqlite3-sys 0.39、メジャー更新(base64 0.23.1・wgpu 31・russh 0.66.1・wasapi 0.28・eframe/egui 0.38・npm 各種)。
-- ユーザー指示: serde_json をやめ、RS-JSON・Rust・Rust+RPoem など高セキュリティ・高速な方式へ全面的に置き換える。
-- 調査結果: 手元の `F:\` の約50クローンの Cargo.lock が 1.0.150/151/154(RS-JSON 自身も 1.0.150、`full` 機能が serde_json に依存)。未コミット変更のあるクローン(RPoem・RPoRea・Reaxt・open-bar など)は触らない。aruaru-llm・aruaru.tokyo・open-gitea は遅れていて pull しない。
-- 段階案: (1) 直ちに `cargo update -p serde_json` 等で 1.0.157 以上へ(各 `cargo test` 後に push)、(2) RS-JSON の `full` から serde_json 依存を外し sonic-rs(`parse_secure_sonic`)と `light` を主にする、(3) 各リポジトリを順に `parse_secure` / sonic-rs へ移行(信頼できない入力は必ず上限つき)。(4) 上げられないものは version-control の `holds.toml` に理由と期限を記録。
+- ユーザー指示: serde_json をやめ、RJSON・Rust・Rust+RPoem など高セキュリティ・高速な方式へ全面的に置き換える。
+- 調査結果: 手元の `F:\` の約50クローンの Cargo.lock が 1.0.150/151/154(RJSON 自身も 1.0.150、`full` 機能が serde_json に依存)。未コミット変更のあるクローン(RPoem・RPoRea・Reaxt・open-bar など)は触らない。aruaru-llm・aruaru.tokyo・open-gitea は遅れていて pull しない。
+- 段階案: (1) 直ちに `cargo update -p serde_json` 等で 1.0.157 以上へ(各 `cargo test` 後に push)、(2) RJSON の `full` から serde_json 依存を外し sonic-rs(`parse_secure_sonic`)と `light` を主にする、(3) 各リポジトリを順に `parse_secure` / sonic-rs へ移行(信頼できない入力は必ず上限つき)。(4) 上げられないものは version-control の `holds.toml` に理由と期限を記録。
 - 未了: 上の (1)〜(4) すべて(着手前に停止)。
 
 **English** (survey only, no code changed, stopped here)
 - Notice: RUSTSEC-2026-0649 and -0650 (serde_json; fixed in 1.0.157+), plus url, cookie, curve25519-dalek, libsqlite3-sys and several major bumps.
-- User direction: move away from serde_json to RS-JSON / Rust / Rust+RPoem-style, higher-security and faster handling.
-- Findings: about 50 local clones under `F:\` lock serde_json 1.0.150/151/154 (RS-JSON itself too; its `full` feature depends on serde_json). Clones with uncommitted changes are left alone; lagging clones (aruaru-llm, aruaru.tokyo, open-gitea) are not pulled.
-- Plan: (1) bump to 1.0.157+ now, testing each; (2) drop serde_json from RS-JSON's `full`, favouring sonic-rs and `light`; (3) migrate repositories in stages with size/depth/duplicate-key limits; (4) record unraisable items in `holds.toml`.
+- User direction: move away from serde_json to RJSON / Rust / Rust+RPoem-style, higher-security and faster handling.
+- Findings: about 50 local clones under `F:\` lock serde_json 1.0.150/151/154 (RJSON itself too; its `full` feature depends on serde_json). Clones with uncommitted changes are left alone; lagging clones (aruaru-llm, aruaru.tokyo, open-gitea) are not pulled.
+- Plan: (1) bump to 1.0.157+ now, testing each; (2) drop serde_json from RJSON's `full`, favouring sonic-rs and `light`; (3) migrate repositories in stages with size/depth/duplicate-key limits; (4) record unraisable items in `holds.toml`.
 - Open: all of the above (stopped before starting).
 
 **引っ越し可能な再開メッセージ / Portable resume message**
-- 日本語: 前の続きです。`F:\runo\PORTING.md` 末尾「serde_json の脆弱性通知」を読み、手元クローン(未コミット変更なし)から順に serde_json を 1.0.157 以上へ更新して `cargo test`・push し、その後 RS-JSON の serde_json 依存除去と各リポジトリの移行を進めてください。未コミット変更・遅れたクローンは触らない。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
-- English: Continuing. Read "serde_json の脆弱性通知" at the end of `F:\runo\PORTING.md`; bump serde_json to 1.0.157+ in clean local clones first (test, push), then remove RS-JSON's serde_json dependency and migrate repositories. Leave dirty or lagging clones alone. Verify before done, no secrets, no new REST, reply in Japanese.
+- 日本語: 前の続きです。`F:\runo\PORTING.md` 末尾「serde_json の脆弱性通知」を読み、手元クローン(未コミット変更なし)から順に serde_json を 1.0.157 以上へ更新して `cargo test`・push し、その後 RJSON の serde_json 依存除去と各リポジトリの移行を進めてください。未コミット変更・遅れたクローンは触らない。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
+- English: Continuing. Read "serde_json の脆弱性通知" at the end of `F:\runo\PORTING.md`; bump serde_json to 1.0.157+ in clean local clones first (test, push), then remove RJSON's serde_json dependency and migrate repositories. Leave dirty or lagging clones alone. Verify before done, no secrets, no new REST, reply in Japanese.
