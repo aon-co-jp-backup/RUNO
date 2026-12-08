@@ -13299,3 +13299,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態、Go のポインターのフィールド、js2rust の `#private` メソッド。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables, Go pointer fields, js2rust #private methods.
 
+
+## 2026-12-09 js2rust: #private メソッドと推移的な &mut self
+
+**日本語**: `#bump(k) {}` と `this.#bump(4)` は `priv_bump` というメソッドとして変換される(前回の `#` の書き換えで対応済みであることを確認)。あわせて、フィールドを書き換えるメソッドを呼ぶだけのメソッドも `&mut self` にする(推移的に決める)。以前は `self.priv_bump(..)` を呼ぶ `run` が `&self` のままで借用エラーになっていた。実測: RNode.js の出力と一致(`7`)、試験219件成功(回帰試験1件追加)。制限: 再帰や相互呼び出しの循環は収束まで回すだけで、`&mut` が不要でも付く場合がある。
+
+**English**: `#bump(k) {}` and `this.#bump(4)` convert to a method named `priv_bump` (confirmed to work through last round's `#` rewrite). Methods that merely call a field-mutating method now also take `&mut self` (decided transitively). Before, `run` calling `self.priv_bump(..)` stayed `&self` and failed with a borrow error. Verified against RNode.js (`7`); 219 tests pass (one regression test added). Limits: cycles are iterated to a fixed point, and `&mut` may be added where it is not strictly needed.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態、Go のポインターのフィールド、js2rust のジェネレーター・async。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables, Go pointer fields, js2rust generators and async.
+
