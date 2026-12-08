@@ -12972,3 +12972,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# 継承(virtual/override)、js2rust の find/splice、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# inheritance, js2rust find/splice, multi-line Go sort.Slice.
 
+
+## 2026-12-09 js2rust: find
+
+**日本語**: JavaScript の `配列.find(x => 条件)` を `iter().find` に変換し、見つからないときは文字列 `undefined` を返す(`console.log` の表示用)。実測: RNode.js の出力と一致(`8 undefined 1`)、試験208件成功。制限: 結果は文字列として扱うので、見つけた値を数値として計算に使う書き方は未対応(`find` の結果に `+` など)。`splice` は未対応。
+
+**English**: js2rust converts `array.find(x => cond)` to `iter().find` and yields the string `undefined` when nothing matches (for `console.log` output). Verified against RNode.js (`8 undefined 1`); 208 tests pass. Limit: the result is a string, so using the found value in arithmetic is unsupported. `splice` is unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# 継承(virtual/override)、js2rust の splice、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# inheritance, js2rust splice, multi-line Go sort.Slice.
+
