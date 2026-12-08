@@ -12882,3 +12882,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。F:\runo\PORTING.md 末尾を読み、次は Go の strings.Split/Join/Fields・map range、C# 継承(virtual/override)、js2rust の find/split/splice を進めてください。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: read the end of PORTING.md; next Go strings.Split/Join/Fields and map range, C# inheritance, js2rust find/split/splice.
 
+
+## 2026-12-09 go2rust: strings.Index/Count/TrimPrefix/TrimSuffix
+
+**日本語**: Go の `strings.Index`(無ければ -1)・`Count`・`TrimPrefix`・`TrimSuffix` を Rust の文字列メソッドに変換。実測: `go run` と出力一致、試験208件成功。Split/Join/Fields と map の range は未対応。
+
+**English**: go2rust now converts `strings.Index` (-1 when absent), `Count`, `TrimPrefix` and `TrimSuffix`. Verified against `go run`; 208 tests pass. Split/Join/Fields and map range are still unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の strings.Split/Join/Fields(Vec<String> の型推定が要る)と map range、C# 継承、js2rust find/split/splice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go Split/Join/Fields and map range, C# inheritance, js2rust find/split/splice.
+
