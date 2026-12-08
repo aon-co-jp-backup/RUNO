@@ -12981,3 +12981,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# 継承(virtual/override)、js2rust の splice、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# inheritance, js2rust splice, multi-line Go sort.Slice.
 
+
+## 2026-12-09 js2rust: splice(削除)
+
+**日本語**: JavaScript の `配列.splice(開始, 個数)`(要素の削除)を `drain` に変換。範囲が配列の長さを超えても JS と同じく切り詰める。実測: RNode.js の出力と一致(`3 1 4 5|2 4`)、試験208件成功。制限: 負の開始位置、要素を差し込む3引数以上の形、戻り値(削除した要素)を使う形は未対応。
+
+**English**: js2rust converts `array.splice(start, count)` (removal) to `drain`, clamping to the array length as JS does. Verified against RNode.js (`3 1 4 5|2 4`); 208 tests pass. Unsupported: negative start, the insertion form with 3 or more arguments, and using the returned removed elements.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# 継承(virtual/override)、Go の複数行 sort.Slice、js2rust の splice 挿入形。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# inheritance, multi-line Go sort.Slice, js2rust splice insertion form.
+
