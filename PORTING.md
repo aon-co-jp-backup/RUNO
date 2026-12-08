@@ -13143,3 +13143,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の setter・static・配列フィールド、C# の基底型変数による多態、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust setters, static and array fields; C# polymorphism via base-typed variables; multi-line Go sort.Slice.
 
+
+## 2026-12-09 js2rust: static メソッド
+
+**日本語**: JavaScript のクラスの `static square(x) { .. }` を `self` なしの関数にし、`MathUtil.square(5)` を `MathUtil::square(5.0)` に書き換える。実測: RNode.js の出力と一致(`25 8`)、試験211件成功。制限: setter、配列フィールド、`static` のフィールドは未対応。
+
+**English**: js2rust turns class `static square(x) { .. }` into a function without `self` and rewrites `MathUtil.square(5)` to `MathUtil::square(5.0)`. Verified against RNode.js (`25 8`); 211 tests pass. Unsupported: setters, array fields and static fields.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の setter と配列フィールド、C# の基底型変数による多態、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust setters and array fields; C# polymorphism via base-typed variables; multi-line Go sort.Slice.
+
