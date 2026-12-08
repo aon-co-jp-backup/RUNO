@@ -13209,3 +13209,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の setter、C# の基底型変数による多態、Go の %+v と配列フィールドを持つ構造体の表示。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust setters, C# polymorphism via base-typed variables, Go %+v and printing structs with array fields.
 
+
+## 2026-12-09 js2rust: クラスの setter
+
+**日本語**: JavaScript のクラスの `set value(v) { .. }` を `fn set_value(&mut self, v: f64)` にし、呼び出し側の `a.value = 5;` を `a.set_value(5.0);` に書き換える(getter は従来どおり `a.value()`)。以前は setter が「対応外のメンバー」として捨てられ、代入が壊れていた。実測: RNode.js の出力と一致(`10`)、試験213件成功(回帰試験1件追加)。制限: 代入の行だけを書き換える(`a.value += 1` や式の途中の代入は未対応)、setter の引数は1つの数値のみ。
+
+**English**: js2rust turns a class `set value(v) { .. }` into `fn set_value(&mut self, v: f64)` and rewrites `a.value = 5;` to `a.set_value(5.0);` (getters stay `a.value()`). Setters used to be dropped as unsupported members, which broke the assignment. Verified against RNode.js (`10`); 213 tests pass (one regression test added). Limits: only whole-line assignments are rewritten (not `a.value += 1` or assignments inside expressions), and the setter takes one numeric argument.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態、Go の %+v と配列フィールドを持つ構造体の表示、js2rust の `+=` による setter 呼び出し。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables, Go %+v and structs with array fields, js2rust compound-assignment setters.
+
