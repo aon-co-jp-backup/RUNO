@@ -13263,3 +13263,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態、Go のポインターのフィールドと `[]float64` リテラルの補正、js2rust の static フィールド。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables, Go pointer fields and `[]float64` literal fixes, js2rust static fields.
 
+
+## 2026-12-09 go2rust: スライスのリテラルの型の補正
+
+**日本語**: `[]float64{1, 2.5, 3}` の整数を `1.0` にし、`[]string{"a"}` の文字列に `.to_string()` を付ける(構造体のフィールドの初期値でも同様)。以前は `vec![1, 2.5, 3]` で型エラーになっていた。実測: `go run` と出力一致(`15.5 2|{[4 5]}`)、試験215件成功。制限: 変数や式の要素は補正しない(整数の変数を `[]float64` に入れる形は未対応)。
+
+**English**: go2rust writes integers in `[]float64{1, 2.5, 3}` as `1.0` and adds `.to_string()` to strings in `[]string{"a"}` (also for struct field initialisers). Before, `vec![1, 2.5, 3]` failed to type-check. Verified against `go run` (`15.5 2|{[4 5]}`); 215 tests pass. Limits: variable or expression elements are not adjusted (putting an integer variable into a `[]float64` is unsupported).
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型変数による多態、Go のポインターのフィールド、js2rust の static フィールド。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# polymorphism via base-typed variables, Go pointer fields, js2rust static fields.
+
