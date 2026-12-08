@@ -3129,3 +3129,5 @@ Continuing from before. Read "2026-12-03 aruaru-db: 残りの修正の完了" at
 **引っ越し可能な再開メッセージ / Portable resume message**
 - 日本語: 前の続きです。`F:\runo\PORTING.md` 末尾「serde_json の脆弱性通知」を読み、手元クローン(未コミット変更なし)から順に serde_json を 1.0.157 以上へ更新して `cargo test`・push し、その後 RJSON の serde_json 依存除去と各リポジトリの移行を進めてください。未コミット変更・遅れたクローンは触らない。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
 - English: Continuing. Read "serde_json の脆弱性通知" at the end of `F:\runo\PORTING.md`; bump serde_json to 1.0.157+ in clean local clones first (test, push), then remove RJSON's serde_json dependency and migrate repositories. Leave dirty or lagging clones alone. Verify before done, no secrets, no new REST, reply in Japanese.
+
+- **2026-12-08 RJSON 改名 / RJSON rename**: RS-JSON→RJSON、rust-json・rust_json→rjson に全リポジトリで統一(約60件 push 済み、残りは PORTING.md 末尾)。VPS の `RS-JSON` クローン3か所は `RJSON` に改名し、旧名の互換シンボリックリンクを置いた(旧版のクローンのビルドを壊さないため)。*RS-JSON is now RJSON (crate `rjson`) everywhere; VPS clones were renamed with a compat symlink for old-path clones; see the end of PORTING.md.*
