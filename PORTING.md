@@ -12730,3 +12730,6 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 **再開 / Resume**: pl2pl の go2rust を拡張(構造体・スライス)。実測してから完了、秘密なし、新RESTなし、git pull しない。
 
 **追記 / Update (go2rust)**: スライスに対応(`[]T{...}`・`len`・添字・`append`・`for i, v := range`・スライス引数 `[]T` → `&[T]`)。実測: 本物の `go run` と出力が一致(`3 8 16` ほか)。試験は pl2pl 全体164件成功。**未対応**: 構造体・マップ・複数戻り値・ゴルーチン。*Added slice support (literals, len, indexing, append, range, `[]T` parameters as `&[T]`); output matches real `go run`; 164 pl2pl tests pass. Still unsupported: structs, maps, multiple returns, goroutines.*
+
+**追記 / Update (go2rust 2)**: 複数戻り値(`(int, int)`・`return a, b`・`q, r := f()`)と構造体(`type P struct {...}`・`P{X: 1}`・`p.X`・`p.X = 5`・引数/戻り値)に対応。全フィールドが文字列でなければ `Copy` を付ける(Go の値渡しに合わせるため)。実測: 4つの見本(基本・スライス・複数戻り値・構造体)の変換結果が、WSL の本物の `go run` と出力一致。試験は pl2pl 全体165件。**未対応**: メソッド(`func (p P) f()`)・マップ・ゴルーチン・インターフェース・`for range` のマップ。*Added multiple returns and structs; Copy is derived unless a field is a string. Four samples match real `go run`; 165 tests pass. Still unsupported: methods, maps, goroutines, interfaces.*
+**再開 / Resume**: pl2pl の go2rust にメソッド(impl)とマップを足す。実測(`go run` と一致)してから完了。git pull しない。
