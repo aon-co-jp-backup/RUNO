@@ -13116,3 +13116,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の配列フィールドと extends、C# の基底型変数による多態、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust array fields and extends; C# polymorphism via base-typed variables; multi-line Go sort.Slice.
 
+
+## 2026-12-09 js2rust: クラスの継承(extends)
+
+**日本語**: JavaScript の `class B extends A`(`super(..)`)を、基底クラスのフィールドとメソッドを派生クラスへ写して変換(オーバーライドは派生側、`super(a)` は基底のコンストラクター本体へ展開、文字列の引数に由来するフィールドは `String`)。実測: RNode.js の出力と一致(`2 2 2`)、試験211件成功(回帰試験1件追加)。制限: `super.method()`、基底型の変数を通した多態、`static`・getter/setter は未対応。
+
+**English**: js2rust converts `class B extends A` with `super(..)` by copying the base class's fields and methods into the derived class (overrides use the derived version, `super(a)` expands to the base constructor body, and fields coming from string arguments become `String`). Verified against RNode.js (`2 2 2`); 211 tests pass (one regression test added). Unsupported: `super.method()`, polymorphism through base-typed variables, `static` and getters/setters.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust の super.method()・配列フィールド・getter/setter、C# の基底型変数による多態、Go の複数行 sort.Slice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust super.method(), array fields, getters/setters; C# polymorphism via base-typed variables; multi-line Go sort.Slice.
+
