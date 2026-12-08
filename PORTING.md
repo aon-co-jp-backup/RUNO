@@ -12891,3 +12891,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の strings.Split/Join/Fields(Vec<String> の型推定が要る)と map range、C# 継承、js2rust find/split/splice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go Split/Join/Fields and map range, C# inheritance, js2rust find/split/splice.
 
+
+## 2026-12-09 cs2rust: IndexOf/Substring/Replace
+
+**日本語**: C# の `IndexOf`(無ければ -1)・`Substring(a)`・`Substring(a, n)`・`Replace` を Rust の `find`・`get`・`replace` に変換。実測: `dotnet run` と出力一致、試験208件成功。制限: バイト位置で数えるため、日本語など非 ASCII では C#(UTF-16)と位置が違う。範囲外の Substring は例外でなく空文字。
+
+**English**: cs2rust converts C# `IndexOf` (-1 when absent), `Substring(a)`, `Substring(a, n)` and `Replace` to `find`, `get` and `replace`. Verified against `dotnet run`; 208 tests pass. Limits: positions are byte offsets, so they differ from C# (UTF-16) for non-ASCII text; an out-of-range Substring yields an empty string instead of throwing.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の strings.Split/Join/Fields と map range、C# 継承(virtual/override)、js2rust find/split/splice。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go Split/Join/Fields and map range, C# inheritance, js2rust find/split/splice.
+
