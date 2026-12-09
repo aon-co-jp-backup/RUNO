@@ -13440,3 +13440,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の `strconv.ParseFloat`・`bufio`・`os.Args`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go `strconv.ParseFloat`, `bufio`, `os.Args`, js2rust generators, C# base-class return types and fields; use net10.0 for dotnet checks.
 
+
+## 2026-12-09 go2rust: strconv.ParseFloat と float 変数の整数リテラル
+
+**日本語**: Go の `f, err := strconv.ParseFloat(s, 64)` を `match s.parse::<f64>()`(成功なら `(v, None)`、失敗なら `(0.0, Some(msg))`)に変換し、`f` を float64 の変数として覚えて、`f*2` の整数リテラルを `f*2.0` にする(Go の型なし定数の挙動)。以前は `f64 * {integer}` の型エラーだった。実測: `go run` と出力一致(`5 0 true`)、試験231件成功(回帰試験1件追加)。制限: 小数と見なす変数は `ParseFloat` の結果だけ(`var x float64` や `x := 1.5` からの登録は未対応)、`ParseFloat` の第2引数は 64 だけ、エラーメッセージは Go と文言が違う。
+
+**English**: go2rust converts `f, err := strconv.ParseFloat(s, 64)` to a `match s.parse::<f64>()` giving `(v, None)` or `(0.0, Some(msg))`, remembers `f` as a float64 variable and turns integer literals next to it into floats (`f*2` becomes `f*2.0`, matching Go's untyped constants). Before, `f64 * {integer}` was a type error. Verified against `go run` (`5 0 true`); 231 tests pass (one regression test added). Limits: only `ParseFloat` results are tracked as floats (`var x float64` and `x := 1.5` are not registered yet), only bit size 64 is handled, and the error text differs from Go's.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の float 変数の登録(`var x float64`・`x := 1.5`・float64 の引数)、`bufio`・`os.Args`、js2rust のジェネレーター。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go float variable tracking (`var x float64`, `x := 1.5`, float64 parameters), `bufio`, `os.Args`, js2rust generators; use net10.0 for dotnet checks.
+
