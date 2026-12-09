@@ -13647,3 +13647,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型の `List` 要素のフィールド、他の変換器(rust2c・rust2f・vba)の見直し。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: fields of base-typed list elements and review of rust2c, rust2f and vba.
 
+
+## 2026-12-09 for + continue の確認(rust2c / rust2f / rust2go / rust2py)
+
+**日本語**: Rust の `for i in 0..6` + `continue` を rust2c(C の `for`)・rust2f(`do` + `cycle`)・rust2go(Go の `for`)・rust2py(`for i in range`)で変換して出力を確認した。どれもネイティブのループになるので、go2rust・js2rust・cs2rust のような `while` 化の不具合はない(出力を読んで確認、実行比較は未実施)。VBA には `continue` がないので対象外。
+
+**English**: Converted Rust `for i in 0..6` + `continue` with rust2c (C `for`), rust2f (`do` + `cycle`), rust2go (Go `for`) and rust2py (`for i in range`) and read the output. All map to native loops, so none has the while-conversion bug of go2rust, js2rust and cs2rust (confirmed by reading; no execution comparison). VBA has no `continue`, so it is out of scope.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の基底型の `List` 要素のフィールド、他言語のフレームワーク変換(2RPoRea・2RFastAPI)の見直し。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: fields of base-typed list elements and review of the framework converters (2RPoRea, 2RFastAPI).
+
