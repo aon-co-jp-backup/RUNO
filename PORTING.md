@@ -13431,3 +13431,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust のジェネレーター(`function*`)、C# の基底クラス型の戻り値・フィールド、Go の `recover()`、poem の `cookie` が引く chrono。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust generators, C# base-class return types and fields, Go `recover()`, chrono via poem's cookie feature; use net10.0 for dotnet checks.
 
+
+## 2026-12-09 go2rust: strconv・strings.Builder・min/max
+
+**日本語**: Go の `n, err := strconv.Atoi(s)` を `match s.parse::<i64>() { Ok(v) => (v, None), Err(e) => (0, Some(e.to_string())) }` に、`strconv.Itoa(x)` を `(x).to_string()` に、`var sb strings.Builder` を `let mut sb = String::new();`(`sb.WriteString(x)` → `push_str`、`sb.String()` → `clone()`、`sb.Len()`)に、組み込みの `min(a, b)`・`max(a, b)` を `std::cmp::min`・`max` に変換する。実測: `go run` と出力一致(`43 2|xxx|3 7`)、試験230件成功(回帰試験1件追加)。制限: `Atoi` のエラーメッセージは Go と文言が違う(`err` を表示すると差が出る)、`strconv.ParseFloat`・`Quote`・`bufio`・`os.Args` は未対応、`min`/`max` は整数・同じ型の引数だけ(小数は `f64::min` が必要)。
+
+**English**: go2rust converts `n, err := strconv.Atoi(s)` to a `match s.parse::<i64>()` returning `(v, None)` or `(0, Some(msg))`, `strconv.Itoa(x)` to `(x).to_string()`, `var sb strings.Builder` to `let mut sb = String::new();` (`WriteString` to `push_str`, `String()` to `clone()`, `Len()`), and the built-in `min`/`max` to `std::cmp::min`/`max`. Verified against `go run` (`43 2|xxx|3 7`); 230 tests pass (one regression test added). Limits: the `Atoi` error text differs from Go's (printing `err` shows the difference); `strconv.ParseFloat`, `Quote`, `bufio` and `os.Args` are unsupported; `min`/`max` work for integers of one type only (floats need `f64::min`).
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の `strconv.ParseFloat`・`bufio`・`os.Args`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go `strconv.ParseFloat`, `bufio`, `os.Args`, js2rust generators, C# base-class return types and fields; use net10.0 for dotnet checks.
+
