@@ -13422,3 +13422,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust のジェネレーター(`function*`)、C# の基底クラスのリスト、Go の `recover()`、RPoem の poem `cookie` が引く chrono。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust generators, C# lists of a base class, Go `recover()`, chrono pulled by poem's cookie feature; use net10.0 for dotnet checks.
 
+
+## 2026-12-09 cs2rust: 基底クラス型の変数・引数・リスト
+
+**日本語**: C# で基底クラス型の変数・引数・リスト(`List<Shape>`・`Show(Shape x)`・`foreach (Shape s in ..)`)が使われているとき、基底クラスの `virtual`/`abstract` メソッドからインターフェース `IShape` を自動で作り、基底クラスと派生クラスに実装させ、型の使用箇所を `IShape` に置き換える(あとは前回までのインターフェースの変換で `Vec<Box<dyn IShape>>`・`&dyn IShape` になる)。実測: `dotnet run`(net10.0)と出力一致(`19|4`)、試験229件成功(回帰試験1件追加)。制限: 基底クラスのフィールドを外から読む・書く使い方、基底クラス型の戻り値・フィールド、`virtual` でない(隠す)メソッド、多段の継承での中間クラス型の変数は未対応。
+
+**English**: When C# code uses a base class type for variables, parameters or lists (`List<Shape>`, `Show(Shape x)`, `foreach (Shape s in ..)`), cs2rust now builds an interface `IShape` from the base class's `virtual`/`abstract` methods, makes the base and derived classes implement it, and rewrites the type uses to `IShape` (the earlier interface support then yields `Vec<Box<dyn IShape>>` and `&dyn IShape`). Verified against `dotnet run` (net10.0): `19|4`; 229 tests pass (one regression test added). Limits: reading or writing base-class fields from outside, base-class return types and fields, non-virtual (hidden) methods, and variables typed as an intermediate class in multi-level hierarchies are unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust のジェネレーター(`function*`)、C# の基底クラス型の戻り値・フィールド、Go の `recover()`、poem の `cookie` が引く chrono。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust generators, C# base-class return types and fields, Go `recover()`, chrono via poem's cookie feature; use net10.0 for dotnet checks.
+
