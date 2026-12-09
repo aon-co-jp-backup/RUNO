@@ -13773,3 +13773,7 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の巡回の続きです。PORTING.md 末尾を読み、次は py2rust の文字列リスト(`Vec<String>` のメソッド)、辞書のフィールド。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: py2rust string lists (`Vec<String>` methods) and dict fields.
 
+
+## 2026-12-09 巡回終了時点の再開メッセージ / Resume at patrol end
+**日本語**: pl2pl の py2rust 文字列リストが途中(`'b' in names` の print・`insert` の `.to_string()`・`', '.join` の print)。`F:\_work_fresh\pytest2\i.py` を `pl2pl py2rust oi --out oi/out` で変換し rustc で通るまで進めてください。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
+**English**: py2rust string lists are unfinished (print of `'b' in names`, `.to_string()` on `insert`, print with `', '.join`). Convert `F:\_work_fresh\pytest2\i.py` and iterate until rustc passes and output matches Python.
