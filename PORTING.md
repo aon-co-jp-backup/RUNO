@@ -13521,3 +13521,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の `!int.TryParse`、Go の `fmt.Scanln`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。dotnet 検証は net10.0、stdin 試験は `cmd /c` リダイレクト。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# `!int.TryParse`, Go `fmt.Scanln`, js2rust generators, C# base-class return types and fields.
 
+
+## 2026-12-09 go2rust: fmt.Scanln
+
+**日本語**: Go の `fmt.Scanln(&a, &b)` を `fmt.Scan` と同じく空白区切りの読み取り(`__scan`)に変換する。実測: `go run` と出力一致(`6 2`)。制限: 行末で止まる Scanln の厳密な動作(足りない入力でのエラー)は再現せず、戻り値(`n, err := fmt.Scanln`)は未対応。
+
+**English**: `fmt.Scanln(&a, &b)` is converted like `fmt.Scan` (whitespace-separated `__scan`). Verified against `go run` (`6 2`). Limit: Scanln's strict end-of-line behaviour (errors on missing input) is not reproduced, and return values (`n, err := fmt.Scanln`) are unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の `!int.TryParse`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド、Go の `bufio.NewReader`。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# `!int.TryParse`, js2rust generators, C# base-class return types, Go `bufio.NewReader`.
+
