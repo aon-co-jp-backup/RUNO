@@ -13380,3 +13380,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の `defer func() {}()`、js2rust のジェネレーター・async、C# の基底クラスのリスト。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go `defer func() {}()`, js2rust generators and async, C# lists of a base class; use net10.0 for dotnet checks.
 
+
+## 2026-12-09 go2rust: defer func() { .. }()
+
+**日本語**: 関数の本体の直下にある複数行の `defer func() { .. }()` を、本体を `if true { .. }` のブロックにして関数の最後へ(1行の `defer` と合わせて逆順に)並べ直す。実測: `go run` と出力一致(`body|first-registered-last-run|bye|really`)、試験227件成功(回帰試験1件追加)。制限: 引数つきの `defer func(x int) { .. }(v)`、`recover()` を使う形、途中の `return`・パニックでは実行されない近似は変わらない。
+
+**English**: go2rust moves a multi-line `defer func() { .. }()` directly in a function body to the end of the function as an `if true { .. }` block, in reverse order together with one-line defers. Verified against `go run` (`body|first-registered-last-run|bye|really`); 227 tests pass (one regression test added). Limits: `defer func(x int) { .. }(v)` with arguments and `recover()` are unsupported, and the approximation that defers do not run on early `return` or panic is unchanged.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust のジェネレーター・async、C# の基底クラスのリスト、Go の `recover()`。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust generators and async, C# lists of a base class, Go `recover()`; use net10.0 for dotnet checks.
+
