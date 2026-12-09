@@ -13407,7 +13407,7 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 ## 2026-12-09 open-upstream-watch: chrono への直接依存をやめた
 
-**日本語**: 保守終了の `chrono`(RUSTSEC-2026-0543)への**直接の依存を外し**、UTC の時刻文字列(`YYYY-MM-DDTHH:MM:SSZ`)を標準ライブラリだけで作る関数 `rfc3339_from_unix` に置き換えた(`7da6d5b` 以降、コミットは `git log` 参照)。日付は civil-from-days の方法で計算し、1970-01-01・うるう日 2000-02-29・2023-11-14・2026-12-31 の試験を追加。`cargo test` 全件成功(9グループ)。**ただし `cargo audit` の `chrono` はまだ残る**: `poem` の `cookie` 機能が `chrono` を引き込むため(`cargo tree -i chrono`)。クッキーを使っているので機能は外せず、解消には poem(RPoem)側の対応が要る。
+**日本語**: 保守終了の `chrono`(RUSTSEC-2026-0543)への**直接の依存を外し**、UTC の時刻文字列(`YYYY-MM-DDTHH:MM:SSZ`)を標準ライブラリだけで作る関数 `rfc3339_from_unix` に置き換えた(`c5e7436`)。日付は civil-from-days の方法で計算し、1970-01-01・うるう日 2000-02-29・2023-11-14・2026-12-31 の試験を追加。`cargo test` 全件成功(9グループ)。**ただし `cargo audit` の `chrono` はまだ残る**: `poem` の `cookie` 機能が `chrono` を引き込むため(`cargo tree -i chrono`)。クッキーを使っているので機能は外せず、解消には poem(RPoem)側の対応が要る。
 
 **English**: I removed the **direct dependency** on the unmaintained `chrono` (RUSTSEC-2026-0543) and replaced it with a std-only function `rfc3339_from_unix` that builds the UTC string (`YYYY-MM-DDTHH:MM:SSZ`) using the civil-from-days method, with tests for 1970-01-01, the leap day 2000-02-29, 2023-11-14 and 2026-12-31. `cargo test` passes (9 groups). **`chrono` still appears in `cargo audit`**: the `cookie` feature of `poem` pulls it in (`cargo tree -i chrono`). The server uses cookies, so the feature cannot be dropped; clearing it needs a change on the poem (RPoem) side.
 
