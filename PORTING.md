@@ -13548,3 +13548,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は他の変換器(c2go・rust2go・vba など)の `for` + `continue` の同種の不具合の確認、js2rust のジェネレーター、C# の基底クラス型の戻り値、Go の `bufio.NewReader`。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: check other converters for the same for+continue bug, js2rust generators, C# base-class return types, Go `bufio.NewReader`.
 
+
+## 2026-12-09 for + continue の確認(c2py / c2go / c2f)
+
+**日本語**: C の `for` + `continue` を c2py(`for i in range`)・c2go(Go の `for`)・c2f(`do` + `cycle`)で確認した。どれもネイティブの `for` / `do` に変換されるので、go2rust・js2rust・cs2rust のような `while` 化による不具合はない(コードは読んで確認、実行比較は未実施)。
+
+**English**: Checked C `for` + `continue` in c2py (`for i in range`), c2go (native Go `for`) and c2f (`do` + `cycle`). All map to native loops, so they lack the while-conversion bug of go2rust, js2rust and cs2rust (confirmed by reading the output; no execution comparison run).
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust のジェネレーター、C# の基底クラス型の戻り値、Go の `bufio.NewReader`。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust generators, C# base-class return types, Go `bufio.NewReader`.
+
