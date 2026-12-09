@@ -13467,3 +13467,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の `bufio`・`os.Args`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go `bufio` and `os.Args`, js2rust generators, C# base-class return types and fields; use net10.0 for dotnet checks.
 
+
+## 2026-12-09 go2rust: bufio.Scanner(標準入力)と os.Args
+
+**日本語**: Go の `sc := bufio.NewScanner(os.Stdin)` と `for sc.Scan() { ... sc.Text() ... }` を `for __line in std::io::stdin().lines()...`(`sc.Text()` は `__line.as_str()`)に、`len(os.Args)` を `(std::env::args().count() as i64)`、`os.Args[1]` を `std::env::args().nth(1).unwrap_or_default()` に変換する。実測: 3行の標準入力と引数 `hello` で `go run` と出力一致(`2|hello|1 a|2 b|3 c`)、試験234件成功(回帰試験1件追加)。直した点: `for sc.Scan() {` が汎用の `for 条件 {`(while)に先に取られていたため、スキャナー用の分岐を前へ移した。制限: `sc.Err()`・`sc.Buffer()`・`bufio.NewReader`・`fmt.Scan`・`os.Args[1:]` は未対応、複数のスキャナーは区別せず同じ標準入力として扱う。
+
+**English**: go2rust converts `sc := bufio.NewScanner(os.Stdin)` with `for sc.Scan() { ... sc.Text() ... }` into `for __line in std::io::stdin().lines()...` (`sc.Text()` becomes `__line.as_str()`), `len(os.Args)` into `(std::env::args().count() as i64)` and `os.Args[1]` into `std::env::args().nth(1).unwrap_or_default()`. Verified with three lines on stdin and the argument `hello`: identical to `go run` (`2|hello|1 a|2 b|3 c`); 234 tests pass (one regression test added). Fixed on the way: `for sc.Scan() {` was first taken by the generic `for cond {` (while) branch, so the scanner branch was moved earlier. Limits: `sc.Err()`, `sc.Buffer()`, `bufio.NewReader`, `fmt.Scan` and `os.Args[1:]` are unsupported, and several scanners are all treated as the same stdin.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の `fmt.Scan`・`bufio.NewReader`・`os.Args[1:]`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go `fmt.Scan`, `bufio.NewReader`, `os.Args[1:]`, js2rust generators, C# base-class return types and fields; use net10.0 for dotnet checks.
+
