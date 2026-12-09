@@ -13485,3 +13485,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の `fmt.Scanln`・`bufio.NewReader`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。標準入力の試験は PowerShell のパイプを使わない(BOM)。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go `fmt.Scanln` and `bufio.NewReader`, js2rust generators, C# base-class return types and fields; do not pipe stdin through PowerShell (BOM); use net10.0 for dotnet checks.
 
+
+## 2026-12-09 cs2rust: Console.ReadLine・int.Parse・Main の args
+
+**日本語**: C# の `Console.ReadLine()` を `__read_line().unwrap_or_default()`(標準入力の1行、末尾の改行を除く)に、`int.Parse(x)`・`long.Parse`・`double.Parse`・`float.Parse` を `(x).trim().parse::<i32>().unwrap()` などに、`while ((line = Console.ReadLine()) != null)` を `while let Some(line) = __read_line()` に、`static void Main(string[] args)` の `args` を `std::env::args().skip(1)` に変換する。`string line = Console.ReadLine();` は `String` で宣言する。補助関数 `__read_line` は使われたときだけ出力の末尾へ付く。実測: `dotnet run`(net10.0)と出力一致(`0|42|3|first|second`、標準入力は `cmd /c` のリダイレクト)、試験236件成功(回帰試験1件追加)。制限: `int.TryParse`・`Convert.ToInt32`・`Console.Read`・`Console.In` は未対応、不正な数値は Rust ではパニックする(C# は例外)。
+
+**English**: cs2rust converts `Console.ReadLine()` to `__read_line().unwrap_or_default()` (one stdin line without the trailing newline), `int.Parse(x)`, `long.Parse`, `double.Parse` and `float.Parse` to `(x).trim().parse::<i32>().unwrap()` and so on, `while ((line = Console.ReadLine()) != null)` to `while let Some(line) = __read_line()`, and the `args` of `static void Main(string[] args)` to `std::env::args().skip(1)`. `string line = Console.ReadLine();` is declared as `String`. The helper `__read_line` is appended only when used. Verified against `dotnet run` (net10.0): `0|42|3|first|second` with stdin redirected through `cmd /c`; 236 tests pass (one regression test added). Limits: `int.TryParse`, `Convert.ToInt32`, `Console.Read` and `Console.In` are unsupported, and an invalid number panics in Rust (C# throws).
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の `int.TryParse`・`Convert.ToInt32`、Go の `fmt.Scanln`・`bufio.NewReader`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。標準入力の試験は PowerShell のパイプを使わず `cmd /c` のリダイレクト。dotnet の検証は net10.0。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# `int.TryParse` and `Convert.ToInt32`, Go `fmt.Scanln` and `bufio.NewReader`, js2rust generators, C# base-class return types and fields; test stdin through `cmd /c` redirection, not PowerShell pipes; use net10.0 for dotnet checks.
+
