@@ -13539,3 +13539,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド、Go の `bufio.NewReader`、他の言語の `for` + `continue` で同種の不具合がないかの確認(go2rust・js2rust)。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust generators, C# base-class return types, Go `bufio.NewReader`, and check go2rust/js2rust for the same for+continue bug.
 
+
+## 2026-12-09 go2rust / js2rust: for 内の continue の無限ループ修正
+
+**日本語**: Go と JavaScript の C 形式 `for`(`for i := 0; i < n; i++`)を `while` にした出力では、`continue` がカウンターの更新を飛ばして無限ループになっていた(巡回で発見)。更新を条件の評価の側(`while { if !__first { i += 1; } __first = false; i < n } { ... }`)に移し、`continue` でも必ず進むようにした。内側の別のループの `continue` にも影響しない。実測: Go(`go run`)・JavaScript(RNode.js)と出力一致(どちらも `9`)、試験240件成功(回帰試験1件追加、既存3件の期待値を更新)。cs2rust は前の巡回で `continue` の前に更新を入れる方式で修正済み。
+
+**English**: In go2rust and js2rust, C-style `for` loops emitted as `while` skipped the counter update on `continue` and looped forever (found during patrol). The update now lives in the condition (`while { if !__first { i += 1; } __first = false; i < n } { ... }`), so `continue` always advances and loops nested inside are unaffected. Verified against Go (`go run`) and JavaScript (RNode.js): both print `9`; 240 tests pass (one regression test added, three expectations updated). cs2rust was fixed earlier by emitting the update before `continue`.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は他の変換器(c2go・rust2go・vba など)の `for` + `continue` の同種の不具合の確認、js2rust のジェネレーター、C# の基底クラス型の戻り値、Go の `bufio.NewReader`。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: check other converters for the same for+continue bug, js2rust generators, C# base-class return types, Go `bufio.NewReader`.
+
