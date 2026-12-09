@@ -13476,3 +13476,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の `fmt.Scan`・`bufio.NewReader`・`os.Args[1:]`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go `fmt.Scan`, `bufio.NewReader`, `os.Args[1:]`, js2rust generators, C# base-class return types and fields; use net10.0 for dotnet checks.
 
+
+## 2026-12-09 go2rust: fmt.Scan と os.Args[1:]
+
+**日本語**: Go の `fmt.Scan(&n, &x)` を `n = __scan(); x = __scan();` に変換し、空白区切りの標準入力から1語ずつ読む補助関数 `__scan<T: FromStr>()` を出力の末尾へ付ける(使われたときだけ)。文字列の変数(`var name string`)は `&str` で表しているので、読んだ文字列を `Box::leak` して借用にする(小さい入力向けの近似)。`os.Args[1:]` は `std::env::args().skip(1).collect::<Vec<String>>()`。実測: `go run` と出力一致(`42 3 bob`、入力 `21 1.5` と `bob`)、試験235件成功(回帰試験1件追加)。**検証の注意**: PowerShell のパイプで標準入力を渡すと先頭に BOM が付いて数値の解析に失敗する。標準入力を渡す試験は `cmd /c "exe < in.txt"` か、BOM なしのファイルのリダイレクトを使う。制限: 読み込みに失敗すると `expect` でパニックする(Go は 0 を返す)、`fmt.Scanln`・`fmt.Scanf`・`bufio.NewReader` は未対応。
+
+**English**: go2rust converts `fmt.Scan(&n, &x)` to `n = __scan(); x = __scan();` and appends, only when used, a helper `__scan<T: FromStr>()` that reads whitespace-separated tokens from stdin. String variables (`var name string`) are represented as `&str`, so the token is `Box::leak`ed into a borrow (an approximation fine for small inputs). `os.Args[1:]` becomes `std::env::args().skip(1).collect::<Vec<String>>()`. Verified against `go run` (`42 3 bob` for input `21 1.5` and `bob`); 235 tests pass (one regression test added). **Testing note**: piping stdin through PowerShell prepends a BOM and breaks number parsing; use `cmd /c "exe < in.txt"` or a redirected file without BOM. Limits: a read failure panics through `expect` (Go leaves 0), and `fmt.Scanln`, `fmt.Scanf` and `bufio.NewReader` are unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の `fmt.Scanln`・`bufio.NewReader`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。標準入力の試験は PowerShell のパイプを使わない(BOM)。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go `fmt.Scanln` and `bufio.NewReader`, js2rust generators, C# base-class return types and fields; do not pipe stdin through PowerShell (BOM); use net10.0 for dotnet checks.
+
