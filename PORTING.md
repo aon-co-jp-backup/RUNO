@@ -13371,3 +13371,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の複数行クロージャ・`defer func() {}()`、js2rust のジェネレーター・async、C# の基底クラスのリスト(継承のインターフェース化)。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go multi-line closures and `defer func() {}()`, js2rust generators and async, C# lists of a base class (turning inheritance into interfaces); use net10.0 for dotnet checks.
 
+
+## 2026-12-09 go2rust: 複数行のクロージャ
+
+**日本語**: Go の `add := func(n int) int { .. }`(本体が複数行、`if` や `return` を含む)を `let mut add = |n: i64| -> i64 { .. };` に変換する。外の変数を書き換えるクロージャ(`count += n`)も動く(`let mut` にするため)。実測: `go run` と出力一致(`7|0 1 7`)、試験226件成功(回帰試験1件追加)。制限: 引数と戻り値が基本型のものだけ。複数行のクロージャの本体では整数リテラルを小数に直さない(`float64` を返すものは自分で `.0` を確認)。外の変数を書き換えるクロージャは `impl Fn` の引数には渡せない(`FnMut`)。`defer func() { .. }()` は未対応。
+
+**English**: go2rust converts Go `add := func(n int) int { .. }` with a multi-line body (including `if` and `return`) to `let mut add = |n: i64| -> i64 { .. };`. Closures that modify outer variables (`count += n`) work because the binding is `let mut`. Verified against `go run` (`7|0 1 7`); 226 tests pass (one regression test added). Limits: basic-type parameters and results only; integer literals in multi-line closure bodies are not turned into floats (check `.0` yourself for `float64` results); a closure that modifies outer variables cannot be passed to an `impl Fn` parameter (it is `FnMut`); `defer func() { .. }()` is unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の `defer func() {}()`、js2rust のジェネレーター・async、C# の基底クラスのリスト。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go `defer func() {}()`, js2rust generators and async, C# lists of a base class; use net10.0 for dotnet checks.
+
