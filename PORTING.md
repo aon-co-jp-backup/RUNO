@@ -13458,3 +13458,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の構造体の float64 フィールドの整数リテラル、`bufio`・`os.Args`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go integer literals for float64 struct fields, `bufio`, `os.Args`, js2rust generators, C# base-class return types and fields; use net10.0 for dotnet checks.
 
+
+## 2026-12-09 go2rust: 構造体の float64 フィールドの整数リテラル
+
+**日本語**: 構造体の `W float64` のようなフィールドについて、`a.W = 4` を `a.W = 4.0`、`a.W * 2` を `a.W * 2.0`、`3 + a.W` を `3.0 + a.W` にする(フィールド名で判定するため、別の構造体の同名の整数フィールドがあると誤って小数にする可能性がある)。実測: `go run` と出力一致(`4 8 7 4`)、試験233件成功(回帰試験1件追加)。制限: 同名で型が違うフィールド、入れ子の構造体のフィールド、ポインター経由の代入は未対応。
+
+**English**: For struct fields such as `W float64`, go2rust turns `a.W = 4` into `a.W = 4.0`, `a.W * 2` into `a.W * 2.0` and `3 + a.W` into `3.0 + a.W`. The decision is made by field name, so a same-named integer field in another struct could be mistaken for a float. Verified against `go run` (`4 8 7 4`); 233 tests pass (one regression test added). Limits: same-named fields of different types, fields of nested structs and assignments through pointers are unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の `bufio`・`os.Args`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go `bufio` and `os.Args`, js2rust generators, C# base-class return types and fields; use net10.0 for dotnet checks.
+
