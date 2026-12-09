@@ -13503,3 +13503,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の `Convert.ToInt32`・`!int.TryParse`、Go の `fmt.Scanln`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。標準入力の試験は `cmd /c` のリダイレクト。dotnet の検証は net10.0。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# `Convert.ToInt32` and `!int.TryParse`, Go `fmt.Scanln`, js2rust generators, C# base-class return types and fields; test stdin through `cmd /c` redirection; use net10.0 for dotnet checks.
 
+
+## 2026-12-09 cs2rust: Convert.ToInt32 / ToInt64 / ToDouble / ToString
+
+**日本語**: C# の `Convert.ToInt32(x)` を、文字列(リテラル・文字列変数・`Console.ReadLine()`)なら `(x).trim().parse::<i32>().unwrap()`、小数の変数・リテラルなら C# と同じ偶数丸めの `((x).round_ties_even() as i32)`、それ以外は `((x) as i32)` に変換する(`ToInt64`・`ToDouble`・`ToString` も)。実測: `dotnet run`(net10.0)と出力一致(`47|1.5|41`、`2.5→2`・`3.5→4` の偶数丸めを含む)、試験238件成功(回帰試験1件追加)。制限: 型が分からない式(メソッドの戻り値など)は整数として扱う(小数だと切り捨てになり C# と違う)、`Convert.ToInt32(s, 16)` の基数指定・`ToBoolean` は未対応。
+
+**English**: cs2rust converts `Convert.ToInt32(x)` to `(x).trim().parse::<i32>().unwrap()` for strings (literals, string variables, `Console.ReadLine()`), to `((x).round_ties_even() as i32)` for float variables and literals (the same banker's rounding as C#), and to `((x) as i32)` otherwise; `ToInt64`, `ToDouble` and `ToString` likewise. Verified against `dotnet run` (net10.0): `47|1.5|41` including the banker's rounding `2.5 to 2` and `3.5 to 4`; 238 tests pass (one regression test added). Limits: expressions of unknown type (such as method return values) are treated as integers (a float would be truncated, unlike C#), and radix forms such as `Convert.ToInt32(s, 16)` and `ToBoolean` are unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の `!int.TryParse`・`Math.Round` の偶数丸め、Go の `fmt.Scanln`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。標準入力の試験は `cmd /c` のリダイレクト。dotnet の検証は net10.0。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# `!int.TryParse` and `Math.Round` banker's rounding, Go `fmt.Scanln`, js2rust generators, C# base-class return types and fields; test stdin through `cmd /c` redirection; use net10.0 for dotnet checks.
+
