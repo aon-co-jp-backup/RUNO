@@ -13674,3 +13674,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は 2RPoRea・2RFastAPI の見直し、C# の `zoo[0].Legs = 5`。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: review 2RPoRea and 2RFastAPI, and C# `zoo[0].Legs = 5`.
 
+
+## 2026-12-09 2RFastAPI / 2RPoRea の試験の確認と実行手順
+
+**日本語**: 2RPoRea は `python -m pytest` で136件成功。2RFastAPI は Windows の素の Python では `tofastapi`(兄弟の 2FastAPI)や `rfastapi`・`sqlalchemy` が無くてコレクション失敗になる(リネーム後の古い editable install でもある)。WSL(Ubuntu-24.04)の仮想環境 `/root/v2r`(pytest・fastapi・sqlalchemy・httpx・jinja2・uvicorn・libcst・flask・flask-jwt-extended・flask-sqlalchemy・marshmallow など)で、次の形で **33件すべて成功**を確認した: `cd /mnt/f/2RFastAPI && PYTHONPATH=/mnt/f/2RFastAPI/src:/mnt/f/2FastAPI/src:/mnt/f/RFastAPI/python /root/v2r/bin/python -m pytest -q`。コードの変更なし。
+
+**English**: 2RPoRea passes 136 tests with `python -m pytest`. On plain Windows Python, 2RFastAPI fails at collection because `tofastapi` (sibling 2FastAPI), `rfastapi` and `sqlalchemy` are missing (the old editable install is also stale after the rename). In a WSL (Ubuntu-24.04) virtual environment `/root/v2r` (pytest, fastapi, sqlalchemy, httpx, jinja2, uvicorn, libcst, flask, flask-jwt-extended, flask-sqlalchemy, marshmallow and so on) **all 33 tests pass** with: `cd /mnt/f/2RFastAPI && PYTHONPATH=/mnt/f/2RFastAPI/src:/mnt/f/2FastAPI/src:/mnt/f/RFastAPI/python /root/v2r/bin/python -m pytest -q`. No code changes.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の `zoo[0].Legs = 5`、2RFastAPI の `validate()`・リレーションの対応。2RFastAPI の試験は上の WSL の手順で実行。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# `zoo[0].Legs = 5` and 2RFastAPI `validate()` and relations; run the 2RFastAPI tests with the WSL command above.
+
