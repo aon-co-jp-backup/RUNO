@@ -13512,3 +13512,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の `!int.TryParse`・`Math.Round` の偶数丸め、Go の `fmt.Scanln`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。標準入力の試験は `cmd /c` のリダイレクト。dotnet の検証は net10.0。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# `!int.TryParse` and `Math.Round` banker's rounding, Go `fmt.Scanln`, js2rust generators, C# base-class return types and fields; test stdin through `cmd /c` redirection; use net10.0 for dotnet checks.
 
+
+## 2026-12-09 cs2rust: Math.Round / Math.Truncate
+
+**日本語**: C# の `Math.Round(x)`(偶数丸め)を `(x as f64).round_ties_even()`、`Math.Truncate(x)` を `.trunc()` に変換する。実測: `dotnet run`(net10.0)と出力一致(`2|4|-2|-3`)、試験238件成功。制限: 桁数つきの `Math.Round(x, 2)` は未対応(`2.675` を C# は `2.68` にするが、2進小数のままだと `2.67` になり結果が違うため、あえて TODO のまま)。
+
+**English**: cs2rust converts `Math.Round(x)` (banker's rounding) to `(x as f64).round_ties_even()` and `Math.Truncate(x)` to `.trunc()`. Verified against `dotnet run` (net10.0): `2|4|-2|-3`; 238 tests pass. Limit: `Math.Round(x, 2)` with digits is left as a TODO on purpose (C# gives `2.68` for `2.675` while binary scaling gives `2.67`).
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# の `!int.TryParse`、Go の `fmt.Scanln`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。dotnet 検証は net10.0、stdin 試験は `cmd /c` リダイレクト。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# `!int.TryParse`, Go `fmt.Scanln`, js2rust generators, C# base-class return types and fields.
+
