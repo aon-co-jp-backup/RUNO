@@ -13353,3 +13353,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の複数行クロージャ・`defer func() {}()`、文字列のスライスを返す関数、C# の `List<IShape>`、js2rust のジェネレーター・async。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go multi-line closures and `defer func() {}()`, string-slice returns, C# `List<IShape>`, js2rust generators and async; use net10.0 for dotnet checks.
 
+
+## 2026-12-09 cs2rust: インターフェースのリスト(List<IShape>)
+
+**日本語**: C# の `List<IShape> shapes = new List<IShape>();` を `Vec<Box<dyn IShape>>` に、`shapes.Add(new Sq(3));` を `shapes.push(Box::new(Sq::new(3.0)));` に、`foreach (IShape s in shapes)` を `for s in shapes.iter()` に変換する(トレイトオブジェクトの多態)。あわせて `double total = 0;` を `let mut total: f64 = 0.0;` に直した(以前は型エラー)。実測: `dotnet run`(net10.0)と出力一致(`19|2`)、試験225件成功(回帰試験1件追加)。制限: インターフェース型のリストだけ(基底クラスのリストは、継承をインターフェースにしていないため未対応)、リストの初期化子 `{ new Sq(1), .. }`・要素の更新は未対応。
+
+**English**: C# `List<IShape> shapes = new List<IShape>();` becomes `Vec<Box<dyn IShape>>`, `shapes.Add(new Sq(3));` becomes `shapes.push(Box::new(Sq::new(3.0)));` and `foreach (IShape s in shapes)` becomes `for s in shapes.iter()` (trait-object polymorphism). Also `double total = 0;` is now `let mut total: f64 = 0.0;` (it was a type error). Verified against `dotnet run` (net10.0): `19|2`; 225 tests pass (one regression test added). Limits: interface-typed lists only (lists of a base class are unsupported because inheritance is flattened, not turned into interfaces), and list initialisers `{ new Sq(1), .. }` and element updates are unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# のリスト初期化子(`new List<IShape> { .. }`)、Go の複数行クロージャ・`defer func() {}()`、js2rust のジェネレーター・async。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# list initialisers, Go multi-line closures and `defer func() {}()`, js2rust generators and async; use net10.0 for dotnet checks.
+
