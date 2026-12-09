@@ -13449,3 +13449,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の float 変数の登録(`var x float64`・`x := 1.5`・float64 の引数)、`bufio`・`os.Args`、js2rust のジェネレーター。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go float variable tracking (`var x float64`, `x := 1.5`, float64 parameters), `bufio`, `os.Args`, js2rust generators; use net10.0 for dotnet checks.
 
+
+## 2026-12-09 go2rust: float64 変数の登録(整数リテラルを小数にする)
+
+**日本語**: `var a float64`・`b := 1.5`・`b := float64(..)`・float64 の引数・`ParseFloat` の結果を float64 の変数として関数ごとに覚え、`a = 3` を `a = 3.0`、`a*2 + b*4` を `a*2.0 + b*4.0`、`x / 2` を `x / 2.0` にする(Go の型なし定数の挙動)。関数ごとに表を空にするので、別の関数の同名の変数には影響しない(最初の実装では引数 `x` が別の関数の `x * 2` に漏れて壊れ、既存の試験で見つけて直した)。実測: `go run` と出力一致(`12 4.5`)、試験232件成功(回帰試験1件追加)。制限: 式の中の変数どうしの型推論はしない(`float64(n) * 2` のような型変換の式、構造体のフィールドの float64 は未対応)、クロージャの中で同名の整数引数を使う場合は区別できない。
+
+**English**: go2rust now remembers, per function, variables of type float64 (`var a float64`, `b := 1.5`, `b := float64(..)`, float64 parameters and `ParseFloat` results) and turns integer literals next to them into floats: `a = 3` becomes `a = 3.0`, `a*2 + b*4` becomes `a*2.0 + b*4.0` and `x / 2` becomes `x / 2.0` (Go's untyped-constant behaviour). The table is cleared at every function, so a same-named variable in another function is unaffected (the first implementation leaked parameter `x` into another function's `x * 2`; an existing test caught it and it is fixed). Verified against `go run` (`12 4.5`); 232 tests pass (one regression test added). Limits: no type inference across expressions (`float64(n) * 2` conversions, float64 struct fields), and a same-named integer parameter inside a closure cannot be told apart.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の構造体の float64 フィールドの整数リテラル、`bufio`・`os.Args`、js2rust のジェネレーター、C# の基底クラス型の戻り値・フィールド。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go integer literals for float64 struct fields, `bufio`, `os.Args`, js2rust generators, C# base-class return types and fields; use net10.0 for dotnet checks.
+
