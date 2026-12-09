@@ -13389,3 +13389,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は js2rust のジェネレーター・async、C# の基底クラスのリスト、Go の `recover()`。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: js2rust generators and async, C# lists of a base class, Go `recover()`; use net10.0 for dotnet checks.
 
+
+## 2026-12-09 cargo update で脆弱性を一括解消(6リポジトリ)
+
+**日本語**: `serde_json` 1.0.157 の更新のあとに `cargo audit` を実行すると、手元のクローンにはほかの脆弱性(lettre 0.11.22 の6件、h2・quinn-proto・quinn-udp・url・webpki-roots・tokio など)が残っていたため、未コミット変更のない6リポジトリで `cargo update`(semver 互換のみ)→ `cargo test --locked` 全件成功 → push した。**`cargo audit` の指摘が0になった**: RS-Ops(`f292d23`)・RS-Red(`e057e88`)・aruaru-tokyo(`2d1e570`)。**一部が残る**: Reaxt(`819c44c`、RUSTSEC-2025-0134・2025-0141・2026-0543)・pdf-r2l-rs(`ca4b3ae`、2026-0192・0370〜0372・0543)・webeditor-sftp(`61841b3`、2026-0002・0253・0370〜0372・0543)。残りは依存の版の指定(`Cargo.toml`)の変更か、修正版のない保守終了の依存が原因で、`cargo update` だけでは直らない。本番バイナリは入れ替えていない。
+
+**English**: After the `serde_json` 1.0.157 update, `cargo audit` still showed other vulnerabilities in the local clones (six lettre 0.11.22 advisories, h2, quinn-proto, quinn-udp, url, webpki-roots, tokio and more). In six repositories without uncommitted changes I ran `cargo update` (semver-compatible only), then `cargo test --locked` (all pass) and pushed. **`cargo audit` now reports nothing** for RS-Ops (`f292d23`), RS-Red (`e057e88`) and aruaru-tokyo (`2d1e570`). **Some remain**: Reaxt (`819c44c`: RUSTSEC-2025-0134, 2025-0141, 2026-0543), pdf-r2l-rs (`ca4b3ae`: 2026-0192, 0370-0372, 0543) and webeditor-sftp (`61841b3`: 2026-0002, 0253, 0370-0372, 0543). The remainder needs version requirement changes in `Cargo.toml` or concerns unmaintained dependencies with no fixed release, so `cargo update` alone cannot fix them. No production binaries were swapped.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は(1)Reaxt・pdf-r2l-rs・webeditor-sftp に残る cargo audit の指摘(`Cargo.toml` の版の指定の更新、メジャー更新は試験で確認)、(2)他の未コミット変更のないクローンへの `cargo update`+`cargo audit`、(3)pl2pl の変換系の続き(js2rust のジェネレーター・async、C# の基底クラスのリスト、Go の `recover()`)。dotnet の検証は net10.0。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: (1) remaining cargo audit findings in Reaxt, pdf-r2l-rs and webeditor-sftp, (2) `cargo update` + `cargo audit` in other clean clones, (3) pl2pl converter work.
+
