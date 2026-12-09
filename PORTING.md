@@ -13362,3 +13362,12 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は C# のリスト初期化子(`new List<IShape> { .. }`)、Go の複数行クロージャ・`defer func() {}()`、js2rust のジェネレーター・async。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: C# list initialisers, Go multi-line closures and `defer func() {}()`, js2rust generators and async; use net10.0 for dotnet checks.
 
+
+## 2026-12-09 cs2rust: インターフェースのリストの初期化子
+
+**日本語**: `new List<IShape> { new Sq(1), new Rect(1, 4) }` を `vec![Box::new(Sq::new(1.0)), Box::new(Rect::new(1.0, 4.0))]`(`Vec<Box<dyn IShape>>`)に変換する。実測: `dotnet run`(net10.0)と出力一致(`24|4`)、試験225件成功(回帰試験を拡張)。制限: 初期化子の要素が `new X(..)` のような式のときだけ。要素の更新・削除、基底クラスのリストは未対応。
+
+**English**: `new List<IShape> { new Sq(1), new Rect(1, 4) }` converts to `vec![Box::new(Sq::new(1.0)), Box::new(Rect::new(1.0, 4.0))]` (`Vec<Box<dyn IShape>>`). Verified against `dotnet run` (net10.0): `24|4`; 225 tests pass (regression test extended). Limits: elements must be expressions such as `new X(..)`; element updates and removals, and lists of a base class, are unsupported.
+
+**再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は Go の複数行クロージャ・`defer func() {}()`、js2rust のジェネレーター・async、C# の基底クラスのリスト(継承のインターフェース化)。dotnet の検証は net10.0。serde_json の残りは未コミット変更のあるクローンのみ。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: Go multi-line closures and `defer func() {}()`, js2rust generators and async, C# lists of a base class (turning inheritance into interfaces); use net10.0 for dotnet checks.
+
