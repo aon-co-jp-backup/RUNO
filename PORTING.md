@@ -13398,3 +13398,6 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 **再開メッセージ / Resume**: 前の続きです。PORTING.md 末尾を読み、次は(1)Reaxt・pdf-r2l-rs・webeditor-sftp に残る cargo audit の指摘(`Cargo.toml` の版の指定の更新、メジャー更新は試験で確認)、(2)他の未コミット変更のないクローンへの `cargo update`+`cargo audit`、(3)pl2pl の変換系の続き(js2rust のジェネレーター・async、C# の基底クラスのリスト、Go の `recover()`)。dotnet の検証は net10.0。実測してから完了、秘密なし、新RESTなし、日本語のみ。 / Continuing: (1) remaining cargo audit findings in Reaxt, pdf-r2l-rs and webeditor-sftp, (2) `cargo update` + `cargo audit` in other clean clones, (3) pl2pl converter work.
 
+
+**追記 / Update (2026-12-09 午前)**: open-upstream-watch も `cargo update`(`cargo audit` の指摘 10 件→1 件、残りは RUSTSEC-2026-0543)、試験全件成功、push 済み。rsa-rs は指摘 0 のため変更なし、realdata.pro は `Cargo.lock` を git で管理していないため変更なし(指摘 6 件は手元の lock 由来)。 / open-upstream-watch was also updated with `cargo update` (audit findings 10 down to 1; the remaining one is RUSTSEC-2026-0543), all tests pass, pushed. rsa-rs has no findings so it is unchanged; realdata.pro does not track `Cargo.lock` in git, so nothing changed there (its 6 findings come from the local lock).
+
