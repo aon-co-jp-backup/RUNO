@@ -14013,3 +14013,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RMojo `2f8244b`)**: 特殊メソッド __str__(print・str()・f-string)。リストに入るクラスの欄が別クラスだと Mojo がコンパイルを止める既存の不具合を修正。全21見本が実 Mojo・RMojo で一致。次: 継承、__eq__ などの特殊メソッド。VPS ff 済み。*RMojo `2f8244b`: __str__; 21/21 match.*
 
 - **追記 / Update (RS-Sync `0b49a70`, aruaru-db `75093f5`)**: パスフレーズ付き秘密鍵を利用側から使えるように。RS-Sync は `RS_SYNC_SFTP_KEY_PASSPHRASE_FILE` / `RS_SYNC_SFTP_KEY_PASSPHRASE`、aruaru-db は `SFTP_KEY_PASSPHRASE_FILE` / `SFTP_KEY_PASSPHRASE`(_FILE 優先、末尾の改行を除く、値はログや誤りに出さない)。実 VPS で暗号化した鍵の往復が成功、誤ったパスフレーズは拒否、一時ファイルは削除済み。webeditor-sftp は自前生成の非暗号化鍵なので変更なし。aruaru-db の Dependabot #86(rsa の Marvin 攻撃)は、使っていない sqlx-mysql の任意依存で未ビルド・修正版なしのため not_used で dismiss。残り: aes256-gcm で暗号化した鍵と暗号化 PEM。VPS rs-sync ff 済み。*Passphrase-protected keys wired into callers.*
+
+- **追記 / Update (RMojo `424172c`)**: 特殊メソッド __eq__(==、!= はその否定)と __len__。クラス本体内の自己参照の注釈 "Vec"(文字列)も読む。全22見本が実 Mojo・RMojo で一致。次: 継承、__lt__ など。VPS ff 済み。*RMojo `424172c`: __eq__/__len__; 22/22 match.*
