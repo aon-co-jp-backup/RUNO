@@ -13926,3 +13926,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (2RFastAPI `7d3df56`)**: Django の cache・caches(プロセス内メモリー、LocMemCache と同じ既定値)を変換。見本38経路中37を変換、pytest 48件、curl 実測。調査: Django のソースと文書、チケット #26619・#36610・#29867(挙動のみ参照、コードは写さない)。次: FileField・formset・ModelForm の ManyToMany・through=・send_mail。VPS ff 済み。*2RFastAPI `7d3df56`: Django cache; 37 of 38 routes convert; 48 pytest; next: FileField, formsets, through=, send_mail.*
 
 - **追記 / Update (2RPoRea `44cf9a1`)**: Reaxt の JSON 本文。値の使い方で型を決める(整数比較→Option<i64>、文字列→Option<String>、型が決まらない値は 501)。WSL で実測、pytest 153件。差: Reaxt では型違いが 400(Flask は比較が偽になるだけ)。次: Perl の JSON を Reaxt でも、返すだけの値の型、Bottle の merge。VPS ff 済み。*2RPoRea `44cf9a1`: typed JSON bodies in Reaxt; 153 pytest; wrong types give 400 in Reaxt.*
+
+- **追記 / Update (RKintone `ff49484`)**: VBA と Kintone JS の配列を main に入れた(wip/arrays は残置)。verify.sh は2見本の12通りすべて一致、cargo test 全件成功。未対応(誤りとして停止): ReDim Preserve・配列の丸ごと渡し・多次元配列。次: VBA の On Error。VPS ff 済み。*RKintone `ff49484`: arrays merged to main; 12/12 conversions match; next: VBA On Error.*
