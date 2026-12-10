@@ -13961,3 +13961,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (rstd-jsonschema `519fc20`)**: optional 試験が全合格(174/174・122/122)、format は 98.9%/99.2%。大きな数は RJSON を変えず(列挙子を足すと利用側の match が壊れるため)、元の JSON の文字列から数値を拾って 10 進で正確に比べる(from_json_str ほか)。idn-hostname に RFC 5893 の Bidi 規則。Bowtie 用の examples/bowtie.rs は手元の入出力のみ確認(Bowtie 本体では未実行)。残り: IDNA 対応表、Bowtie への登録(コンテナが要る)。VPS ff 済み。*rstd-jsonschema: all optional tests pass; exact big numbers.*
 
 - **追記 / Update (RMojo `98e773d`)**: 本文の入れ子のモデル(何段でも)。pydantic の変換表と WSL の実測で、int 欄が 3.0・"1_0"・true・" 4 " などを受けると分かり、同じ規則に修正(_lax_num)。全13見本が本物の FastAPI・実 Mojo・RMojo で一致。次: インスタンスの引数と戻り値、リストの欄。VPS ff 済み。*RMojo `98e773d`: nested models, pydantic lax numbers; 13/13 match.*
+
+- **追記 / Update (rstd-ssh)**: ML-KEM-768 / mlkem768x25519-sha256(RStd `6c3fed7`)、パスワード認証(`a000547`)、open-raid-z の russh 置き換え(`764f02a`)、RS-Sync の SFTP を rstd-ssh へ(`95e2c92`、ホスト鍵は TOFU で data/sftp_known_hosts、基底フォルダ無しの書き込み失敗も修正)。実 VPS で SFTP 試験3件成功・鍵違いは拒否、cargo test 116件。残り: webeditor-sftp・open-web-server・aruaru-db(新規 clone)。VPS ff 済み。*rstd-ssh: ML-KEM hybrid KEX; russh removed from RS-Sync and open-raid-z.*
