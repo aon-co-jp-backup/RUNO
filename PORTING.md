@@ -13930,3 +13930,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RKintone `ff49484`)**: VBA と Kintone JS の配列を main に入れた(wip/arrays は残置)。verify.sh は2見本の12通りすべて一致、cargo test 全件成功。未対応(誤りとして停止): ReDim Preserve・配列の丸ごと渡し・多次元配列。次: VBA の On Error。VPS ff 済み。*RKintone `ff49484`: arrays merged to main; 12/12 conversions match; next: VBA On Error.*
 
 - **追記 / Update (rstd-jsonschema `07353bf`)**: format 試験 2020-12 786/803(97.9%)、Draft 7 834/849(98.2%)。uri-template は RFC 6570、hostname は punycode 復号と RFC 5892 の文脈規則、regex 書式は ECMAScript 構文。残り: idn-hostname の Bidi 規則と IDNA 対応表、Bowtie 用実行ファイル、巨大数(RJSON)。VPS ff 済み。*rstd-jsonschema `07353bf`: format tests ~98%; left: IDNA Bidi/tables, Bowtie harness, big numbers.*
+
+- **追記 / Update (RMojo `f457ceb`)**: py2mojo がクラス→struct(`19a99af`)と POST 本文(`25a9096`)に対応。10見本が実 Mojo と RMojo の両方で一致、試験9件。調査(Mojo 0.26.2/1.0b2/1.2、msaelices/py2mojo、py2many)を4文書に日英で記録。進行中: 本物の rfastapi を WSL に導入して比較。次: インスタンスの引数・戻り値、本文の float・入れ子・\uXXXX。VPS ff 済み。*RMojo `f457ceb`: classes to structs and POST bodies; 10 samples match; research recorded.*
