@@ -13952,3 +13952,6 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RKintone `91b74d8`)**: Exit For・Exit Do・JS の break がループだけを抜けるよう修正。実測で見つけた不具合も修正(Dim As String の初期値、Mojo の True、JS の let なし for)。21通りすべて一致、cargo test 全件成功。制限: ループ内の Dim x As String は毎回空に戻る(VBA は戻らない)。調査: Microsoft Learn の Err・On Error、GitHub に VBA→Python 変換器は無し。次: On Error Resume Next・JS の try/catch・Select Case。VPS ff 済み。*RKintone `91b74d8`: Exit For/Do and break fixed; 21/21 match.*
 
 - **追記 / Update (pl2pl `93e2c78`)**: fs2rust に List.map・List.filter・fun ラムダ(`|>` 経由も)。listfn.fs が Windows・WSL の dotnet と一致。調査: F# リストは不変の連結リスト→Rust では元を借りて新しい Vec を作る。連結リストの再現は採らず(先頭追加の多いコードは O(n) になり得ると記録)。次: List.fold/iter・Option・複数行の腕・入れ子の更新式、VC++ の ASCII 以外のワイド文字列。VPS 2か所 ff 済み。*pl2pl `93e2c78`: F# List.map/filter and lambdas.*
+
+- **追記 / Update (2RFastAPI `92e0519`)**: Django の send_mail・send_mass_mail を変換(EMAIL_BACKEND に従う。件名の改行によるヘッダー差し込みは 400 で拒否)。pytest 49件、curl 実測。次: FileField・formset・ModelForm の M2M・through=。VPS ff 済み。*2RFastAPI `92e0519`: Django send_mail.*
+- **追記 / Update (2026-12-11 01:40頃)**: 子セッションの利用上限が解除されたので、止まっていた rstd-cookie(SSH)・rmojo・xtenant を再開。*Usage limit reset; failed children resumed.*
