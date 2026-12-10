@@ -13985,3 +13985,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (rstd-anyhow, RStd `91dfd21`)**: anyhow 1.x 互換(自分たちのリポジトリでの使用数1位、43件)。anyhow 1.0.105 と表示4形式・bail!/ensure! の14通りが一致、文脈を重ねても downcast 可。違い: バックトレース無し、`::<` を含む ensure 条件は空白が違う。RS-Sync に導入(`9a171cd`、116件)。次: bytes・thiserror(std の proc_macro だけで作る)・chrono・tempfile・regex・toml。VPS ff 済み。*rstd-anyhow: matches anyhow output; in RS-Sync.*
 
 - **追記 / Update (RMojo `f765296`)**: クラスの欄に別のクラスのインスタンスを持てる(__init__ で新しく作る場合)。self.engine.start() のような連鎖と mut の伝播に対応。共有になる形(引数を欄に入れる、欄を取り出す、自分と同じクラスの欄)は拒否。全17見本が実 Mojo・RMojo で一致、試験9件。次: インスタンスのリスト、list[bool]。VPS ff 済み。*RMojo `f765296`: composed instances; 17/17 match.*
+
+- **追記 / Update (RMojo `29c2230`)**: インスタンスのリスト(新しく作った物だけを入れられる)。不具合2つを修正: 要素の取り出し(q = ps[0])が黙ってコピーになっていた→拒否、KeyError の文言を Python の repr(引用符つき)に合わせた。全18見本が実 Mojo・RMojo で一致、試験9件。次: インスタンスの辞書、ループ内での要素の変更、list[bool]。VPS ff 済み。*RMojo `29c2230`: lists of instances; 18/18 match.*
