@@ -13928,3 +13928,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (2RPoRea `44cf9a1`)**: Reaxt の JSON 本文。値の使い方で型を決める(整数比較→Option<i64>、文字列→Option<String>、型が決まらない値は 501)。WSL で実測、pytest 153件。差: Reaxt では型違いが 400(Flask は比較が偽になるだけ)。次: Perl の JSON を Reaxt でも、返すだけの値の型、Bottle の merge。VPS ff 済み。*2RPoRea `44cf9a1`: typed JSON bodies in Reaxt; 153 pytest; wrong types give 400 in Reaxt.*
 
 - **追記 / Update (RKintone `ff49484`)**: VBA と Kintone JS の配列を main に入れた(wip/arrays は残置)。verify.sh は2見本の12通りすべて一致、cargo test 全件成功。未対応(誤りとして停止): ReDim Preserve・配列の丸ごと渡し・多次元配列。次: VBA の On Error。VPS ff 済み。*RKintone `ff49484`: arrays merged to main; 12/12 conversions match; next: VBA On Error.*
+
+- **追記 / Update (rstd-jsonschema `07353bf`)**: format 試験 2020-12 786/803(97.9%)、Draft 7 834/849(98.2%)。uri-template は RFC 6570、hostname は punycode 復号と RFC 5892 の文脈規則、regex 書式は ECMAScript 構文。残り: idn-hostname の Bidi 規則と IDNA 対応表、Bowtie 用実行ファイル、巨大数(RJSON)。VPS ff 済み。*rstd-jsonschema `07353bf`: format tests ~98%; left: IDNA Bidi/tables, Bowtie harness, big numbers.*
