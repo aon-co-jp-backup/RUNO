@@ -13910,3 +13910,7 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RKintone 配列の途中作業)**: 途中の変更はブランチ `wip/arrays`(`910f07b`、パーサー部分のみでビルド不可、main には未合流)に push 済み。再開は `git fetch origin wip/arrays` して、出力側・Python/Rust/Mojo の実行時(aget/aset/arr_new)・JS の a[i] = v を仕上げる。*RKintone WIP arrays on branch `wip/arrays` (`910f07b`, parser only, does not build); fetch it to resume.*
 
 - **追記 / Update (2RPoRea `edbaaf0`)**: Mojolicious の under・stash、Flask の 415・after_request を Web・GitHub で調査し、出典 URL・取り入れた点・見送った理由を4文書に日英で記録。見送り: 404 の HTML(Mojolicious 本体のテンプレート、Artistic License 2.0 で丸写しになる)と、経路の to で上書きされる stash。次: Reaxt の JSON 本文(wire_struct! で型を確かめる)。*2RPoRea `edbaaf0`: research recorded with sources; 404 HTML and stash forms declined with reasons; next: JSON bodies in Reaxt.*
+
+## 2026-12-10 x-tenant の記録を実測 / x-tenant recording measured
+**日本語**: open-koumuten・sftp-git は VPS で動いていないので、本番の入れ替えはありません。直した呼び出し方(版なしの `aruaru_llm.Llm/Generate` に `x-tenant` を付ける)と同じ形のリクエストを、VPS 上で4語ずつ1回だけ送りました。結果は両方とも200で、`AdmissionStats` に `open-koumuten`・`sftp-git` がそれぞれ受付1件として記録されました。アプリ本体からの実際の呼び出しはまだです。
+**English**: open-koumuten and sftp-git do not run on the VPS, so there is no production swap. One request of the same shape as the fixed callers (versionless `aruaru_llm.Llm/Generate` with `x-tenant`, 4 tokens) was sent once per tenant on the VPS. Both returned 200, and `AdmissionStats` recorded `open-koumuten` and `sftp-git` with 1 admitted each. Real calls from the applications themselves are not yet seen.
