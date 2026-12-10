@@ -13887,3 +13887,18 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 ## 2026-12-10 open-koumuten・sftp-git が旧 `.v1` を呼んでいた件を修正 / open-koumuten and sftp-git still called `.v1`
 **日本語**: x-tenant が観測できない原因を調べたところ、open-koumuten(`llm_comment.rs`)と sftp-git(`aruaru_llm_client.rs`)が削除済みの `aruaru_llm.v1.Llm/Generate` を呼んでいて、毎回404で失敗する状態でした。版なしの `aruaru_llm.Llm/Generate` に直して push しました(open-koumuten `4fd7a87`、sftp-git `e8d0fa9`)。WSL の試験は koumuten-core 16件・sftp-git 32件が成功。open-cg-cad は本番バイナリも版なしで問題ありません。open-koumuten・sftp-git は VPS で動かしておらず、本番の入れ替えはありません。
 **English**: While checking why x-tenant was not observed, open-koumuten (`llm_comment.rs`) and sftp-git (`aruaru_llm_client.rs`) were found calling the removed `aruaru_llm.v1.Llm/Generate`, so every call failed with 404. Both now call the versionless `aruaru_llm.Llm/Generate` (open-koumuten `4fd7a87`, sftp-git `e8d0fa9`). WSL tests pass (koumuten-core 16, sftp-git 32). open-cg-cad's production binary already uses the versionless path. Neither repo runs on the VPS, so there is no production swap.
+
+## 2026-12-10 最終停止(全子セッションが利用上限、20:40 リセット) / Final stop
+
+**日本語**
+- 全子セッションが利用上限で停止(リセット 20:40)。期限 20:00 を越えるため、ループは終了。
+- 2RPoRea `452e1fa`: エラー応答(415・500・404)にも after_request のヘッダー(`e106760`)、Mojolicious の under の関所の中身の変換。pytest 152件、VPS ff 済み。
+- 未着手: 所有者の追加指示「Web・GitHub で最新情報を調べ、出典を PORTING に日英で記録」は全子セッションで未実施の可能性が高い。pl2pl の WSL への dotnet 導入(所有者許可済み)と、rstd-jsonschema の公式テスト一式での計測(所有者許可済み)も、上限のため未確認。
+- 各リポジトリの最新: RStd(rstd-walk・url・cookie・ssh・jsonschema・base64)、pl2pl `bbc1818`、2RFastAPI `e538718` 以降、RMojo `2eeb082`、2RPoRea `452e1fa`、RKintone `f81d62e`。
+
+**English**
+- All child sessions hit the usage limit (resets 20:40); the loop ended because the 20:00 deadline passes first.
+- 2RPoRea `452e1fa`: after_request headers on error responses, Mojolicious under-gate bodies; 152 pytest.
+- Not done: the owner's research request (web/GitHub, sources in PORTING), dotnet in WSL for pl2pl and the official JSON Schema test suite run (both approved), all blocked by the limit.
+
+**再開メッセージ / Resume message**: 前の続きです。`runo/PORTING.md` 末尾の 2026-12-10 の節を読み、各リポジトリで `git log -1` を確かめてから、(1) Web・GitHub で最新情報を調べて出典を PORTING に日英で記録、(2) pl2pl の WSL への dotnet 導入と C#/F# の出力一致(許可済み)、(3) rstd-jsonschema の公式テスト一式での合格率の実測(許可済み)、(4) 各リポジトリの「次」を、確認なしで進めてください。止まるたびに4文書日英・push・VPS ff・再開メッセージを runo にまとめる。実測してから完了、秘密は書かない、新しい REST は作らない、返答は日本語のみ。 / Continuing: read the 2026-12-10 sections at the end of `runo/PORTING.md`, check `git log -1` in each repo, then do (1) web/GitHub research with sources in PORTING, (2) dotnet in WSL for pl2pl (approved), (3) the official JSON Schema test suite run (approved), (4) each repo's next steps, without asking.
