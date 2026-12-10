@@ -14021,3 +14021,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RMojo `d84feba`)**: 単一継承(子を独立した struct に平らにし、super().__init__ は親の本体を展開)。親クラス型の名前に子を入れる形(動的な振り分けが要る)は拒否。新見本 shapes(3段)を含む全23見本が実 Mojo・RMojo で一致。依頼分(継承・__str__・__eq__・__len__・list[bool])は完了。次: __lt__/__add__・isinstance・動的な振り分け。VPS ff 済み。*RMojo `d84feba`: single inheritance; 23/23 match.*
 
 - **追記 / Update (RMojo `ecd555b`)**: __lt__/__gt__/__le__/__ge__/__ne__ を Python と同じ順(反射を含む)で解決、__add__/__sub__/__mul__(新しいインスタンスを返すことが必須)。新見本 operators を含む全24見本が実 Mojo・RMojo で一致。次: isinstance と動的な振り分けの検討、+=(__iadd__)。VPS ff 済み。*RMojo `ecd555b`: comparison and arithmetic dunders; 24/24 match.*
+
+- **追記 / Update (rstd-jsonschema `10888aa`)**: IDNA 対応で公式 format 試験が全合格(2020-12 803/803、Draft 7 849/849)。必須・外部参照・任意も全合格、clippy 0。jsonschema を使う残りの poem-runo(`5e0c922`、試験58件)と open-runo(`a325af6`、166件)を置き換え、Cargo.lock から jsonschema が消えた。VPS に両者の clone は無し。VPS の aruaru-search/.deps/RPoem は gitignore された古い写し(jsonschema 0.60)で未変更。Windows ビルドには AWS_LC_SYS_PREBUILT_NASM=1 が要る。残り: Bowtie への登録(コンテナが要る)。*jsonschema fully replaced; all official tests pass.*
