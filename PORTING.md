@@ -13858,3 +13858,22 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RKintone)**: RKintone(=RACCESS)のスクリプト変換と実行を `6a9cf45` で push、VPS `/root/repository/RKintone` へ反映(ソースのみ、再起動なし)。VBA・Kintone JS → Python・Rust・Mojo の見本 6/6 一致、cargo test 全件成功。未確認: 本物の Access での VBA 実行、CI。次: VBA の With・配列・On Error、JS の配列、画面のボタン。*RKintone script conversion and execution pushed as `6a9cf45` and on the VPS (source only); 6/6 samples match; next: VBA With/arrays/On Error, JS arrays, a UI button.*
 
 - **追記 / Update (rstd-jsonschema)**: RStd `a307bb6`(文書 `98a8e22`)、手書き 139/139 合格。RPoem `595f926`・open-cosmo `a47fd26` で jsonschema 0.65 を置き換え、検証の試験 7/7。VPS の RStd・RPoem・open-cosmo は ff 済み。公式 JSON-Schema-Test-Suite はダウンロードの許可待ちで未計測。*rstd-jsonschema done (139/139 hand-written cases); RPoem and open-cosmo now use it (7/7 validation tests); the official test suite awaits download permission.*
+
+## 2026-12-10 16:10 再開後の到達点 / Status after restart
+
+**日本語**
+- RStd `05d65c8`: rstd-base64 を追加。e-gov の base64 を置き換え(`09242b8`、試験28件)。直接依存の集計表は RStd の PORTING(`ae3ef42`)。
+- RMojo `2eeb082`: 0除算(Python と同じエラー文言)と ASCII 以外の文字列。見本8本が実 Mojo・RMojo の両方で一致。
+- pl2pl `9fe8063`: F# の match・値を返さない関数。F# パイプも WSL で試験成功(未 push の心配は解消)。
+- 2RPoRea `76a384a`: Flask の before_request・要求ヘッダー・Bottle の mount。pytest 149件。
+- rstd-jsonschema: 所有者が公式 JSON-Schema-Test-Suite の取得を許可。合格率を実測中。
+- VPS は各リポジトリとも ff 済み(e-gov は VPS にクローン無し)。
+
+**English**
+- RStd `05d65c8`: rstd-base64; e-gov switched (`09242b8`, 28 tests). Direct-dependency table in RStd PORTING (`ae3ef42`).
+- RMojo `2eeb082`: division by zero and non-ASCII strings; 8 samples match real Mojo and RMojo.
+- pl2pl `9fe8063`: F# match and unit functions; the F# pipe change is tested and pushed.
+- 2RPoRea `76a384a`: Flask before_request, request headers, Bottle mount; 149 pytest.
+- rstd-jsonschema: the owner allowed fetching the official JSON-Schema-Test-Suite; pass rate being measured.
+
+**再開メッセージ / Resume message**: 前の続きです。`runo/PORTING.md` 末尾の 2026-12-10 の節を読み、各子作業の「次」を確認なしで 20:00 まで進め、止まるたびに4文書日英・push・VPS ff・再開メッセージを runo にまとめてください。 / Continuing: read the 2026-12-10 sections at the end of `runo/PORTING.md` and continue each work stream until 20:00 without asking, updating docs, pushing, fast-forwarding the VPS and collecting resume messages at every stop.
