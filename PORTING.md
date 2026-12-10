@@ -13837,3 +13837,16 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - rstd-url `516c1ee`: done; no repository uses url directly. Next: replacements for small, alert-prone crates (base64 etc.).
 
 **再開メッセージ / Resume message**: 前の続きです。`runo/PORTING.md` 末尾の節を順に読み、各子作業(RStd の ssh・base64、2RFastAPI、RMojo、2RPoRea、pl2pl、RKintone)の「次」を確認なしで進め、止まるたびに4文書日英・push・VPS ff・再開メッセージを runo にまとめてください。 / Continuing: read the last sections of `runo/PORTING.md`, continue each work stream's next steps without asking, and at every stop update the four docs in Japanese and English, push, fast-forward the VPS and collect resume messages in runo.
+
+## 2026-12-10 停止時点の再開メッセージ(親+子8セッション、利用上限で停止) / Resume message at stop
+
+**日本語**
+- 全セッション停止(利用上限、15:40 にリセット)。ループも停止。
+- 最新: RStd `7f90aba`(rstd-walk・url・cookie・ssh。ssh は本物の OpenSSH と相互接続済み、rekey・AES・RSA は未)、2RFastAPI `e538718`(Django 第3段: ManyToMany self・`__week_day`・`__regex`、pytest 45件)、RMojo `494850e`(内包表記、生成 Mojo が rmojo run でも一致)、2RPoRea `c2a96db`(型付き Reaxt アクション・Blueprint・MethodView、pytest 147件)、pl2pl `8cd8620`(fs2rust・vcpp2rust・net-run、F# パイプの2回目 commit は push 未確認)。rstd-jsonschema は RPoem 置き換え試験の途中で停止(未 push の可能性)。RKintone/RACCESS は報告前に停止(状態は各リポジトリで要確認)。
+- VPS `/root/repository/` の RStd・2RFastAPI・RMojo・2RPoRea は各 push に ff 済み。
+
+**English**
+- All sessions stopped (usage limit, resets 15:40); loop stopped.
+- Latest: RStd `7f90aba` (walk, url, cookie, ssh; ssh interoperates with real OpenSSH; no rekey/AES/RSA yet), 2RFastAPI `e538718` (45 pytest), RMojo `494850e`, 2RPoRea `c2a96db` (147 pytest), pl2pl `8cd8620` (fs2rust, vcpp2rust, net-run; a second F# pipe commit may be unpushed). rstd-jsonschema stopped mid-test on RPoem (possibly unpushed). RKintone/RACCESS stopped before reporting; check the repository.
+
+**再開メッセージ / Resume message**: 前の続きです。`runo/PORTING.md` 末尾の 2026-12-10 の節を読み、まず未 push の可能性があるもの(pl2pl の F# パイプ、rstd-jsonschema、RKintone)を `git status`・`git log origin/main..` で確かめて push し、その後各リポジトリの「次」を確認なしで進めてください。止まるたびに4文書を日英で更新・push・VPS ff、再開メッセージを runo にまとめる。実測してから完了、秘密は書かない、新しい REST は作らない、返答は日本語のみ。 / Continuing: read the 2026-12-10 sections at the end of `runo/PORTING.md`, first check and push anything possibly unpushed (pl2pl F# pipe, rstd-jsonschema, RKintone), then continue each repository's next steps without asking.
