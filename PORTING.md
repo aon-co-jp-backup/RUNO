@@ -14035,3 +14035,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RMojo `ded420b`)**: __add__/__sub__/__mul__ の相手に int・float を許し、反射の __radd__/__rsub__/__rmul__ に対応(m * 3 → __mul__、3 * m → __rmul__、*= も)。注釈と違う型の相手は拒否。全25見本が実 Mojo・RMojo で一致。次: __hash__(オブジェクトを辞書のキーに)、__truediv__ など。VPS ff 済み。*RMojo `ded420b`: mixed-type and reflected operators.*
 
 - **追記 / Update (RMojo `5c0cbf7`)**: __truediv__/__floordiv__/__mod__(反射と /= //= %= も)と __neg__。not obj と __neg__ の無い -obj は拒否。全25見本が実 Mojo・RMojo で一致。次: __bool__、__hash__。VPS ff 済み。*RMojo `5c0cbf7`: division, modulo, negation.*
+
+- **追記 / Update (RMojo `7d2b42d`)**: オブジェクトの真偽値(if/while/not/条件式。__bool__ → __len__() != 0 → 常に真の順で Python と同じ)。新見本 truthy を含む全26見本が実 Mojo・RMojo で一致。__hash__(辞書のキー)と動的な振り分けは設計が要るため見送り。VPS ff 済み。*RMojo `7d2b42d`: object truthiness; 26/26 match.*
