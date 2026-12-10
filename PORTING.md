@@ -14001,3 +14001,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (2RFastAPI `7504895`)**: モデルのファイル欄を Django の FieldFile に近い形にし、obj.file.url・size・open・delete が使えるように。pytest 51件、curl 実測。次: formset・ModelForm の M2M・through=。VPS ff 済み。期限は 2026-12-11 19:00 に延長。*2RFastAPI `7504895`: FieldFile-like file fields; deadline extended to 19:00.*
 
 - **追記 / Update (2RFastAPI `f05731a`)**: ModelForm の ManyToMany 欄(save(commit=False)・save_m2m を含む、JSON 配列と同じキーの繰り返しの両方を受ける)。pytest 52件、curl 実測。次: formset、through= の M2M。x-tenant 観測ジョブは 19:00 まで延長(`7fa21ed4`)。VPS ff 済み。*2RFastAPI `f05731a`: ModelForm M2M.*
+
+- **追記 / Update (RMojo `78d7080`)**: list[bool] の欄と返却。pydantic の bool の lax 規則(1/0・"yes"/"on" など)を実測し、既存の bool 欄が true/false しか受けていなかった食い違いも修正。全20見本が実 Mojo・RMojo で一致。次: 継承・特殊メソッド。VPS ff 済み。*RMojo `78d7080`: list[bool], pydantic lax bools; 20/20 match.*
