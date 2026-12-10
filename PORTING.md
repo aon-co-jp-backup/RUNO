@@ -13999,3 +13999,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (aruaru-db `8849d48`, RStd `b040cc6`)**: aruaru-db の RS-JSON の path 依存を git 依存の rjson へ(誤り型は RJsonError、serde_json 1.0.157)。新規 clone で cargo test 298件成功。VPS の clone は未コミットの Cargo.lock があるため未更新(849f082)。push 時に Dependabot の警告2件(moderate、未確認)。RStd: rstd-crypto に bcrypt_pbkdf、rstd-ssh がパスフレーズ付き openssh-key-v1 鍵(aes256-ctr / aes128-ctr)を復号(ssh-keygen 10.3 の鍵で試験3件)。aes256-gcm・暗号化 PEM は未対応(明確な誤り)。残り: 利用側(RS-Sync・aruaru-db など)でパスフレーズを渡す環境変数を決めてつなぐ。Dependabot 警告2件の確認。*Encrypted SSH keys; aruaru-db builds with rjson.*
 
 - **追記 / Update (2RFastAPI `7504895`)**: モデルのファイル欄を Django の FieldFile に近い形にし、obj.file.url・size・open・delete が使えるように。pytest 51件、curl 実測。次: formset・ModelForm の M2M・through=。VPS ff 済み。期限は 2026-12-11 19:00 に延長。*2RFastAPI `7504895`: FieldFile-like file fields; deadline extended to 19:00.*
+
+- **追記 / Update (2RFastAPI `f05731a`)**: ModelForm の ManyToMany 欄(save(commit=False)・save_m2m を含む、JSON 配列と同じキーの繰り返しの両方を受ける)。pytest 52件、curl 実測。次: formset、through= の M2M。x-tenant 観測ジョブは 19:00 まで延長(`7fa21ed4`)。VPS ff 済み。*2RFastAPI `f05731a`: ModelForm M2M.*
