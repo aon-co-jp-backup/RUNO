@@ -13821,3 +13821,19 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - In progress: pl2pl (.NET/VC++), RKintone/RACCESS (VBA).
 
 **再開メッセージ / Resume message**: 前の続きです。`aon-co-jp/runo` の `PORTING.md` 末尾の2節を読み、各リポジトリ(RStd・2RFastAPI・RMojo・2RPoRea・pl2pl・RKintone)の「次」を確認なしで進め、止まるたびに4文書を日英で更新・push・VPS ff し、再開メッセージを runo にまとめてください。実測してから完了、秘密は書かない、新しい REST は作らない、返答は日本語のみ。 / Continuing: read the last two sections of `runo/PORTING.md`, continue each repository's next steps without asking, update the four docs in Japanese and English, push, fast-forward the VPS and collect resume messages in runo at every stop. Verify before done, no secrets, no new REST, reply in Japanese.
+
+## 2026-12-10 12:10 追記: rstd-ssh・2RPoRea・RMojo / Update
+
+**日本語**
+- RStd `7f90aba`: rstd-ssh(依存ゼロの SSH-2 クライアント)。curve25519 鍵交換(strict KEX、Terrapin 対策)、ed25519 ホスト鍵は known_hosts 照合必須(全受け入れの仕組みなし)、chacha20-poly1305@openssh.com、公開鍵認証、exec、SFTP v3 の最小限。WSL の本物の OpenSSH 9.6p1(127.0.0.1、使い捨て鍵)と相互接続して実測(6MB 出力・3MB 入力・拒否3種・SFTP 200KB 往復)。試験52件。未対応: rekey・AES・RSA/ECDSA・パスワード認証・ポート転送・サーバー側。次: rekey・AES-CTR・russh の置き換え。
+- 2RPoRea `9d2781a`: Flask/Bottle の分岐・form/JSON 本文、Perl の本文、Reaxt アクションへの出力。pytest 145件。
+- RMojo `a52d3e4`: py2mojo が浮動小数に対応、見本6本が実 Mojo と一致。
+- rstd-url `516c1ee`: 完成。url を直接使うリポジトリは無かった。次は通知の多い小部品(base64 等)の代替。
+
+**English**
+- RStd `7f90aba`: rstd-ssh, a dependency-free SSH-2 client (curve25519 strict KEX, mandatory known_hosts check for ed25519 host keys, chacha20-poly1305@openssh.com, public-key auth, exec, minimal SFTP v3), measured against real OpenSSH 9.6p1 on 127.0.0.1 with throwaway keys; 52 tests. Not yet: rekey, AES, RSA/ECDSA, password auth, forwarding, server side. Next: rekey, AES-CTR, replacing russh.
+- 2RPoRea `9d2781a`: Flask/Bottle branches and bodies, Perl bodies, Reaxt action output; 145 pytest.
+- RMojo `a52d3e4`: floats in py2mojo; 6 samples match real Mojo.
+- rstd-url `516c1ee`: done; no repository uses url directly. Next: replacements for small, alert-prone crates (base64 etc.).
+
+**再開メッセージ / Resume message**: 前の続きです。`runo/PORTING.md` 末尾の節を順に読み、各子作業(RStd の ssh・base64、2RFastAPI、RMojo、2RPoRea、pl2pl、RKintone)の「次」を確認なしで進め、止まるたびに4文書日英・push・VPS ff・再開メッセージを runo にまとめてください。 / Continuing: read the last sections of `runo/PORTING.md`, continue each work stream's next steps without asking, and at every stop update the four docs in Japanese and English, push, fast-forward the VPS and collect resume messages in runo.
