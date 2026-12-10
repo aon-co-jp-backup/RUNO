@@ -13801,3 +13801,23 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 **再開メッセージ / Resume message (paste as is)**
 - 日本語: 前の続きです。`aon-co-jp/runo` を clone し `PORTING.md` 末尾「2026-12-10 並行開発」を読んでください。子セッションの続き(pl2pl・2RFastAPI・2RPoRea・RStd・RKintone・RMojo)を確認なしで進め、止まるたびに README・CLAUDE・PORTING・POLICY を日英で更新して push・VPS へ ff し、再開メッセージを runo/PORTING.md にまとめます。実測してから完了、秘密は書かない、新しい REST は作らない、返答は日本語のみ。
 - English: Continuing. Clone `aon-co-jp/runo` and read "2026-12-10 並行開発" at the end of `PORTING.md`. Continue the child work (pl2pl, 2RFastAPI, 2RPoRea, RStd, RKintone, RMojo) without asking; at every stop update README/CLAUDE/PORTING/POLICY in Japanese and English, push, fast-forward the VPS and collect the resume message in runo/PORTING.md. Verify before done, no secrets, no new REST, reply in Japanese.
+
+## 2026-12-10 12:00 子セッションの到達点と再開メッセージ / Child sessions: status and resume messages
+
+**日本語**
+- RStd: rstd-url(`52ffb63`、url 2.5.8 と比較試験、`origin()` は再帰なし)、rstd-cookie(`1b5881a`・文書 `3f13dc8`、試験18件、HMAC-SHA256 署名・ChaCha20-Poly1305 暗号化・ノンスは毎回 OS 乱数)。手元に cookie を直接使うリポジトリは無いので差し替え不要。cookie 担当は次に SSH 用の暗号部品(試験ベクトル必須)へ。rstd-jsonschema は RPoem の置き換え試験中。VPS に `/root/repository/RStd` を新設。
+- 2RFastAPI(`d3eadfe`): Django 変換の第2段(名前なし re_path・`{% url %}`・`{% csrf_token %}`・select_related・関連をまたぐ検索)。見本19経路中17を変換、2は501。pytest 40件。次: 日付の検索語・request.user・session・ManyToMany・`{% static %}`。
+- RMojo(`f5130c7`): py2mojo が raise/try-except とリストの print に対応、実 Mojo 1.2.0 で見本5本が一致、試験7件。次: 浮動小数・クラス・内包表記・POST 本文。
+- 2RPoRea(`bb8e199`): Flask・Bottle → RPoem、Perl の JSON 引数・status・Dancer serializer。見本4つを curl で実測、pytest 142件。次: Reaxt アクションへの出力・POST 本文。
+- VPS: `/root/repository/` に RStd・2RFastAPI・RMojo・2RPoRea を新しく clone(以後 ff)。
+- 作業中: pl2pl(.NET/VC++)、RKintone/RACCESS(VBA)。
+
+**English**
+- RStd: rstd-url (`52ffb63`, compared against url 2.5.8, non-recursive `origin()`), rstd-cookie (`1b5881a`, docs `3f13dc8`, 18 tests, HMAC-SHA256 signing, ChaCha20-Poly1305 encryption, fresh OS-random nonce). No local repo uses cookie directly, so no swap is needed; that session now builds SSH crypto primitives (test vectors required). rstd-jsonschema is testing a swap in RPoem. New VPS clone `/root/repository/RStd`.
+- 2RFastAPI (`d3eadfe`): Django round 2; 17 of 19 sample routes convert, 2 return 501; 40 pytest. Next: date lookups, request.user, sessions, ManyToMany, `{% static %}`.
+- RMojo (`f5130c7`): py2mojo handles raise/try-except and list printing; 5 samples match real Mojo 1.2.0; 7 tests. Next: floats, classes, comprehensions, POST bodies.
+- 2RPoRea (`bb8e199`): Flask/Bottle to RPoem, Perl JSON params, status, Dancer serializer; 4 samples measured with curl; 142 pytest. Next: Reaxt action output, POST bodies.
+- VPS: RStd, 2RFastAPI, RMojo and 2RPoRea newly cloned under `/root/repository/` (fast-forwarded from now on).
+- In progress: pl2pl (.NET/VC++), RKintone/RACCESS (VBA).
+
+**再開メッセージ / Resume message**: 前の続きです。`aon-co-jp/runo` の `PORTING.md` 末尾の2節を読み、各リポジトリ(RStd・2RFastAPI・RMojo・2RPoRea・pl2pl・RKintone)の「次」を確認なしで進め、止まるたびに4文書を日英で更新・push・VPS ff し、再開メッセージを runo にまとめてください。実測してから完了、秘密は書かない、新しい REST は作らない、返答は日本語のみ。 / Continuing: read the last two sections of `runo/PORTING.md`, continue each repository's next steps without asking, update the four docs in Japanese and English, push, fast-forward the VPS and collect resume messages in runo at every stop. Verify before done, no secrets, no new REST, reply in Japanese.
