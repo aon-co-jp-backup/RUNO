@@ -3131,3 +3131,5 @@ Continuing from before. Read "2026-12-03 aruaru-db: 残りの修正の完了" at
 - English: Continuing. Read "serde_json の脆弱性通知" at the end of `F:\runo\PORTING.md`; bump serde_json to 1.0.157+ in clean local clones first (test, push), then remove RJSON's serde_json dependency and migrate repositories. Leave dirty or lagging clones alone. Verify before done, no secrets, no new REST, reply in Japanese.
 
 - **2026-12-08 RJSON 改名 / RJSON rename**: RS-JSON→RJSON、rust-json・rust_json→rjson に全リポジトリで統一(約60件 push 済み、残りは PORTING.md 末尾)。VPS の `RS-JSON` クローン3か所は `RJSON` に改名し、旧名の互換シンボリックリンクを置いた(旧版のクローンのビルドを壊さないため)。*RS-JSON is now RJSON (crate `rjson`) everywhere; VPS clones were renamed with a compat symlink for old-path clones; see the end of PORTING.md.*
+
+- **2026-12-10 並行開発(親+子8セッション) / Parallel work**: 再開メッセージは [PORTING.md](PORTING.md) 末尾(日英)。RStd 新設、walkdir を rstd-walk に置き換え。*Resume message at the end of PORTING.md; RStd created, walkdir replaced by rstd-walk.*

@@ -2919,3 +2919,5 @@ Continuing from before. Read "2026-12-03 aruaru-db: 残りの修正の完了" at
 **引っ越し可能な再開メッセージ / Portable resume message**
 - 日本語: 前の続きです。`F:\runo\PORTING.md` 末尾「serde_json の脆弱性通知」を読み、手元クローン(未コミット変更なし)から順に serde_json を 1.0.157 以上へ更新して `cargo test`・push し、その後 RJSON の serde_json 依存除去と各リポジトリの移行を進めてください。未コミット変更・遅れたクローンは触らない。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
 - English: Continuing. Read "serde_json の脆弱性通知" at the end of `F:\runo\PORTING.md`; bump serde_json to 1.0.157+ in clean local clones first (test, push), then remove RJSON's serde_json dependency and migrate repositories. Leave dirty or lagging clones alone. Verify before done, no secrets, no new REST, reply in Japanese.
+
+- **2026-12-10 並行開発(親+子8セッション) / Parallel work**: 再開メッセージは [PORTING.md](PORTING.md) 末尾(日英)。RStd 新設、walkdir を rstd-walk に置き換え。*Resume message at the end of PORTING.md; RStd created, walkdir replaced by rstd-walk.*

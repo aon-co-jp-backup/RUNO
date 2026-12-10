@@ -13783,3 +13783,21 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 **保守削減の方針(未実装・計画)**: (1) serde_json の直接利用を RJSON(sonic-rs)へ順次置換、(2) lettre→url のように間接依存で来るものは `cargo deny` と週次の一括更新スクリプト(`F:\_work_fresh\bulkdeps.sh` を `runo/tools` へ移す)で自動化、(3) 新規は Rust+RPoem/RPoRea で依存を最小に。まだ依存数そのものは減っていない。
 **再開メッセージ**: 前の続きです。`runo/PORTING.md` 末尾を読み、手元に無い3リポジトリを clone して同じ更新を行い、bulkdeps を runo/tools へ置いて週次化してください。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
 **English**: Lockfiles of 8 local clones were bumped to url 2.5.9, serde_json 1.0.157 and cookie 0.18.3, `cargo check --locked` passes and they are pushed (RS-Guard and rs-sync were done separately). Open: e-gov.info, open-easy-web-app, open-redmine (no local clone), major bumps, production swaps. Plan (not implemented): replace direct serde_json with RJSON, automate bulk updates with cargo-deny and a weekly script, build new work on Rust+RPoem/RPoRea. The dependency count itself has not dropped yet.
+
+## 2026-12-10 並行開発(親+子8セッション)の引っ越し用再開メッセージ / Resume message for the parent and 8 child sessions
+
+**日本語**
+- 済み: RJSON は serde_json 1.0.157 以上を必須(`3ca3ebd`)、依存ゼロの値型 `LightValue` に `v["k"]`・`is_null` 等を追加(`de6ec96`)。RPoem の jsonschema 0.65・hayro 0.10・wgpu 31(`9f2dc76`)、open-cosmo の jsonschema 0.65(`a755626`)。新リポジトリ RStd(aon-co-jp/RStd、外部依存の代替を1か所に集約)に walkdir 互換の `rstd-walk` を作り、RS-Guard(`88fc228`)・RS-Sync(`e39a710`)を置き換え。いずれも VPS のクローンを ff 済み、本番の入れ替えなし。
+- 判断: serde_json を自前に置き換えても、依存の中(axum・poem・reqwest 等)に残るため通知は減らない。代わりに RStd で url・cookie・jsonschema・SSH の代替を作り、直接の依存を減らす。
+- 子セッション(並行中): pl2pl(C#/F#/VC++→Rust)、2RFastAPI(Django→FastAPI/RFastAPI)、2RPoRea(Flask・Bottle・Perl→RPoem/RPoRea)、RStd の rstd-url・rstd-cookie・rstd-jsonschema、RKintone/RACCESS(VBA→Rust/Python/Mojo と内蔵スクリプト)、RMojo(Python・FastAPI→Mojo)。各セッションは止まるたびに4文書を日英で更新・push・VPS ff し、再開メッセージを報告する。
+- 未了: SSH の代替(暗号は外部監査が無いので慎重に)、pl2pl の sprintf 書式指定(手元の一時 clone に未コミット、`L` 接尾辞の不具合で通し試験が失敗中)、open-easy-web-app(所在不明)、本番の入れ替え。
+
+**English**
+- Done: RJSON requires serde_json 1.0.157+ (`3ca3ebd`) and its dependency-free `LightValue` gained indexing and helpers (`de6ec96`). RPoem moved to jsonschema 0.65, hayro 0.10 and wgpu 31 (`9f2dc76`), open-cosmo to jsonschema 0.65 (`a755626`). The new repository RStd (aon-co-jp/RStd) collects in-house replacements; its walkdir-compatible `rstd-walk` now replaces walkdir in RS-Guard (`88fc228`) and RS-Sync (`e39a710`). VPS clones fast-forwarded; no production swap.
+- Decision: replacing serde_json in our code would not stop alerts, because frameworks (axum, poem, reqwest) pull it in anyway. Instead RStd builds replacements for url, cookie, jsonschema and SSH to cut direct dependencies.
+- Child sessions in progress: pl2pl (.NET/VC++ to Rust), 2RFastAPI (Django), 2RPoRea (Flask, Bottle, Perl), RStd url/cookie/jsonschema, RKintone/RACCESS (VBA conversion and embedded Python/Rust/Mojo scripting), RMojo (Python/FastAPI to Mojo). Each updates its four docs in Japanese and English, pushes, fast-forwards the VPS and reports a resume message whenever it stops.
+- Open: an SSH replacement (crypto needs especially careful testing), pl2pl sprintf width/`%ld`/`%f` (uncommitted in a temporary clone; the end-to-end test fails on the C `L` suffix), open-easy-web-app (not found), production swaps.
+
+**再開メッセージ / Resume message (paste as is)**
+- 日本語: 前の続きです。`aon-co-jp/runo` を clone し `PORTING.md` 末尾「2026-12-10 並行開発」を読んでください。子セッションの続き(pl2pl・2RFastAPI・2RPoRea・RStd・RKintone・RMojo)を確認なしで進め、止まるたびに README・CLAUDE・PORTING・POLICY を日英で更新して push・VPS へ ff し、再開メッセージを runo/PORTING.md にまとめます。実測してから完了、秘密は書かない、新しい REST は作らない、返答は日本語のみ。
+- English: Continuing. Clone `aon-co-jp/runo` and read "2026-12-10 並行開発" at the end of `PORTING.md`. Continue the child work (pl2pl, 2RFastAPI, 2RPoRea, RStd, RKintone, RMojo) without asking; at every stop update README/CLAUDE/PORTING/POLICY in Japanese and English, push, fast-forward the VPS and collect the resume message in runo/PORTING.md. Verify before done, no secrets, no new REST, reply in Japanese.
