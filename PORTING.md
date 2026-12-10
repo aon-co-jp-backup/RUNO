@@ -13955,3 +13955,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 
 - **追記 / Update (2RFastAPI `92e0519`)**: Django の send_mail・send_mass_mail を変換(EMAIL_BACKEND に従う。件名の改行によるヘッダー差し込みは 400 で拒否)。pytest 49件、curl 実測。次: FileField・formset・ModelForm の M2M・through=。VPS ff 済み。*2RFastAPI `92e0519`: Django send_mail.*
 - **追記 / Update (2026-12-11 01:40頃)**: 子セッションの利用上限が解除されたので、止まっていた rstd-cookie(SSH)・rmojo・xtenant を再開。*Usage limit reset; failed children resumed.*
+
+- **追記 / Update (RMojo `ac337ff`)**: 本文の JSON エスケープに全対応(\uXXXX はサロゲート対も読む、不正なエスケープは 422)。RMojo 本体に chr を追加。新見本 api_escapes が本物の FastAPI・実 Mojo・RMojo で一致、全12見本 MATCH、cargo test 成功。次: 入れ子のモデル・インスタンスの引数と戻り値。VPS ff 済み。*RMojo `ac337ff`: full JSON escapes in bodies; 12/12 match.*
