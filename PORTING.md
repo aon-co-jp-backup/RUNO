@@ -14017,3 +14017,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RMojo `424172c`)**: 特殊メソッド __eq__(==、!= はその否定)と __len__。クラス本体内の自己参照の注釈 "Vec"(文字列)も読む。全22見本が実 Mojo・RMojo で一致。次: 継承、__lt__ など。VPS ff 済み。*RMojo `424172c`: __eq__/__len__; 22/22 match.*
 
 - **追記 / Update (RStd `28d647c`)**: 残りの暗号化鍵の形式に対応: openssh-key-v1 の aes256-gcm・aes128-gcm・chacha20-poly1305、旧来の暗号化 PEM(AES-128/256-CBC)、暗号化 PKCS#8(PBES2・PBKDF2・AES-CBC)と平文 PKCS#8。rstd-crypto に AES 復号・CBC・GCM・MD5・EVP_BytesToKey・PBKDF2(FIPS 197・SP 800-38A・RFC 1321/6070/7914 のベクトルと一致)。ssh-keygen 10.3・OpenSSL 3 の鍵13種で一致、試験62件。未対応: DES-EDE3-CBC・AES-192・scrypt・PBES1(明確な誤りと ssh-keygen -p の案内)。残り: RS-Sync・aruaru-db の Cargo.lock で rstd-ssh を更新。VPS ff 済み。*All common encrypted key formats.*
+
+- **追記 / Update (RMojo `d84feba`)**: 単一継承(子を独立した struct に平らにし、super().__init__ は親の本体を展開)。親クラス型の名前に子を入れる形(動的な振り分けが要る)は拒否。新見本 shapes(3段)を含む全23見本が実 Mojo・RMojo で一致。依頼分(継承・__str__・__eq__・__len__・list[bool])は完了。次: __lt__/__add__・isinstance・動的な振り分け。VPS ff 済み。*RMojo `d84feba`: single inheritance; 23/23 match.*
