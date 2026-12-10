@@ -13959,3 +13959,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RMojo `ac337ff`)**: 本文の JSON エスケープに全対応(\uXXXX はサロゲート対も読む、不正なエスケープは 422)。RMojo 本体に chr を追加。新見本 api_escapes が本物の FastAPI・実 Mojo・RMojo で一致、全12見本 MATCH、cargo test 成功。次: 入れ子のモデル・インスタンスの引数と戻り値。VPS ff 済み。*RMojo `ac337ff`: full JSON escapes in bodies; 12/12 match.*
 
 - **追記 / Update (rstd-jsonschema `519fc20`)**: optional 試験が全合格(174/174・122/122)、format は 98.9%/99.2%。大きな数は RJSON を変えず(列挙子を足すと利用側の match が壊れるため)、元の JSON の文字列から数値を拾って 10 進で正確に比べる(from_json_str ほか)。idn-hostname に RFC 5893 の Bidi 規則。Bowtie 用の examples/bowtie.rs は手元の入出力のみ確認(Bowtie 本体では未実行)。残り: IDNA 対応表、Bowtie への登録(コンテナが要る)。VPS ff 済み。*rstd-jsonschema: all optional tests pass; exact big numbers.*
+
+- **追記 / Update (RMojo `98e773d`)**: 本文の入れ子のモデル(何段でも)。pydantic の変換表と WSL の実測で、int 欄が 3.0・"1_0"・true・" 4 " などを受けると分かり、同じ規則に修正(_lax_num)。全13見本が本物の FastAPI・実 Mojo・RMojo で一致。次: インスタンスの引数と戻り値、リストの欄。VPS ff 済み。*RMojo `98e773d`: nested models, pydantic lax numbers; 13/13 match.*
