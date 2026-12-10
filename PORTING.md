@@ -14029,3 +14029,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RMojo `f1a7763`)**: isinstance(型が変換時に1つに決まるので結果も変換時に決める)。動的な振り分けは Variant・トレイト・vtable 型消去を調べて文書化し、Python の共有の意味を守る設計が決まるまで見送り(親クラス型への子の代入は拒否のまま)。全25見本が実 Mojo・RMojo で一致。次: +=(__iadd__)、型の違う相手との演算。VPS ff 済み。*RMojo `f1a7763`: isinstance; dynamic dispatch deferred; 25/25 match.*
 
 - **追記 / Update (aruaru-db `0087b55`, RStd `bb748fe`)**: aon-co-jp の 167 リポジトリの Cargo.toml を GitHub API で調べ、url を直接使うのは aruaru-db の drivers/aruaru-db-rust だけ、cookie の直接利用は0件。そのドライバーを rstd-url に置き換え(Config::from_url の試験を追加し、url 2・rstd-url の両方で成功)。VPS の aruaru-db は未コミット変更ありで pull せず。Bowtie は保留。*url/cookie replacement complete across the org.*
+
+- **追記 / Update (RMojo `a370e5e`)**: オブジェクトの += -= *= を Python と同じく a = a.__add__(b) に変換。メソッドの引数にインスタンスを取れる(読むだけ。変更・保存・別名・返却は拒否)。全25見本が実 Mojo・RMojo で一致。次: 型の違う相手との演算(__radd__、Money * 3)。VPS ff 済み。*RMojo `a370e5e`: augmented assignment; instance args.*
