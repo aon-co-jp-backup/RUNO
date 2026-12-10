@@ -13877,3 +13877,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - rstd-jsonschema: the owner allowed fetching the official JSON-Schema-Test-Suite; pass rate being measured.
 
 **再開メッセージ / Resume message**: 前の続きです。`runo/PORTING.md` 末尾の 2026-12-10 の節を読み、各子作業の「次」を確認なしで 20:00 まで進め、止まるたびに4文書日英・push・VPS ff・再開メッセージを runo にまとめてください。 / Continuing: read the 2026-12-10 sections at the end of `runo/PORTING.md` and continue each work stream until 20:00 without asking, updating docs, pushing, fast-forwarding the VPS and collecting resume messages at every stop.
+
+- **追記 / Update (2RPoRea `511cbf6`)**: before/after_request・Bottle の hook と mount・Perl の under/group/prefix・型付き Reaxt アクション(form 入力、分岐内ヘッダー)。pytest 150件、VPS ff 済み。次: Reaxt の JSON 本文、Mojolicious under の関所の中身、415/404 にも after_request のヘッダー。*2RPoRea `511cbf6`: hooks, mount, Perl under/group/prefix, typed Reaxt actions; 150 pytest; next: JSON bodies in Reaxt, under gates, after_request headers on 415/404.*
