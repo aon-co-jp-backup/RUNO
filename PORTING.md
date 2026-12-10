@@ -13950,3 +13950,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (pl2pl `6de81e7`)**: fs2rust に F# の判別共用体(enum、構築、腕のパターン・when、値を返す match、型のない引数の型推定)。union.fs が Windows・WSL の dotnet と一致。調査: F# は網羅していない match を警告で通すが Rust はエラー。`_ =>` の自動追加は意味が変わるので採らない。次: List.map/filter・複数行の腕・入れ子の更新式・Option、VC++ の ASCII 以外のワイド文字列。VPS 2か所 ff 済み。*pl2pl `6de81e7`: F# discriminated unions to Rust enums.*
 
 - **追記 / Update (RKintone `91b74d8`)**: Exit For・Exit Do・JS の break がループだけを抜けるよう修正。実測で見つけた不具合も修正(Dim As String の初期値、Mojo の True、JS の let なし for)。21通りすべて一致、cargo test 全件成功。制限: ループ内の Dim x As String は毎回空に戻る(VBA は戻らない)。調査: Microsoft Learn の Err・On Error、GitHub に VBA→Python 変換器は無し。次: On Error Resume Next・JS の try/catch・Select Case。VPS ff 済み。*RKintone `91b74d8`: Exit For/Do and break fixed; 21/21 match.*
+
+- **追記 / Update (pl2pl `93e2c78`)**: fs2rust に List.map・List.filter・fun ラムダ(`|>` 経由も)。listfn.fs が Windows・WSL の dotnet と一致。調査: F# リストは不変の連結リスト→Rust では元を借りて新しい Vec を作る。連結リストの再現は採らず(先頭追加の多いコードは O(n) になり得ると記録)。次: List.fold/iter・Option・複数行の腕・入れ子の更新式、VC++ の ASCII 以外のワイド文字列。VPS 2か所 ff 済み。*pl2pl `93e2c78`: F# List.map/filter and lambdas.*
