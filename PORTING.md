@@ -13934,3 +13934,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RMojo `f457ceb`)**: py2mojo がクラス→struct(`19a99af`)と POST 本文(`25a9096`)に対応。10見本が実 Mojo と RMojo の両方で一致、試験9件。調査(Mojo 0.26.2/1.0b2/1.2、msaelices/py2mojo、py2many)を4文書に日英で記録。進行中: 本物の rfastapi を WSL に導入して比較。次: インスタンスの引数・戻り値、本文の float・入れ子・\uXXXX。VPS ff 済み。*RMojo `f457ceb`: classes to structs and POST bodies; 10 samples match; research recorded.*
 
 - **追記 / Update (pl2pl `636e280`)**: fs2rust に F# のレコード(derive つき struct、更新式 `{ p with X = 3 }` → `..p.clone()`、構造的等価 `=` → `==`、引数・戻り値)。record.fs が Windows・WSL の dotnet と出力一致。調査: Microsoft Learn の F# レコード仕様。次: 判別共用体・List.map/filter・複数行の腕・入れ子の更新式、VC++ の ASCII 以外のワイド文字列。VPS 2か所 ff 済み。*pl2pl `636e280`: F# records to Rust structs; matches dotnet on Windows and WSL.*
+
+- **追記 / Update (2RPoRea `0c65ce9`)**: Mojolicious の JSON 値を文字列に埋め込む経路を Reaxt でも入力として受ける(`95d55ba`)、Bottle の merge。pytest 155件。未確認として記録: merge した経路が親のフックを使うこと、Mojolicious の req->json が Content-Type を見るか。次: 返すだけの JSON 値、Flask の teardown_request・errorhandler。VPS ff 済み。*2RPoRea `0c65ce9`: Mojolicious JSON in Reaxt, Bottle merge; 155 pytest.*
