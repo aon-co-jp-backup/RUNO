@@ -13993,3 +13993,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RMojo `96e0897`)**: ループの中で要素を変える形を for ref に(Python のループ名は要素そのもの)。mut self・mut 引数への伝播にも対応し、RMojo 本体も for ref を読めるように。全18見本が実 Mojo・RMojo で一致、cargo test 成功、試験9件。次: インスタンスの辞書、継承の検討。VPS ff 済み。*RMojo `96e0897`: for ref loops; 18/18 match.*
 
 - **追記 / Update (RMojo `7dbc3c5`)**: インスタンスの辞書(書き換える呼び出しは ref 束縛)。RMojo 本体が `ref r = x` を読む。新見本 registry を含む全19見本が実 Mojo・RMojo で一致、cargo test 成功。次: 継承・特殊メソッド、list[bool]。VPS ff 済み。*RMojo `7dbc3c5`: dicts of instances; 19/19 match.*
+
+- **追記 / Update (2RFastAPI `5a8a425`)**: Django の FileField(フォーム・モデル)を変換。pytest 50件、curl 実測。未対応: モデルのファイル欄は文字列なので obj.file.url が使えない。VPS ff 済み。*2RFastAPI `5a8a425`: Django FileField.*
