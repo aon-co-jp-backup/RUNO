@@ -14037,3 +14037,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RMojo `5c0cbf7`)**: __truediv__/__floordiv__/__mod__(反射と /= //= %= も)と __neg__。not obj と __neg__ の無い -obj は拒否。全25見本が実 Mojo・RMojo で一致。次: __bool__、__hash__。VPS ff 済み。*RMojo `5c0cbf7`: division, modulo, negation.*
 
 - **追記 / Update (RMojo `7d2b42d`)**: オブジェクトの真偽値(if/while/not/条件式。__bool__ → __len__() != 0 → 常に真の順で Python と同じ)。新見本 truthy を含む全26見本が実 Mojo・RMojo で一致。__hash__(辞書のキー)と動的な振り分けは設計が要るため見送り。VPS ff 済み。*RMojo `7d2b42d`: object truthiness; 26/26 match.*
+
+- **追記 / Update (pl2pl `9909b47`)**: F# の Option.bind・Option.iter、複数行のラムダ(fold・foldBack で確認)、VC++ の wcslen を UTF-16 の単位数で数える(直書きと書き換えない変数)。Windows・WSL で試験成功。Linux の g++ は wchar_t が UTF-32 なので BMP 外の文字は g++ で 1、VC++ で 2。変換は VC++ に合わせた。未対応: 書き換えられる変数や引数の wcslen(TODO)。次: 判別共用体を返す関数の推定、F# の文字列関数、VC++ の wstring/wcout の日本語。VPS ff 済み。*F# Option.bind/iter, multi-line lambdas, UTF-16 wcslen.*
