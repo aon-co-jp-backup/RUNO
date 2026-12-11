@@ -14189,3 +14189,9 @@ English: fastapi2mojo now answers malformed JSON with FastAPI's exact 422 detail
 **再開メッセージ / Resume (2026-12-12)**: 日本語: 前の続きです。runo の PORTING.md 末尾を読み、残りの `.v1`(RS-Blog・RS-EC・RS-Sync 等の実体は旧経路404の試験・互換リスト)を確認し、`audiocafe-tokyo-rust` の `/aruaru_llm.v1.Llm/` 互換リストの削除可否を調べてください。確認不要、実測してから完了、秘密は書かない・表示しない、新RESTなし。 / English: Continuing. Inspect the remaining `.v1` hits and whether audiocafe-tokyo-rust's `/aruaru_llm.v1.Llm/` compat entry can go. No confirmation needed, verify first, never print secrets, no new REST.
 
 - **2026-12-12 08:28 巡回 / Tick**: runo 同期済み。再開は直前の「巡回再開」節と2026-12-11の統合再開メッセージ。*In sync; resume from earlier sections.*
+
+## 2026-12-12 audiocafe-tokyo-rust: 旧 `.v1` の予備経路を削除 / dropped the `.v1` fallback
+**日本語**: 本番の aruaru-llm は版なし `aruaru_llm.Llm/Generate` が 400(到達)、旧 `.v1` が 404、aruaru-llm のコードにも `.v1` は無いため、`src/tech_cron.rs` の旧名への切り替えを削除(`cargo check` 成功)。**未了**: 本番バイナリの入れ替え(挙動は変わらない)。手元の `Cargo.lock` に別の未コミット変更があり、コミットしていない。
+**English**: In production aruaru-llm answers 400 on versionless `aruaru_llm.Llm/Generate` and 404 on old `.v1`, and its code has no `.v1`, so the fallback in `src/tech_cron.rs` was removed (`cargo check` passes). **Open**: swapping the production binary (behaviour unchanged). A separate uncommitted `Cargo.lock` change in the local clone was not committed.
+
+**再開メッセージ / Resume (2026-12-12)**: 日本語: 前の続きです。runo の PORTING.md 末尾を読み、`.v1` の残り(RS-Blog・RS-EC・RS-Sync・version-control 等の実体は旧経路404の試験・互換リスト)を確認し、audiocafe-tokyo-rust の本番入れ替えを進めてください。確認不要、実測してから完了、秘密は表示しない、新RESTなし、先に origin/main を取ってから追記(衝突マーカーを残さない)。 / English: Continuing. Inspect the remaining `.v1` hits and swap audiocafe-tokyo-rust in production. No confirmation needed, verify first, never print secrets, no new REST; fetch origin/main before appending so no conflict markers remain.
