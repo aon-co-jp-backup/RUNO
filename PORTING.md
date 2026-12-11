@@ -14041,3 +14041,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (pl2pl `9909b47`)**: F# の Option.bind・Option.iter、複数行のラムダ(fold・foldBack で確認)、VC++ の wcslen を UTF-16 の単位数で数える(直書きと書き換えない変数)。Windows・WSL で試験成功。Linux の g++ は wchar_t が UTF-32 なので BMP 外の文字は g++ で 1、VC++ で 2。変換は VC++ に合わせた。未対応: 書き換えられる変数や引数の wcslen(TODO)。次: 判別共用体を返す関数の推定、F# の文字列関数、VC++ の wstring/wcout の日本語。VPS ff 済み。*F# Option.bind/iter, multi-line lambdas, UTF-16 wcslen.*
 
 - **追記 / Update (2RFastAPI `345cd2d`)**: ManyToManyField(through=) を through_defaults つきで変換(中間表はそのまま、列は through モデルの ForeignKey から決める)。pytest 53件、curl 実測、Traceback なし。VPS ff 済み。次: formset。利用上限で一部の子セッションが止まったため、リセット後に再開を依頼。*2RFastAPI `345cd2d`: M2M through=.*
+
+- **追記 / Update (rstd-ssh の利用側 / callers)**: 5リポジトリで rstd-ssh を 28d647c 以降(暗号化鍵の全形式)へ。RS-Sync `3a520b5` 116件(VPS ff 済み)、aruaru-db `5d45d48` 298件(VPS は未コミット Cargo.lock のため未変更)、open-web-server `5b25e77` SFTP lib 7件・e2e 2件(VPS は clone の ff のみで本番バイナリは未入れ替え)、webeditor-sftp は既に bb748fe で18件、open-raid-z は Cargo.lock が gitignore のため commit なし・117件。記録は RStd `fdfb7ee`。*All five callers on the new rstd-ssh; no production swap.*
