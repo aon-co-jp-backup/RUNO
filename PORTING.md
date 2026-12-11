@@ -14170,3 +14170,9 @@ English: Loop tick; runo in sync, no new changes. Resume from the latest resume 
 - English: Continuing. Read the end of runo's PORTING.md, inspect the remaining `.v1` hits (mostly old-route-404 tests and compatibility lists) and swap open-raid-z in production. No confirmation needed, verify before done, no secrets, no new REST. Deadline 2026-12-12 13:00 JST.
 
 - **2026-12-12 08:24 巡回 / Tick**: runo 同期済み、他セッション作業中。再開は直前の「巡回再開」節と2026-12-11の統合再開メッセージ。*In sync; resume from the earlier sections.*
+
+
+- **2026-12-12 追記(RMojo):** json_invalid の詳細(エラー文と文字位置) / json_invalid detail
+日本語: fastapi2mojo が、壊れた JSON の 422 を本物の FastAPI と同じ詳細(Python json のエラー文と文字位置、BOM 付きも)で返す。見本 api_badjson(25件)を追加。実測: 実 Mojo で全40本一致、RMojo(rmojo run)も40本一致、単体13件成功。未確認: 2^53 超の整数。
+English: fastapi2mojo now answers malformed JSON with FastAPI's exact 422 detail (Python json message and character position, BOM handled); sample api_badjson (25 requests) added. Measured: 40/40 match on real Mojo and on RMojo, 13 unit tests pass. Unverified: integers above 2^53.
+再開 / Resume: aon-co-jp/RMojo の PORTING.md 末尾を読み、2^53 超の整数や他言語変換を確認なしで進める。実測してから完了、秘密なし、新RESTなし、日本語のみ。
