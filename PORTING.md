@@ -14202,3 +14202,5 @@ English: fastapi2mojo now answers malformed JSON with FastAPI's exact 422 detail
 **日本語**: pl2pl(`e7efbab`)で、文字列リストの `pop` の戻り値が整数扱いでビルドできない不具合を修正(実測一致、cargo test 全件成功)。RMojo は別作業が編集中(未コミット24件)なので触っていない。次: pl2pl の他の未確認(数値リストの pop の再代入、sprintf 書式)、RMojo の json_invalid・2^53 超の整数。
 **English**: pl2pl fixed a build failure where a `pop` result from a string list was typed as an integer (output matched, all tests pass). RMojo has 24 uncommitted changes from another session, so it was left alone. Next: other unverified pl2pl items and RMojo's json_invalid wording and ints above 2^53.
 **再開メッセージ / Resume**: `aon-co-jp/runo` の PORTING.md 末尾を読み、pl2pl の未確認項目を確認なしで進める。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。 / Read the end of runo/PORTING.md and continue pl2pl's unverified items without asking; verify before done.
+
+- **2026-12-12 08:31 巡回 / Tick**: runo 同期済み。再開は直前の「巡回再開」節と2026-12-11の統合再開メッセージ。*In sync; resume from earlier sections.*
