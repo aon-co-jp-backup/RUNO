@@ -14080,6 +14080,7 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 **日本語**: RS-Red の Connect 版 v0.2.0 は公開済み(紹介ページ 200)。open-redmine と open-gitea は、コード内に `/api/...` の定義が残るものの内部ルートで、本番では外からの `/open-redmine/api/accounts`・`/open-gitea/api/repos` が 404 であることを 2026-12-11 に実測(各サービスは active)。**未確認**: 認証後の通し操作。
 **English**: RS-Red v0.2.0 (Connect) is released (page 200). open-redmine and open-gitea still define `/api/...` in code as internal routes; on 2026-12-11 the external `/open-redmine/api/accounts` and `/open-gitea/api/repos` both returned 404 in production (services active). **Unverified**: authenticated end-to-end flows.
 
+<<<<<<< Updated upstream
 - **追記 / Update (RMojo fastapi2mojo `8d8e5c0`・`819a980`・`b7ba2e0`・`9ddbe98`)**: Header()/Cookie()、%XX を UTF-8 で復号(不正な UTF-8 は例外)、HTTPException ハンドラーの上書き(FastAPI 側は raise だけ、Starlette 側は 404/405 も)、yield 依存性(最後の yield 1つ、後片付けは拒否)。依存性だけがクエリを使うと qs 未宣言になる不具合も修正。全32見本が本物の FastAPI 0.166.0 と一致。残り: yield の後片付け、不正 UTF-8 の U+FFFD、RequestValidationError ハンドラー、欄つき例外。
 
 ## 2026-12-11 親+子セッション全部の引っ越し用再開メッセージ / Consolidated resume message (parent and all children)
@@ -14161,3 +14162,12 @@ English: Loop resumed in the parent; runo is in sync at `adff524`. The 2026-12-1
 ## 2026-12-12 08:23 巡回 / Loop tick
 日本語: 巡回継続。runo は同期済み、新しい変更なし。再開は直前の再開メッセージ(PORTING.md 末尾)を確認なしで進める。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
 English: Loop tick; runo in sync, no new changes. Resume from the latest resume message at the end of PORTING.md; verify before done, no secrets, no new REST.
+=======
+## 2026-12-12 open-raid-z 管理APIの版を削除 / open-raid-z versionless admin API
+**日本語**: `POST /open_raid_z.admin.v1.Admin/Status`・`/CreatePool` を `POST /open_raid_z.Admin/Status`・`/CreatePool` に統合し、`.v1` は猶予なしで削除(画面の呼び出しも同時に変更)。WSL で試験1件成功、実サーバーで新経路は到達(orzctl を偽の実行ファイルにして 502)、旧経路は 404 を実測。**未了**: 本番(VPS の open-raid-z は未コミット変更あり)への入れ替え。
+**English**: `POST /open_raid_z.admin.v1.Admin/Status` and `/CreatePool` are now `POST /open_raid_z.Admin/Status` and `/CreatePool`; `.v1` is removed at once (the page's calls changed together). One WSL test passes; on a real server the new route is reached (502 with a fake orzctl) and the old one returns 404. **Open**: production swap (the VPS open-raid-z clone has uncommitted changes).
+
+**引っ越し可能な再開メッセージ / Portable resume message (2026-12-12)**
+- 日本語: 前の続きです。runo の PORTING.md 末尾を読み、`.v1` の残り(RS-Blog・RS-EC・RS-Sync・RPoem・open-cosmo・aruaru-IME・open-easy-web・version-control の内訳は主に旧経路404の試験と互換リスト)の実コードを確認し、open-raid-z の本番入れ替えを進めてください。確認不要、実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。期限 2026-12-12 13:00。
+- English: Continuing. Read the end of runo's PORTING.md, inspect the remaining `.v1` hits (mostly old-route-404 tests and compatibility lists) and swap open-raid-z in production. No confirmation needed, verify before done, no secrets, no new REST. Deadline 2026-12-12 13:00 JST.
+>>>>>>> Stashed changes

@@ -382,3 +382,7 @@ elease`(v0.2.14)がHKCU Runで先に立ち上がっていた(インストール�
 ## 2026-12-11 RS-Red v0.2.0 公開と open-redmine・open-gitea の確認 / RS-Red v0.2.0 and open-redmine / open-gitea check
 **日本語**: RS-Red の Connect 版 v0.2.0 は公開済み(紹介ページ 200)。open-redmine と open-gitea は、コード内に `/api/...` の定義が残るものの内部ルートで、本番では外からの `/open-redmine/api/accounts`・`/open-gitea/api/repos` が 404 であることを 2026-12-11 に実測(各サービスは active)。**未確認**: 認証後の通し操作。
 **English**: RS-Red v0.2.0 (Connect) is released (page 200). open-redmine and open-gitea still define `/api/...` in code as internal routes; on 2026-12-11 the external `/open-redmine/api/accounts` and `/open-gitea/api/repos` both returned 404 in production (services active). **Unverified**: authenticated end-to-end flows.
+
+## 2026-12-12 open-raid-z 管理APIの版を削除 / open-raid-z versionless admin API
+**日本語**: `POST /open_raid_z.admin.v1.Admin/Status`・`/CreatePool` を `POST /open_raid_z.Admin/Status`・`/CreatePool` に統合し、`.v1` は猶予なしで削除(画面の呼び出しも同時に変更)。WSL で試験1件成功、実サーバーで新経路は到達(orzctl を偽の実行ファイルにして 502)、旧経路は 404 を実測。**未了**: 本番(VPS の open-raid-z は未コミット変更あり)への入れ替え。
+**English**: `POST /open_raid_z.admin.v1.Admin/Status` and `/CreatePool` are now `POST /open_raid_z.Admin/Status` and `/CreatePool`; `.v1` is removed at once (the page's calls changed together). One WSL test passes; on a real server the new route is reached (502 with a fake orzctl) and the old one returns 404. **Open**: production swap (the VPS open-raid-z clone has uncommitted changes).
