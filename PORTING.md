@@ -14168,3 +14168,5 @@ English: Loop tick; runo in sync, no new changes. Resume from the latest resume 
 **引っ越し可能な再開メッセージ / Portable resume message (2026-12-12)**
 - 日本語: 前の続きです。runo の PORTING.md 末尾を読み、`.v1` の残り(RS-Blog・RS-EC・RS-Sync・RPoem・open-cosmo・aruaru-IME・open-easy-web・version-control の内訳は主に旧経路404の試験と互換リスト)の実コードを確認し、open-raid-z の本番入れ替えを進めてください。確認不要、実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。期限 2026-12-12 13:00。
 - English: Continuing. Read the end of runo's PORTING.md, inspect the remaining `.v1` hits (mostly old-route-404 tests and compatibility lists) and swap open-raid-z in production. No confirmation needed, verify before done, no secrets, no new REST. Deadline 2026-12-12 13:00 JST.
+
+- **2026-12-12 08:24 巡回 / Tick**: runo 同期済み、他セッション作業中。再開は直前の「巡回再開」節と2026-12-11の統合再開メッセージ。*In sync; resume from the earlier sections.*
