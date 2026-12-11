@@ -14039,3 +14039,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RMojo `7d2b42d`)**: オブジェクトの真偽値(if/while/not/条件式。__bool__ → __len__() != 0 → 常に真の順で Python と同じ)。新見本 truthy を含む全26見本が実 Mojo・RMojo で一致。__hash__(辞書のキー)と動的な振り分けは設計が要るため見送り。VPS ff 済み。*RMojo `7d2b42d`: object truthiness; 26/26 match.*
 
 - **追記 / Update (pl2pl `9909b47`)**: F# の Option.bind・Option.iter、複数行のラムダ(fold・foldBack で確認)、VC++ の wcslen を UTF-16 の単位数で数える(直書きと書き換えない変数)。Windows・WSL で試験成功。Linux の g++ は wchar_t が UTF-32 なので BMP 外の文字は g++ で 1、VC++ で 2。変換は VC++ に合わせた。未対応: 書き換えられる変数や引数の wcslen(TODO)。次: 判別共用体を返す関数の推定、F# の文字列関数、VC++ の wstring/wcout の日本語。VPS ff 済み。*F# Option.bind/iter, multi-line lambdas, UTF-16 wcslen.*
+
+- **追記 / Update (2RFastAPI `345cd2d`)**: ManyToManyField(through=) を through_defaults つきで変換(中間表はそのまま、列は through モデルの ForeignKey から決める)。pytest 53件、curl 実測、Traceback なし。VPS ff 済み。次: formset。利用上限で一部の子セッションが止まったため、リセット後に再開を依頼。*2RFastAPI `345cd2d`: M2M through=.*
