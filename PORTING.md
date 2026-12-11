@@ -14119,3 +14119,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (rstd-ssh `b19cbce` を利用側5件へ)**: RS-Sync `00c46ee`(116件)、aruaru-db `c66dfc2`(298件、VPS の clone は未コミットの Cargo.lock があり触らず)、webeditor-sftp `64d222a`(18件)、open-web-server `2bd6275`(SFTP 7件+実バイナリ2件、本番は入れ替えず)、open-raid-z `a426530`(132件、rstd-rand 置き換えで壊れていた SFTP 結合試験の鍵生成を rstd-ssh に修正、リンカーのメモリ不足のため -j1)。*All five callers on b19cbce; no production swap.*
 
 - **追記 / Update (2RPoRea `16cd1fd`)**: `\w` を `\p{Word}` の表(796区間)で判定(結合文字200、½ 404)。不正な UTF-8 の経路は Dancer2 と同じくバイトのまま残す(Dancer では `\d`・`\w` は ASCII のみ、Mojolicious は Unicode)。qr の修飾子 /a・/u・/i・/x を変換(/i の経路は最後に登録、/s・/m は MIGRATION.md へ)。Reaxt も同じ結果、pytest 177件成功。次: strict_utf8、/i の多文字の case folding、Flask・Bottle の Unicode 経路の点検。*Perl \w, invalid UTF-8, qr modifiers; 177 pass.*
+
+- **追記 / Update (RKintone `8d6d585`)**: JS の Math.max・min・pow・ceil、VBA の `^`・Sgn を変換。verify.sh 66/66、cargo test 全件成功、VPS 反映済み。表示の差を発見: VBA は Double を有効数字15桁で出す(1452)が、変換先は 1452.0000000000005。次: VBA の Double を15桁で表示、JS の `**`・Math.sign。*Math.max/min/pow/ceil, ^, Sgn; 66/66; 15-digit Double printing next.*
