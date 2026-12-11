@@ -14157,3 +14157,7 @@ English: Loop resumed in the parent; runo is in sync at `adff524`. The 2026-12-1
 - English: Continuing. Read "Reaxt SSR pages from Mojo" at the end of `F:\runo\PORTING.md`; do a sample calling `rporea_page` from RMojo and the "next" items of each converter without asking. F:\RMojo may be edited by another session: if `git status` is dirty, use a separate working copy. Verify before done, no secrets, no new REST, reply in Japanese.
 
 - **2026-12-12 08:22 巡回 / Tick**: 他セッションが pl2pl(`f25cb2d`)・ftp-auto-sync を更新中。runo は同期済み。再開は直前の「巡回再開」節と2026-12-11の統合再開メッセージ。*Other sessions are active (pl2pl, ftp-auto-sync); runo in sync; resume from the previous sections.*
+
+## 2026-12-12 08:23 巡回 / Loop tick
+日本語: 巡回継続。runo は同期済み、新しい変更なし。再開は直前の再開メッセージ(PORTING.md 末尾)を確認なしで進める。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
+English: Loop tick; runo in sync, no new changes. Resume from the latest resume message at the end of PORTING.md; verify before done, no secrets, no new REST.
