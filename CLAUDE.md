@@ -3133,3 +3133,5 @@ Continuing from before. Read "2026-12-03 aruaru-db: 残りの修正の完了" at
 - **2026-12-08 RJSON 改名 / RJSON rename**: RS-JSON→RJSON、rust-json・rust_json→rjson に全リポジトリで統一(約60件 push 済み、残りは PORTING.md 末尾)。VPS の `RS-JSON` クローン3か所は `RJSON` に改名し、旧名の互換シンボリックリンクを置いた(旧版のクローンのビルドを壊さないため)。*RS-JSON is now RJSON (crate `rjson`) everywhere; VPS clones were renamed with a compat symlink for old-path clones; see the end of PORTING.md.*
 
 - **2026-12-10 並行開発(親+子8セッション) / Parallel work**: 再開メッセージは [PORTING.md](PORTING.md) 末尾(日英)。RStd 新設、walkdir を rstd-walk に置き換え。*Resume message at the end of PORTING.md; RStd created, walkdir replaced by rstd-walk.*
+
+- **2026-12-12 ループ / Loop**: pl2pl で文字列リストの pop 代入を修正。再開は [PORTING.md](PORTING.md) 末尾(日英)。*pl2pl string-list pop assignment fixed; resume at the end of PORTING.md.*
