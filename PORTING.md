@@ -14155,3 +14155,5 @@ English: Loop resumed in the parent; runo is in sync at `adff524`. The 2026-12-1
 **引っ越し可能な再開メッセージ / Portable resume message**
 - 日本語: 前の続きです。`F:\runo\PORTING.md` 末尾「Mojo から Reaxt のページ」を読み、RMojo から `rporea_page` を呼ぶ見本と、各変換器(RMojo・pl2pl・2RPoRea・2RFastAPI・RKintone)の「次」を確認なしで進めてください。F:\RMojo は別セッションが編集中なので、`git status` が汚れていれば触らず別の作業コピーで。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
 - English: Continuing. Read "Reaxt SSR pages from Mojo" at the end of `F:\runo\PORTING.md`; do a sample calling `rporea_page` from RMojo and the "next" items of each converter without asking. F:\RMojo may be edited by another session: if `git status` is dirty, use a separate working copy. Verify before done, no secrets, no new REST, reply in Japanese.
+
+- **2026-12-12 08:22 巡回 / Tick**: 他セッションが pl2pl(`f25cb2d`)・ftp-auto-sync を更新中。runo は同期済み。再開は直前の「巡回再開」節と2026-12-11の統合再開メッセージ。*Other sessions are active (pl2pl, ftp-auto-sync); runo in sync; resume from the previous sections.*
