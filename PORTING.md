@@ -14181,3 +14181,4 @@ English: fastapi2mojo now answers malformed JSON with FastAPI's exact 422 detail
   English: Real FastAPI answers with Python big integers (e.g. twice=9223372036854775808, even 30-digit values). Mojo's Int is 64-bit: doubling wraps to -9223372036854775808 and parsing 9223372036854775808 raises (measured). Matching needs a big-integer implementation, so this is a known limit (no sample added). Next: a minimal big-int (add/sub/mul/to-string) or explicit rejection of out-of-range input.
   再開 / Resume: RMojo の PORTING.md 末尾を読み、多倍長整数か他言語変換を確認なしで進める。実測してから完了、秘密なし、新RESTなし、日本語のみ。
   
+- **2026-12-12 08:26 巡回 / Tick**: マージ跡なしを確認(PORTING・CLAUDE・README)。runo 同期済み。再開は直前の「巡回再開」節と2026-12-11の統合再開メッセージ。*No merge markers; in sync; resume from earlier sections.*
