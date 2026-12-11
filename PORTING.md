@@ -14043,3 +14043,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (2RFastAPI `345cd2d`)**: ManyToManyField(through=) を through_defaults つきで変換(中間表はそのまま、列は through モデルの ForeignKey から決める)。pytest 53件、curl 実測、Traceback なし。VPS ff 済み。次: formset。利用上限で一部の子セッションが止まったため、リセット後に再開を依頼。*2RFastAPI `345cd2d`: M2M through=.*
 
 - **追記 / Update (rstd-ssh の利用側 / callers)**: 5リポジトリで rstd-ssh を 28d647c 以降(暗号化鍵の全形式)へ。RS-Sync `3a520b5` 116件(VPS ff 済み)、aruaru-db `5d45d48` 298件(VPS は未コミット Cargo.lock のため未変更)、open-web-server `5b25e77` SFTP lib 7件・e2e 2件(VPS は clone の ff のみで本番バイナリは未入れ替え)、webeditor-sftp は既に bb748fe で18件、open-raid-z は Cargo.lock が gitignore のため commit なし・117件。記録は RStd `fdfb7ee`。*All five callers on the new rstd-ssh; no production swap.*
+
+- **追記 / Update (2RPoRea `9cb5661`)**: Dancer の any は本文のあるメソッドだけ JSON を検査(GET の本文値は null)。Mojolicious の入れ子の under 関所(外→内)。Bottle の関数プラグイン(install/apply/skip。後処理のヘッダーは正常に返ったときだけ。クラスや外部のプラグインは 501)。WSL 実測、pytest 163件。生成物には RPoem 67c1ba6 以降・Reaxt ba2ab20 以降が必要。次: 関所の stash、Bottle のクラスプラグイン、Reaxt のエラー code 対応表(418/409→internal)。VPS ff 済み。*2RPoRea `9cb5661`: ANY GET, nested gates, Bottle plugins.*
