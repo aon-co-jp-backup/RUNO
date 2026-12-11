@@ -14123,3 +14123,8 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (RKintone `8d6d585`)**: JS の Math.max・min・pow・ceil、VBA の `^`・Sgn を変換。verify.sh 66/66、cargo test 全件成功、VPS 反映済み。表示の差を発見: VBA は Double を有効数字15桁で出す(1452)が、変換先は 1452.0000000000005。次: VBA の Double を15桁で表示、JS の `**`・Math.sign。*Math.max/min/pow/ceil, ^, Sgn; 66/66; 15-digit Double printing next.*
 
 - **追記 / Update (RMojo fastapi2mojo `8d5cd39`)**: 本文モデルのあるアプリでも 422 の detail を FastAPI と同じに(missing・int_parsing・型違い・list_type・添字・入れ子など。壊れた JSON は種類だけ比較)。float の inf/nan を受け、応答に入れば FastAPI と同じ 500。非 ASCII ヘッダーを latin-1 で読み、実 Mojo の異常終了も修正。38見本が実 Mojo・RMojo の両方で一致(422 本文も比較)。次: json_invalid の文言、重複キー、2^53 を超える int。*Body validation details, inf/nan, latin-1 headers; 38/38.*
+
+## 2026-12-11 追記: 重複キーと \u 表記キー / Duplicate and escaped JSON keys
+日本語: fastapi2mojo で、\u 表記のキーを認識し、重複キーは最初の位置・最後の値にした(本物の FastAPI と同じ)。見本 api_dupkey を追加。実測: 全39本が実 Mojo と RMojo(release を作り直し)の両方で一致、変換器テスト13件成功。次: json_invalid の文言、2^53 を超える整数。
+English: fastapi2mojo matches escaped keys and keeps duplicate keys at their first position with the last value, like FastAPI (api_dupkey). Measured: all 39 samples match on both real Mojo and a rebuilt RMojo; 13 converter tests pass. Next: json_invalid wording, ints above 2^53.
+再開 / Resume: aon-co-jp/RMojo の PORTING.md 末尾の「次」を確認なしで進める。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。 / Continue the next items at the end of RMojo PORTING.md; verify before done.
