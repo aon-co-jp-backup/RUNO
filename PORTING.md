@@ -14079,3 +14079,25 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 ## 2026-12-11 RS-Red v0.2.0 公開と open-redmine・open-gitea の確認 / RS-Red v0.2.0 and open-redmine / open-gitea check
 **日本語**: RS-Red の Connect 版 v0.2.0 は公開済み(紹介ページ 200)。open-redmine と open-gitea は、コード内に `/api/...` の定義が残るものの内部ルートで、本番では外からの `/open-redmine/api/accounts`・`/open-gitea/api/repos` が 404 であることを 2026-12-11 に実測(各サービスは active)。**未確認**: 認証後の通し操作。
 **English**: RS-Red v0.2.0 (Connect) is released (page 200). open-redmine and open-gitea still define `/api/...` in code as internal routes; on 2026-12-11 the external `/open-redmine/api/accounts` and `/open-gitea/api/repos` both returned 404 in production (services active). **Unverified**: authenticated end-to-end flows.
+
+- **追記 / Update (RMojo fastapi2mojo `8d8e5c0`・`819a980`・`b7ba2e0`・`9ddbe98`)**: Header()/Cookie()、%XX を UTF-8 で復号(不正な UTF-8 は例外)、HTTPException ハンドラーの上書き(FastAPI 側は raise だけ、Starlette 側は 404/405 も)、yield 依存性(最後の yield 1つ、後片付けは拒否)。依存性だけがクエリを使うと qs 未宣言になる不具合も修正。全32見本が本物の FastAPI 0.166.0 と一致。残り: yield の後片付け、不正 UTF-8 の U+FFFD、RequestValidationError ハンドラー、欄つき例外。
+
+## 2026-12-11 親+子セッション全部の引っ越し用再開メッセージ / Consolidated resume message (parent and all children)
+
+**共通の決まり / Rules**: 期限 2026-12-11 19:00。確認不要で進める。実測してから完了と書く。秘密は書かない(`F:\conoha-vps.pem` はコミット禁止)。新しい REST は作らない。`.tmp-*` は add しない。外部コードを丸写ししない。区切りごとに README・CLAUDE・PORTING・POLICY を日英で更新し、`pull --rebase` → push → VPS `git pull --ff-only` → 親へ再開メッセージ。返答は日本語のみ。本番の入れ替え(open-web-server など)はしない。
+
+| 子セッション / Child | 最新 / Latest | 次の作業 / Next |
+|---|---|---|
+| RMojo(Python・FastAPI→Mojo) | fastapi2mojo `9ddbe98`、py2mojo `7d2b42d`(32見本一致) | yield の後片付け、不正 UTF-8 の U+FFFD、RequestValidationError ハンドラー |
+| pl2pl(C#・F#・VC++→Rust) | `72e599b`(作業場所 `F:\_work_fresh\pl2pl-net`) | NaN を含む並べ替えを C# と同順に、GroupBy を変数で受ける形、g.Where/Select、クエリ構文 |
+| 2RPoRea(Perl・小さな FW) | `c28013b`、RPoem `348f077`、Reaxt `257209f`(作業場所 `F:\_work_fresh\2RPoRea-fw`) | 文字列 defaults の URL デコード、`(.+)`・1区間に複数の捕捉、Reaxt でヘッダーを読む経路 |
+| 2RFastAPI(Django→FastAPI) | `345cd2d` | formset |
+| RKintone・RACCESS(VBA・JS) | `1bc6501`(54通り一致) | VBA の Round(偶数丸め)・Mod・`\`、JS の Math.round・parseInt・parseFloat |
+| rstd-ssh・rstd-cookie | RStd `b19cbce`、open-raid-z `f67dd6a` | 利用側5リポジトリの Cargo.lock を `b19cbce` 以降へ(本番入れ替えなし) |
+| rstd-url(chrono など) | rstd-chrono `04d6c3e`、open-gitea `9b5ad90` | tempfile、regex、toml の代替 |
+| rstd-jsonschema(置き換え担当) | jsonschema 全置き換え済み、url・cookie 済み | 58リポジトリで walkdir・base64・rand・uuid・anyhow・thiserror を置き換え(Bowtie は保留) |
+| x-tenant 観測 | 試験の2件のみ、変化なし | 19:00 まで読むだけで観測 |
+
+**所有者の判断待ち / Owner decisions**: open-web-server の本番入れ替え、Bowtie 用コンテナの導入。
+
+**再開のしかた / How to resume**: 新しい会話で「`F:\runo\PORTING.md` の末尾の再開メッセージを読み、親と子セッションの未了を、期限まで確認なしで進めて」と伝える。各子セッションは、それぞれのリポジトリの PORTING.md 末尾にも再開メッセージがある。 / In a new conversation, say: "Read the resume message at the end of `F:\runo\PORTING.md` and continue the parent's and all children's open items without asking until the deadline." Each child also left a resume message at the end of its repository's PORTING.md.
