@@ -378,3 +378,7 @@ elease`(v0.2.14)がHKCU Runで先に立ち上がっていた(インストール�
 ## 2026-11-30 RS-Red のConnect化 / RS-Red moved to Connect
 **日本語**: RS-Red `0f22ce1`: 旧 `/api/...`(約20ルート)を外部404にし、`POST /rs_red.<Service>/<Method>` へ(`src/connect.rs`)。画面(WASM)も追従・`web/pkg`再ビルド。試験58件成功、ローカルで画面の呼び出しを確認。本番にはアプリ本体が未稼働(easy-web.tokyo/RS-Red は紹介・ダウンロードのみで200、v0.1.0 の配布物は旧REST版)。**未了**: 新リリース(タグ)と配布物の更新、本番でのアプリ稼働の判断。
 **English**: RS-Red `0f22ce1`: the old `/api/...` routes (about 20) are 404 externally and replaced by `POST /rs_red.<Service>/<Method>` (`src/connect.rs`); the WASM UI follows and `web/pkg` was rebuilt. 58 tests pass; the UI call was checked locally. The app itself is not running in production (easy-web.tokyo/RS-Red is the intro/download page, 200; the v0.1.0 assets are the old REST build). Open: a new release tag and updated assets, and whether to run the app in production.
+
+## 2026-12-11 RS-Red v0.2.0 公開と open-redmine・open-gitea の確認 / RS-Red v0.2.0 and open-redmine / open-gitea check
+**日本語**: RS-Red の Connect 版 v0.2.0 は公開済み(紹介ページ 200)。open-redmine と open-gitea は、コード内に `/api/...` の定義が残るものの内部ルートで、本番では外からの `/open-redmine/api/accounts`・`/open-gitea/api/repos` が 404 であることを 2026-12-11 に実測(各サービスは active)。**未確認**: 認証後の通し操作。
+**English**: RS-Red v0.2.0 (Connect) is released (page 200). open-redmine and open-gitea still define `/api/...` in code as internal routes; on 2026-12-11 the external `/open-redmine/api/accounts` and `/open-gitea/api/repos` both returned 404 in production (services active). **Unverified**: authenticated end-to-end flows.
