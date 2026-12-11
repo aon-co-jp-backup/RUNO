@@ -390,3 +390,7 @@ elease`(v0.2.14)がHKCU Runで先に立ち上がっていた(インストール�
 ## 2026-12-12 open-raid-z 管理API: 本番入れ替え完了 / production swap done
 **日本語**: `e39b53c` を WSL `Ubuntu-24.04`+`check-glibc.sh`(OK)でビルドし、VPS の `open-raid-z-web` をバックアップ(`web/target/release/open-raid-z-web.before-v1del-20261212`)付きで入れ替え。実測: 公開URL経由で新 `open_raid_z.Admin/Status` 200・旧 `.admin.v1.` 404・画面 200・エラーログ0。注意: 確認中に systemd の設定表示で管理トークンが画面に出たため、所有者はトークンの再発行を推奨。
 **English**: Built `e39b53c` in WSL `Ubuntu-24.04` with `check-glibc.sh` (OK) and swapped `open-raid-z-web` on the VPS with a backup (`web/target/release/open-raid-z-web.before-v1del-20261212`). Measured through the public URL: new `open_raid_z.Admin/Status` 200, old `.admin.v1.` 404, page 200, no error logs. Note: the admin token was shown on screen while printing the systemd unit; the owner should rotate it.
+
+## 2026-12-12 audiocafe-tokyo-rust: 旧 `.v1` の予備経路を削除 / dropped the `.v1` fallback
+**日本語**: 本番の aruaru-llm は版なし `aruaru_llm.Llm/Generate` が 400(到達)、旧 `.v1` が 404、aruaru-llm のコードにも `.v1` は無いため、`src/tech_cron.rs` の旧名への切り替えを削除(`cargo check` 成功)。**未了**: 本番バイナリの入れ替え(挙動は変わらない)。手元の `Cargo.lock` に別の未コミット変更があり、コミットしていない。
+**English**: In production aruaru-llm answers 400 on versionless `aruaru_llm.Llm/Generate` and 404 on old `.v1`, and its code has no `.v1`, so the fallback in `src/tech_cron.rs` was removed (`cargo check` passes). **Open**: swapping the production binary (behaviour unchanged). A separate uncommitted `Cargo.lock` change in the local clone was not committed.
