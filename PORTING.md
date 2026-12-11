@@ -14101,3 +14101,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 **所有者の判断待ち / Owner decisions**: open-web-server の本番入れ替え、Bowtie 用コンテナの導入。
 
 **再開のしかた / How to resume**: 新しい会話で「`F:\runo\PORTING.md` の末尾の再開メッセージを読み、親と子セッションの未了を、期限まで確認なしで進めて」と伝える。各子セッションは、それぞれのリポジトリの PORTING.md 末尾にも再開メッセージがある。 / In a new conversation, say: "Read the resume message at the end of `F:\runo\PORTING.md` and continue the parent's and all children's open items without asking until the deadline." Each child also left a resume message at the end of its repository's PORTING.md.
+
+- **追記 / Update (RMojo fastapi2mojo `c76bcd5`)**: 不正な UTF-8 の %XX を CPython の replace 規則で U+FFFD に。@app.exception_handler(RequestValidationError)(全ての 422 が対象、exc/request の使用は拒否)。yield の後片付け(yield 後の処理と try/finally。成功時は finally→後の処理を新しい依存性から、例外・422 時は finally だけ。FastAPI と print の順序まで一致)。全34見本が本物の FastAPI 0.166.0 と一致。残り: 欄つき例外、exc.errors() の再現、後片付けでの他のローカル変数。VPS ff 済み。*FastAPI→Mojo: U+FFFD, validation handler, yield cleanup; 34/34 match.*
