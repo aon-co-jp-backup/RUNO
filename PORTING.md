@@ -14132,3 +14132,7 @@ English: fastapi2mojo matches escaped keys and keeps duplicate keys at their fir
 ## 2026-12-12 巡回再開(ループ 13:00 まで、1分間隔) / Loop resumed
 日本語: 親セッションで巡回を再開。runo は origin/main と同期(`adff524`)。直前の再開メッセージ(2026-12-11 親+子セッション全部)が最新で、子セッションは利用上限後に idle/failed。次は各子の PORTING.md 末尾の「次」を確認なしで進める。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
 English: Loop resumed in the parent; runo is in sync at `adff524`. The 2026-12-11 consolidated resume message is still current; children are idle or failed after the usage limit. Continue each child's "next" items without asking; verify before done, no secrets, no new REST.
+
+## 2026-12-12 ftp-auto-sync の Rust 化 / ftp-auto-sync Rust port
+**日本語**: `aon-co-jp/ftp-auto-sync` の `rust/` に中核(監視・FTP/FTPS・退避・新しい時だけ送信・アンカー同期)を実装し、本物の FTP サーバー(libunftp)での通し試験2件が成功、push 済み(`e933f41`)。未移植: 画面・AI・一斉配信・逆方向取得・Git 連携・SQLite。VPS には配備しない(Windows のデスクトップアプリ)。再開: そのリポジトリの PORTING.md 末尾の再開メッセージ。
+**English**: The core (watch, FTP/FTPS, backup, upload-if-newer, anchor sync) is implemented in `rust/` of `aon-co-jp/ftp-auto-sync`; two end-to-end tests against a real FTP server pass and it is pushed (`e933f41`). Not ported: GUI, AI, multi-deploy, reverse download, Git assist, SQLite. Not deployed to the VPS (Windows desktop app). Resume: the message at the end of that repo's PORTING.md.
