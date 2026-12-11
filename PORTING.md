@@ -14195,3 +14195,5 @@ English: fastapi2mojo now answers malformed JSON with FastAPI's exact 422 detail
 **English**: In production aruaru-llm answers 400 on versionless `aruaru_llm.Llm/Generate` and 404 on old `.v1`, and its code has no `.v1`, so the fallback in `src/tech_cron.rs` was removed (`cargo check` passes). **Open**: swapping the production binary (behaviour unchanged). A separate uncommitted `Cargo.lock` change in the local clone was not committed.
 
 **再開メッセージ / Resume (2026-12-12)**: 日本語: 前の続きです。runo の PORTING.md 末尾を読み、`.v1` の残り(RS-Blog・RS-EC・RS-Sync・version-control 等の実体は旧経路404の試験・互換リスト)を確認し、audiocafe-tokyo-rust の本番入れ替えを進めてください。確認不要、実測してから完了、秘密は表示しない、新RESTなし、先に origin/main を取ってから追記(衝突マーカーを残さない)。 / English: Continuing. Inspect the remaining `.v1` hits and swap audiocafe-tokyo-rust in production. No confirmation needed, verify first, never print secrets, no new REST; fetch origin/main before appending so no conflict markers remain.
+
+- **2026-12-12 08:29 巡回 / Tick**: runo 同期済み。再開は直前の「巡回再開」節と2026-12-11の統合再開メッセージ。*In sync; resume from earlier sections.*
