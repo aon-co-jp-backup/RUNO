@@ -14051,3 +14051,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (2RPoRea `a97cb8b`, Reaxt `257209f`)**: Mojolicious 関所の先頭の stash(リテラルか $c->param。差し込みと同名のキーは 501)、Bottle のクラスプラグイン(api 2、self/route を使わないもの、skip は名前でも可)、Reaxt のエラー code 対応表(409 aborted・501 unimplemented・503 unavailable・他の 4xx は unknown)。WSL 実測、pytest 166件。生成物には Reaxt 257209f 以降が必要。残る差: 関所の `ne ` での undef、関所が設定しない stash がクエリを読む。VPS ff 済み(VPS に Reaxt の clone は無し)。*2RPoRea `a97cb8b`: gate stash, Bottle class plugins; Reaxt error codes.*
 
 - **追記 / Update (RKintone `3f1d6d4`)**: VBA・JS の日付関数を変換。verify.sh 42/42 一致、cargo test 全件成功。VPS 反映済み。次: VBA の時刻(Now・Hour・Minute)と数の Format、JS の日付を変える関数(setDate など)。*RKintone `3f1d6d4`: date functions; 42/42 match.*
+
+- **追記 / Update (2RPoRea `67c979f`)**: 関所の eq/ne で undef を空文字として比べる(Reaxt も)、関所が設定しない stash は undef(残っていた2つの差を解消)。Flask の入れ子 Blueprint(前置き・フック・ハンドラーを継承)、add_url_rule に普通の関数、make_response。WSL 実測、pytest 168件。次: Flask の redirect(url_for)・Response(mimetype=)・strict_slashes/defaults、Bottle の request.params・route(callback=)、Dancer の正規表現の経路。VPS ff 済み。*2RPoRea `67c979f`: undef fixes, nested Flask Blueprints.*
