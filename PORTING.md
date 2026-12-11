@@ -14169,7 +14169,6 @@ English: Loop tick; runo in sync, no new changes. Resume from the latest resume 
 - 日本語: 前の続きです。runo の PORTING.md 末尾を読み、`.v1` の残り(RS-Blog・RS-EC・RS-Sync・RPoem・open-cosmo・aruaru-IME・open-easy-web・version-control の内訳は主に旧経路404の試験と互換リスト)の実コードを確認し、open-raid-z の本番入れ替えを進めてください。確認不要、実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。期限 2026-12-12 13:00。
 - English: Continuing. Read the end of runo's PORTING.md, inspect the remaining `.v1` hits (mostly old-route-404 tests and compatibility lists) and swap open-raid-z in production. No confirmation needed, verify before done, no secrets, no new REST. Deadline 2026-12-12 13:00 JST.
 
-<<<<<<< Updated upstream
 - **2026-12-12 08:24 巡回 / Tick**: runo 同期済み、他セッション作業中。再開は直前の「巡回再開」節と2026-12-11の統合再開メッセージ。*In sync; resume from the earlier sections.*
 
 
@@ -14183,10 +14182,8 @@ English: fastapi2mojo now answers malformed JSON with FastAPI's exact 422 detail
   再開 / Resume: RMojo の PORTING.md 末尾を読み、多倍長整数か他言語変換を確認なしで進める。実測してから完了、秘密なし、新RESTなし、日本語のみ。
   
 - **2026-12-12 08:26 巡回 / Tick**: マージ跡なしを確認(PORTING・CLAUDE・README)。runo 同期済み。再開は直前の「巡回再開」節と2026-12-11の統合再開メッセージ。*No merge markers; in sync; resume from earlier sections.*
-=======
 ## 2026-12-12 open-raid-z 管理API: 本番入れ替え完了 / production swap done
 **日本語**: `e39b53c` を WSL `Ubuntu-24.04`+`check-glibc.sh`(OK)でビルドし、VPS の `open-raid-z-web` をバックアップ(`web/target/release/open-raid-z-web.before-v1del-20261212`)付きで入れ替え。実測: 公開URL経由で新 `open_raid_z.Admin/Status` 200・旧 `.admin.v1.` 404・画面 200・エラーログ0。注意: 確認中に systemd の設定表示で管理トークンが画面に出たため、所有者はトークンの再発行を推奨。
 **English**: Built `e39b53c` in WSL `Ubuntu-24.04` with `check-glibc.sh` (OK) and swapped `open-raid-z-web` on the VPS with a backup (`web/target/release/open-raid-z-web.before-v1del-20261212`). Measured through the public URL: new `open_raid_z.Admin/Status` 200, old `.admin.v1.` 404, page 200, no error logs. Note: the admin token was shown on screen while printing the systemd unit; the owner should rotate it.
 
 **再開メッセージ / Resume (2026-12-12)**: 日本語: 前の続きです。runo の PORTING.md 末尾を読み、残りの `.v1`(RS-Blog・RS-EC・RS-Sync 等の実体は旧経路404の試験・互換リスト)を確認し、`audiocafe-tokyo-rust` の `/aruaru_llm.v1.Llm/` 互換リストの削除可否を調べてください。確認不要、実測してから完了、秘密は書かない・表示しない、新RESTなし。 / English: Continuing. Inspect the remaining `.v1` hits and whether audiocafe-tokyo-rust's `/aruaru_llm.v1.Llm/` compat entry can go. No confirmation needed, verify first, never print secrets, no new REST.
->>>>>>> Stashed changes
