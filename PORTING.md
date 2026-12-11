@@ -14067,3 +14067,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (pl2pl `4fd2e87`)**: F# の List.sortBy・sortByDescending(安定)・sort・distinct(最初に出た順)・rev。C# の LINQ の Distinct と ThenBy・ThenByDescending(OrderBy から続くキーをためて then_with で1回だけ安定に並べ替える)。Windows・WSL で試験成功(dotnet と出力一致)。未対応: int 以外の要素の LINQ、GroupBy。次: LINQ の要素型を宣言から決める(string[]・double[])、GroupBy。VPS ff 済み。*F# sorting, LINQ Distinct/ThenBy.*
 
 - **追記 / Update (RKintone `f41ade2`)**: VBA の Now・Hour・Minute・Second と数の Format、JS の setDate・setMonth・setFullYear を変換。verify.sh 48/48 一致、cargo test 全件成功。VPS 反映済み。次: DateAdd の時・分・秒、名前の書式(Currency・Standard)、JS の toFixed・toLocaleString。*RKintone `f41ade2`: time functions, number Format, JS date setters.*
+
+- **追記 / Update (2RPoRea `c151b61`, RPoem `348f077`)**: RPoem に Router::strict_slashes(既定は無効)。Flask の末尾スラッシュの 308(クエリ保持)・strict_slashes=False・defaults=(リテラルのみ)、Dancer の ^…$ 正規表現の経路((\d+)/(\w+)/([^/]+)、splat)。WSL 実測、pytest 172件。未確認: 既存見本の全経路の再確認(RPoem 31件・Reaxt 30件)。次: その再確認、defaults と同値の URL の 308、正規表現の経路の Reaxt 化。VPS ff 済み。*Trailing-slash 308, Flask defaults, Dancer regex routes.*
