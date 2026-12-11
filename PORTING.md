@@ -14187,3 +14187,5 @@ English: fastapi2mojo now answers malformed JSON with FastAPI's exact 422 detail
 **English**: Built `e39b53c` in WSL `Ubuntu-24.04` with `check-glibc.sh` (OK) and swapped `open-raid-z-web` on the VPS with a backup (`web/target/release/open-raid-z-web.before-v1del-20261212`). Measured through the public URL: new `open_raid_z.Admin/Status` 200, old `.admin.v1.` 404, page 200, no error logs. Note: the admin token was shown on screen while printing the systemd unit; the owner should rotate it.
 
 **再開メッセージ / Resume (2026-12-12)**: 日本語: 前の続きです。runo の PORTING.md 末尾を読み、残りの `.v1`(RS-Blog・RS-EC・RS-Sync 等の実体は旧経路404の試験・互換リスト)を確認し、`audiocafe-tokyo-rust` の `/aruaru_llm.v1.Llm/` 互換リストの削除可否を調べてください。確認不要、実測してから完了、秘密は書かない・表示しない、新RESTなし。 / English: Continuing. Inspect the remaining `.v1` hits and whether audiocafe-tokyo-rust's `/aruaru_llm.v1.Llm/` compat entry can go. No confirmation needed, verify first, never print secrets, no new REST.
+
+- **2026-12-12 08:28 巡回 / Tick**: runo 同期済み。再開は直前の「巡回再開」節と2026-12-11の統合再開メッセージ。*In sync; resume from earlier sections.*
