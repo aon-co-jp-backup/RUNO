@@ -14128,3 +14128,7 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 日本語: fastapi2mojo で、\u 表記のキーを認識し、重複キーは最初の位置・最後の値にした(本物の FastAPI と同じ)。見本 api_dupkey を追加。実測: 全39本が実 Mojo と RMojo(release を作り直し)の両方で一致、変換器テスト13件成功。次: json_invalid の文言、2^53 を超える整数。
 English: fastapi2mojo matches escaped keys and keeps duplicate keys at their first position with the last value, like FastAPI (api_dupkey). Measured: all 39 samples match on both real Mojo and a rebuilt RMojo; 13 converter tests pass. Next: json_invalid wording, ints above 2^53.
 再開 / Resume: aon-co-jp/RMojo の PORTING.md 末尾の「次」を確認なしで進める。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。 / Continue the next items at the end of RMojo PORTING.md; verify before done.
+
+## 2026-12-12 巡回再開(ループ 13:00 まで、1分間隔) / Loop resumed
+日本語: 親セッションで巡回を再開。runo は origin/main と同期(`adff524`)。直前の再開メッセージ(2026-12-11 親+子セッション全部)が最新で、子セッションは利用上限後に idle/failed。次は各子の PORTING.md 末尾の「次」を確認なしで進める。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。
+English: Loop resumed in the parent; runo is in sync at `adff524`. The 2026-12-11 consolidated resume message is still current; children are idle or failed after the usage limit. Continue each child's "next" items without asking; verify before done, no secrets, no new REST.
