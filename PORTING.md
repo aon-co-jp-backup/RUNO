@@ -14113,3 +14113,5 @@ Research: example GitHub stars (2026-12-04, `gh api`): Next.js 144k, Django 92k,
 - **追記 / Update (rstd-tempfile、RStd `edf59c0`)**: tempfile の代替 rstd-tempfile を追加(tempfile 3.27.0 との比較試験6件が Windows・Linux とも合格)。rstd-crypto の OS 乱数を Linux では getrandom(2) に変更。RS-Sync `221ba13` で差し替え(試験 92+20+4 件合格)。済み: walk・cookie・url・jsonschema・crypto・ssh・base64・sha2/hmac・sha1・hex・rand・uuid・anyhow・thiserror・chrono・tempfile。bytes は保留。次: regex → toml → once_cell・flate2・zip。*rstd-tempfile added; RS-Sync switched.*
 
 - **追記 / Update (RKintone `d996348`)**: VBA の Round(偶数丸め)・Mod・`\`、JS の Math.round・parseInt・parseFloat を変換。NaN と無限大の表示を JS と同じに。verify.sh 60/60、cargo test 全件成功、VPS 反映済み。次: JS の Math.max・min・pow・ceil、VBA の `^`・Sgn。*Rounding and number parsing; 60/60.*
+
+- **追記 / Update (2RPoRea `6aa471e`)**: Dancer2・Mojolicious の経路を %復号後に Unicode の規則で照合(`\d` は Nd の71区間の表。٥ は200、½ は404)。1区間を分けた経路は捕捉ごとの入力を持つ Reaxt アクション(`GetSpanByG2`)。Mojolicious の `[id => qr/\d+/]`・`[kind => [...]]` は合わなければ404(RPoem・Reaxt とも)。pytest 176件成功。次: Perl の `\w`(結合文字)、不正 UTF-8 の経路への応答、修飾子付き qr。*Unicode \d, split segments in Reaxt, placeholder restrictions; 176 pass.*
