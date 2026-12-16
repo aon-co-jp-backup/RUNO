@@ -33,7 +33,7 @@ Japanese and English are always the newest. Other languages are not translated e
 - العربية / ar: not yet / まだ
 - فارسی / fa: not yet / まだ
 
-## CLAUDE.md
+## CLAUDE-ARCHIVE.md
 
 - 日本語 / ja: 2026-12-07 (latest)
 - English / en: 2026-11-26 (older than 2026-12-07)
