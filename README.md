@@ -2921,3 +2921,11 @@ Continuing from before. Read "2026-12-03 aruaru-db: 残りの修正の完了" at
 - English: Continuing. Read "serde_json の脆弱性通知" at the end of `F:\runo\PORTING.md`; bump serde_json to 1.0.157+ in clean local clones first (test, push), then remove RJSON's serde_json dependency and migrate repositories. Leave dirty or lagging clones alone. Verify before done, no secrets, no new REST, reply in Japanese.
 
 - **2026-12-10 並行開発(親+子8セッション) / Parallel work**: 再開メッセージは [PORTING.md](PORTING.md) 末尾(日英)。RStd 新設、walkdir を rstd-walk に置き換え。*Resume message at the end of PORTING.md; RStd created, walkdir replaced by rstd-walk.*
+
+## Compatibility check / 互換性の確認
+
+For each migrated service, trace the listening process to its executable and check whether a Python process still accepts network requests.
+
+移行したサービスごとに待ち受けプロセスと実行ファイルを照合し、Python がネットワーク要求を受けていないか確認します。
+
+[PORTING.md](PORTING.md) · [POLICY.md](POLICY.md) · [AGENTS.md](AGENTS.md)
