@@ -14204,3 +14204,11 @@ English: fastapi2mojo now answers malformed JSON with FastAPI's exact 422 detail
 **再開メッセージ / Resume**: `aon-co-jp/runo` の PORTING.md 末尾を読み、pl2pl の未確認項目を確認なしで進める。実測してから完了、秘密は書かない、新RESTなし、返答は日本語のみ。 / Read the end of runo/PORTING.md and continue pl2pl's unverified items without asking; verify before done.
 
 - **2026-12-12 08:31 巡回 / Tick**: runo 同期済み。再開は直前の「巡回再開」節と2026-12-11の統合再開メッセージ。*In sync; resume from earlier sections.*
+
+## RUNO — migration checklist / 移行時の確認
+
+For each migrated service, trace the listening process to its executable and check whether a Python process still accepts network requests.
+
+移行したサービスごとに待ち受けプロセスと実行ファイルを照合し、Python がネットワーク要求を受けていないか確認します。
+
+Record the revision, environment, expected and actual results. / 対象コミット、環境、期待値、実測値を記録します。

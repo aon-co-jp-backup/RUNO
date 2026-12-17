@@ -43,3 +43,11 @@ URL・パッケージ名に`v1`を付けない。足すだけで進化させる(
 未確認は確認し、未実施は実施し、未了は完成させる。調査(日英・GitHub)→実装→実測→文書(日英)→push。
 「できた」は実測した範囲だけ。確認を取るもの: 元に戻せない削除、秘密の公開、所有者の認証・決済・実機操作、システム設定の変更。
 *Finish unfinished work; claim only what was measured; confirm irreversible or owner-only actions.*
+
+## RUNO — shared review / 共通レビュー
+
+Distinguish network services from local build scripts when reporting the Python migration.
+
+Python の移行状況はネットワークサービスとローカルのビルドスクリプトを分けて報告します。
+
+Use the checks in [AGENTS.md](AGENTS.md) for Claude, ChatGPT and Codex. / Claude、ChatGPT、Codex で同じ確認手順を使います。
