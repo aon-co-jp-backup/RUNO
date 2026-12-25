@@ -10,34 +10,46 @@ SITES="${SITES:-https://easy-web.tokyo/ https://aruaru.tokyo/ https://maid-cafe.
 [ -r /etc/ai-watchdog.env ] && . /etc/ai-watchdog.env
 notify(){
   [ -n "${NOTIFY_TO:-}" ] && [ -n "${SMTP_HOST:-}" ] || return 0
-  printf 'From: %s
-To: %s
-Subject: =?UTF-8?B?%s?=
-Content-Type: text/plain; charset=UTF-8
-
-%s
-host: %s
-time: %s
+  printf 'From: %s
+To: %s
+Subject: =?UTF-8?B?%s?=
+Content-Type: text/plain; charset=UTF-8
+
+%s
+host: %s
+time: %s
 '     "$SMTP_FROM" "$NOTIFY_TO" "$(printf '[VPS] AIサービスを停止しました' | base64 -w0)" "$1" "$(hostname)" "$(date '+%F %T %Z')"   | curl -s -m 30 --ssl-reqd --url "smtp://${SMTP_HOST}:${SMTP_PORT:-587}" --user "${SMTP_USER}:${SMTP_PASS}"       --mail-from "$SMTP_FROM" --mail-rcpt "$NOTIFY_TO" -T -     && logger -t ai-watchdog "mail sent" || logger -t ai-watchdog "mail failed"
 }
 log(){ logger -t ai-watchdog "$*"; echo "$*"; notify "$*"; }
+# 2026-12-25: サイト障害ではAIを止めない。止めたAIは資源が戻れば自動で再起動する。
+MARK=/var/lib/ai-watchdog.translate-stopped
+RESUME_MB="${RESUME_MB:-300}"
 avail=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
 load=$(awk '{print $1}' /proc/loadavg)
+res=""
+[ "$avail" -lt "$MIN_AVAIL_MB" ] && res="low memory ${avail}MB"
+awk -v l="$load" -v m="$MAX_LOAD" 'BEGIN{exit !(l>m)}' && res="${res:+$res, }high load $load"
+
+if [ -n "$res" ]; then
+  if systemctl is-active -q aruaru-translate; then
+    systemctl stop aruaru-translate; touch $MARK; log "stopped aruaru-translate: $res"
+  elif [ "$avail" -lt "$MIN_AVAIL_MB" ] && systemctl is-active -q aruaru-llm; then
+    systemctl stop aruaru-llm; log "stopped aruaru-llm: $res"
+  else
+    log "problem (no AI service to stop): $res"
+  fi
+elif [ -e $MARK ] && [ "$avail" -ge "$RESUME_MB" ]; then
+  if systemctl start aruaru-translate; then rm -f $MARK; log "restarted aruaru-translate (resources recovered: ${avail}MB, load $load)"; fi
+fi
+
+# サイトは3回続けて失敗した時だけ通知(Webサーバー再起動は watchdog.py の担当)
 bad=""
-[ "$avail" -lt "$MIN_AVAIL_MB" ] && bad="low memory ${avail}MB"
-awk -v l="$load" -v m="$MAX_LOAD" 'BEGIN{exit !(l>m)}' && bad="${bad:+$bad, }high load $load"
 for s in $SITES; do
-  c=$(curl -s -o /dev/null -m 15 -w '%{http_code}' "$s")
+  for i in 1 2 3; do
+    c=$(curl -s -o /dev/null -m 15 -w '%{http_code}' "$s" || true)
+    [ "$c" = 200 ] && break
+    [ $i = 3 ] || sleep 10
+  done
   [ "$c" = 200 ] || bad="${bad:+$bad, }$s=$c"
 done
-[ -z "$bad" ] && exit 0
-if systemctl is-active -q aruaru-translate; then
-  systemctl stop aruaru-translate; log "stopped aruaru-translate: $bad"
-else
-  avail=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
-  if [ "$avail" -lt "$MIN_AVAIL_MB" ] && systemctl is-active -q aruaru-llm; then
-    systemctl stop aruaru-llm; log "stopped aruaru-llm: $bad"
-  else
-    log "problem (no AI service to stop): $bad"
-  fi
-fi
+if [ -n "$bad" ]; then log "site problem (AI not stopped): $bad"; fi
